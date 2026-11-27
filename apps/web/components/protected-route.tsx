@@ -6,7 +6,7 @@ import { useAuth } from '@/lib/auth-context';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
-  requireRole?: 'ADMIN' | 'USER';
+  requireRole?: 'ADMIN' | 'USER' | 'MANAGER';
 }
 
 export function ProtectedRoute({ children, requireRole }: ProtectedRouteProps) {
@@ -21,11 +21,13 @@ export function ProtectedRoute({ children, requireRole }: ProtectedRouteProps) {
       }
 
       if (requireRole && user.role !== requireRole) {
-        // If user tries to access admin area, redirect to their dashboard
-        if (requireRole === 'ADMIN') {
-          router.push('/dashboard');
-        } else {
+        // Redirect to appropriate dashboard based on actual user role
+        if (user.role === 'ADMIN') {
           router.push('/admin');
+        } else if (user.role === 'MANAGER') {
+          router.push('/manager/dashboard');
+        } else {
+          router.push('/dashboard');
         }
       }
     }

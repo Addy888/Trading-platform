@@ -5,6 +5,7 @@ import {
   Body,
   UseGuards,
   Request,
+  HttpCode,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
@@ -32,33 +33,45 @@ export class AuthController {
     return this.authService.refreshToken(refreshToken);
   }
 
+  @HttpCode(200)
   @UseGuards(JwtAuthGuard)
   @Post('logout')
   async logout(@CurrentUser() user: any) {
-    return this.authService.logout(user.id);
+    // For managers: user.id = manager.id, but tokens stored under user.userId
+    // For regular users: user.id = user.id (and userId also exists for consistency)
+    const userIdForTokens = user.userId || user.id;
+    return this.authService.logout(userIdForTokens);
   }
 
+  @HttpCode(200)
   @UseGuards(JwtAuthGuard)
   @Post('change-password')
   async changePassword(
     @CurrentUser() user: any,
     @Body() changePasswordDto: ChangePasswordDto,
   ) {
+    // For managers: user.userId is the actual user ID
+    // For regular users: user.id is the user ID
+    const userIdForPassword = user.userId || user.id;
     return this.authService.changePassword(
-      user.id,
+      userIdForPassword,
       changePasswordDto.currentPassword,
       changePasswordDto.newPassword,
       changePasswordDto.confirmPassword,
     );
   }
 
+  @HttpCode(200)
   @UseGuards(JwtAuthGuard)
   @Post('logout-all-other-sessions')
   async logoutAllOtherSessions(
     @CurrentUser() user: any,
     @Body('refreshToken') refreshToken: string,
   ) {
-    return this.authService.logoutAllOtherSessions(user.id, refreshToken);
+    // For managers: user.userId is the actual user ID
+    // For regular users: user.id is the user ID
+    const userIdForTokens = user.userId || user.id;
+    return this.authService.logoutAllOtherSessions(userIdForTokens, refreshToken);
   }
 
   @UseGuards(JwtAuthGuard)

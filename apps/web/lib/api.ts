@@ -7,7 +7,7 @@ export interface User {
   lastName: string;
   phone: string | null;
   country: string | null;
-  role: 'ADMIN' | 'USER';
+  role: 'ADMIN' | 'USER' | 'MANAGER';
   isEmailVerified: boolean;
   isActive: boolean;
   createdAt: string;
@@ -135,6 +135,104 @@ export const api = {
       headers: {
         'Authorization': `Bearer ${token}`,
       },
+    });
+    return handleResponse(response);
+  },
+
+  /**
+   * Unified login for all roles (ADMIN, USER, MANAGER)
+   * Uses the shared /api/auth/login endpoint which now handles all three roles
+   */
+  async unifiedLogin(email: string, password: string): Promise<AuthResponse> {
+    return this.login({ email, password });
+  },
+
+  /**
+   * CRITICAL FIX #4: Manager API Client Methods
+   * Type-safe methods for manager endpoints with consistent error handling
+   */
+
+  // Manager Profile
+  async managerProfile(token: string): Promise<any> {
+    const response = await fetch(`${API_BASE_URL}/managers/self/profile`, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
+    });
+    return handleResponse(response);
+  },
+
+  // Manager Permissions
+  async managerPermissions(token: string): Promise<any> {
+    const response = await fetch(`${API_BASE_URL}/managers/self/permissions`, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
+    });
+    return handleResponse(response);
+  },
+
+  // Manager Assigned Users
+  async managerUsers(
+    token: string,
+    page: number = 1,
+    limit: number = 20,
+    search?: string
+  ): Promise<any> {
+    const params = new URLSearchParams({
+      page: page.toString(),
+      limit: limit.toString(),
+    });
+    if (search) {
+      params.append('search', search);
+    }
+    const response = await fetch(`${API_BASE_URL}/managers/self/assigned-users?${params}`, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
+    });
+    return handleResponse(response);
+  },
+
+  // Manager Dashboard Stats
+  async managerDashboardStats(token: string): Promise<any> {
+    const response = await fetch(`${API_BASE_URL}/managers/self/dashboard/stats`, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
+    });
+    return handleResponse(response);
+  },
+
+  // Change Manager Password
+  async changeManagerPassword(
+    token: string,
+    currentPassword: string,
+    newPassword: string
+  ): Promise<any> {
+    const response = await fetch(`${API_BASE_URL}/managers/self/change-password`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+    return handleResponse(response);
+  },
+
+  // First Login Password Change
+  async firstLoginPasswordChange(
+    token: string,
+    newPassword: string
+  ): Promise<any> {
+    const response = await fetch(`${API_BASE_URL}/managers/self/first-login-password-change`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ newPassword }),
     });
     return handleResponse(response);
   },

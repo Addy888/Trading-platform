@@ -99,7 +99,31 @@ export class AuthService {
       throw new UnauthorizedException('Account is inactive');
     }
 
-    const tokens = await this.generateTokens(user.id, user.email);
+    // Handle Manager login - use manager.id for JWT, but store token with user.id
+    let tokens;
+    let managerRecord = null;
+    
+    if (user.role === 'MANAGER') {
+      // Fetch the Manager record
+      managerRecord = await this.prisma.manager.findUnique({
+        where: { userId: user.id },
+      });
+
+      if (!managerRecord) {
+        throw new UnauthorizedException('Manager record not found');
+      }
+
+      // Check if manager is active
+      if (managerRecord.status !== 'ACTIVE') {
+        throw new UnauthorizedException('Manager account is not active');
+      }
+
+      // Use Manager.id as JWT 'sub', but store token with User.id for database lookup
+      tokens = await this.generateTokens(managerRecord.id, user.email, 'MANAGER', user.id);
+    } else {
+      // Regular user login
+      tokens = await this.generateTokens(user.id, user.email);
+    }
 
     await this.prisma.auditLog.create({
       data: {
@@ -107,7 +131,7 @@ export class AuthService {
         action: 'USER_LOGIN',
         entityType: 'User',
         entityId: user.id,
-        metadata: { email: user.email },
+        metadata: { email: user.email, role: user.role, managerId: managerRecord?.id },
       },
     });
 
@@ -125,7 +149,6 @@ export class AuthService {
         secret: process.env.JWT_REFRESH_SECRET,
       });
 
-      const tokenHash = await bcrypt.hash(refreshToken, 10);
       const storedToken = await this.prisma.refreshToken.findFirst({
         where: {
           userId: payload.sub,
@@ -226,7 +249,6 @@ export class AuthService {
 
   async logoutAllOtherSessions(userId: string, currentRefreshToken: string) {
     // Delete all refresh tokens except the current one
-    const tokenHash = await bcrypt.hash(currentRefreshToken, 10);
     
     // Find current token
     const currentToken = await this.prisma.refreshToken.findFirst({
@@ -258,8 +280,18 @@ export class AuthService {
     return { message: 'Logged out from all other sessions successfully' };
   }
 
-  private async generateTokens(userId: string, email: string) {
-    const payload = { sub: userId, email };
+  private async generateTokens(
+    jwtUserId: string, 
+    email: string, 
+    role?: string,
+    storedUserId?: string  // For managers: store token with actual userId
+  ) {
+    const payload: any = { sub: jwtUserId, email };
+    
+    // Include manager role in JWT payload if provided
+    if (role === 'MANAGER') {
+      payload.role = 'MANAGER';
+    }
 
     const accessToken = this.jwtService.sign(payload, {
       secret: process.env.JWT_SECRET,
@@ -275,9 +307,12 @@ export class AuthService {
     const expiresAt = new Date();
     expiresAt.setDate(expiresAt.getDate() + 7);
 
+    // For managers, store with actual userId; otherwise use jwtUserId
+    const userIdToStore = storedUserId || jwtUserId;
+
     await this.prisma.refreshToken.create({
       data: {
-        userId,
+        userId: userIdToStore,
         tokenHash,
         expiresAt,
       },

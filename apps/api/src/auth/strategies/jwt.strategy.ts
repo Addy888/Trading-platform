@@ -14,6 +14,44 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: any) {
+    // CRITICAL FIX #2: Check if sub is a Manager ID
+    if (payload.role === 'MANAGER') {
+      const manager = await this.prisma.manager.findUnique({
+        where: { id: payload.sub },
+        include: {
+          user: {
+            select: {
+              id: true,
+              email: true,
+              firstName: true,
+              lastName: true,
+              phone: true,
+            },
+          },
+        },
+      });
+
+      if (!manager || !manager.user) {
+        throw new UnauthorizedException('Manager record not found');
+      }
+
+      // Return manager object with user data attached
+      return {
+        id: manager.id,
+        sub: manager.id,
+        managerId: manager.managerId,
+        userId: manager.userId,
+        email: manager.user.email,
+        firstName: manager.user.firstName,
+        lastName: manager.user.lastName,
+        phone: manager.user.phone,
+        status: manager.status,
+        role: 'MANAGER',
+        requiresPasswordChange: manager.requiresPasswordChange,
+      };
+    }
+
+    // Handle User tokens (existing logic)
     const user = await this.prisma.user.findUnique({
       where: { id: payload.sub },
       select: {

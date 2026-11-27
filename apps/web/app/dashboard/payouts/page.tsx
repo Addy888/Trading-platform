@@ -239,23 +239,23 @@ export default function PayoutsPage() {
                 </div>
 
                 {/* Eligibility Status */}
-                {eligibility && (
+                {eligibility && eligibility.reasons && (
                   <div className={`p-4 rounded-lg border ${eligibility.eligible ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
                     <p className={`font-medium ${eligibility.eligible ? 'text-green-800' : 'text-red-800'}`}>
                       {eligibility.eligible ? '✓ Eligible for Payout' : '✗ Not Eligible for Payout'}
                     </p>
                     {!eligibility.eligible && (
                       <ul className="mt-2 text-sm text-red-700 space-y-1">
-                        {!eligibility.reasons.statusEligible && (
+                        {!eligibility.reasons?.statusEligible && (
                           <li>• Account status must be PASSED or FUNDED (Current: {eligibility.accountStatus})</li>
                         )}
-                        {!eligibility.reasons.hasProfit && (
+                        {!eligibility.reasons?.hasProfit && (
                           <li>• Account must have profit available</li>
                         )}
-                        {eligibility.reasons.hasPendingPayout && (
+                        {eligibility.reasons?.hasPendingPayout && (
                           <li>• Account has a pending payout request</li>
                         )}
-                        {!eligibility.reasons.minTradingDaysMet && (
+                        {!eligibility.reasons?.minTradingDaysMet && (
                           <li>• Minimum trading days requirement not met</li>
                         )}
                       </ul>
@@ -358,7 +358,7 @@ export default function PayoutsPage() {
                       </button>
                       <button
                         type="submit"
-                        disabled={submitting || !eligibility.eligible}
+                        disabled={submitting || !eligibility?.eligible}
                         className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed font-medium"
                       >
                         {submitting ? 'Submitting...' : 'Submit Request'}

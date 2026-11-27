@@ -11,10 +11,12 @@ import { AdminKYCController } from './admin-kyc.controller';
 import { AdminKYCService } from './admin-kyc.service';
 import { AdminTradesController } from './admin-trades.controller';
 import { AdminTradesService } from './admin-trades.service';
+import { AdminManagersController } from './admin-managers.controller';
 import { PaymentsModule } from '../payments/payments.module';
+import { ManagerModule } from '../manager/manager.module';
 
 @Module({
-  imports: [PaymentsModule],
+  imports: [PaymentsModule, ManagerModule],
   controllers: [
     AdminController,
     AdminTradingAccountsController,
@@ -22,6 +24,7 @@ import { PaymentsModule } from '../payments/payments.module';
     AdminPayoutsController,
     AdminKYCController,
     AdminTradesController,
+    AdminManagersController,
   ],
   providers: [
     AdminService,

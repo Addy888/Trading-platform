@@ -31,6 +31,7 @@ import { DailyLossModule } from './daily-loss/daily-loss.module';
 import { BrokerModule } from './broker/broker.module';
 import { BrokerOrderModule } from './broker-orders/broker-order.module';
 import { PaymentsModule } from './payments/payments.module';
+import { ManagerModule } from './manager/manager.module';
 
 @Module({
   imports: [
@@ -69,6 +70,7 @@ import { PaymentsModule } from './payments/payments.module';
     DailyLossModule,
     BrokerModule,
     BrokerOrderModule,
+    ManagerModule,
   ],
   providers: [
     // Apply throttler guard globally

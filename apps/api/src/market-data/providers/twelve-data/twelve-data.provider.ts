@@ -103,7 +103,17 @@ export class TwelveDataProvider {
   };
 
   constructor() {
-    if (!this.apiKey) this.logger.warn('Twelve Data is disabled: missing TWELVE_DATA_API_KEY.');
+    if (!this.apiKey) {
+      this.logger.error('Twelve Data is disabled: TWELVE_DATA_API_KEY is not configured.');
+      this.logger.debug(`Environment check:
+  TWELVE_DATA_API_KEY = ${process.env.TWELVE_DATA_API_KEY ? '[SET, ' + process.env.TWELVE_DATA_API_KEY.length + ' chars]' : '[MISSING]'}
+  TWELVE_DATA_API_BASE_URL = ${process.env.TWELVE_DATA_API_BASE_URL || '[USING DEFAULT]'}
+  NODE_ENV = ${process.env.NODE_ENV || 'not set'}
+  CWD = ${process.cwd()}
+      `);
+    } else {
+      this.logger.log(`Twelve Data configured with API key (${this.apiKey.length} chars) and base URL: ${this.baseUrl}`);
+    }
   }
 
   isConfigured(): boolean {

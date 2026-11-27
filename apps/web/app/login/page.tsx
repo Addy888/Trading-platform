@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
-import { ApiError } from '@/lib/api';
+import { ApiError, api } from '@/lib/api';
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login } = useAuth();
+  const { login: contextLogin, user } = useAuth();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -29,24 +29,29 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      await login(formData.email, formData.password);
+      // Use unified login that handles USER, ADMIN, and MANAGER
+      const response = await api.unifiedLogin(formData.email, formData.password);
       
-      // Get user data from storage to check role
-      const accessToken = localStorage.getItem('accessToken');
-      if (accessToken) {
-        // Decode JWT to get role (simple approach)
-        const payload = JSON.parse(atob(accessToken.split('.')[1]));
-        const userResponse = await fetch('http://localhost:3001/api/auth/me', {
-          headers: { 'Authorization': `Bearer ${accessToken}` }
-        });
-        const userData = await userResponse.json();
-        
-        // Redirect based on role
-        if (userData.role === 'ADMIN') {
-          router.push('/admin');
-        } else {
-          router.push('/dashboard');
-        }
+      // Store tokens
+      localStorage.setItem('accessToken', response.accessToken);
+      localStorage.setItem('refreshToken', response.refreshToken);
+      
+      // Update auth context
+      await contextLogin(formData.email, formData.password);
+      
+      // Redirect based on role (using the response user object, not trusting frontend)
+      const userRole = response.user.role;
+      
+      if (userRole === 'ADMIN') {
+        router.push('/admin');
+      } else if (userRole === 'MANAGER') {
+        router.push('/manager/dashboard');
+      } else if (userRole === 'USER') {
+        router.push('/dashboard');
+      } else {
+        // Fallback - shouldn't reach here
+        setError('Unknown user role');
+        return;
       }
     } catch (err) {
       if (err instanceof ApiError) {
@@ -60,32 +65,32 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#070908] py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-black to-[#0A0A0F] py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Ambient background */}
       <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]"></div>
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-[120px]"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-[120px]"></div>
       </div>
 
       <div className="max-w-md w-full space-y-8 relative z-10">
         {/* Logo */}
         <div className="flex justify-center">
           <Link href="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-[#B8FF85] to-[#6ee7b7] rounded-lg flex items-center justify-center">
-              <span className="text-[#070908] font-bold text-xl">T</span>
+            <div className="w-10 h-10 bg-gradient-to-br from-[#00A3FF] to-[#0080CC] rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-xl">A</span>
             </div>
-            <span className="text-[#F5F7F4] font-semibold text-xl">Trading</span>
+            <span className="text-white font-bold text-xl">Assets Funded</span>
           </Link>
         </div>
 
-        <div className="glass-effect rounded-2xl p-8">
-          <div className="mb-6">
-            <h2 className="text-3xl font-bold text-[#F5F7F4] text-center">
+        <div className="glass-effect rounded-2xl p-8 space-y-6">
+          <div>
+            <h2 className="text-2xl font-bold text-white text-center">
               Sign in to your account
             </h2>
-            <p className="mt-2 text-center text-sm text-[#999F99]">
+            <p className="mt-3 text-center text-sm text-gray-400">
               Don't have an account?{' '}
-              <Link href="/register" className="font-medium text-[#B8FF85] hover:text-[#a8ef75]">
+              <Link href="/register" className="font-medium text-[#00A3FF] hover:text-[#21A8FF] transition-colors">
                 Register here
               </Link>
             </p>
@@ -100,7 +105,7 @@ export default function LoginPage() {
 
             <div className="space-y-4">
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-[#F5F7F4] mb-2">
+                <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
                   Email address
                 </label>
                 <input
@@ -111,13 +116,13 @@ export default function LoginPage() {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-[#0a0d0a] border border-white/10 text-[#F5F7F4] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B8FF85] focus:border-transparent placeholder-[#999F99]"
-                  placeholder="Enter your email"
+                  className="w-full px-4 py-3 bg-[#0a0d0a] border border-white/10 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00A3FF] focus:border-transparent placeholder-gray-500 transition-all"
+                  placeholder="your@email.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-[#F5F7F4] mb-2">
+                <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-2">
                   Password
                 </label>
                 <input
@@ -128,8 +133,8 @@ export default function LoginPage() {
                   required
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-[#0a0d0a] border border-white/10 text-[#F5F7F4] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B8FF85] focus:border-transparent placeholder-[#999F99]"
-                  placeholder="Enter your password"
+                  className="w-full px-4 py-3 bg-[#0a0d0a] border border-white/10 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00A3FF] focus:border-transparent placeholder-gray-500 transition-all"
+                  placeholder="••••••••"
                 />
               </div>
             </div>
@@ -138,15 +143,15 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 px-4 bg-[#B8FF85] text-[#070908] rounded-lg text-sm font-semibold hover:bg-[#a8ef75] focus:outline-none focus:ring-2 focus:ring-[#B8FF85] focus:ring-offset-2 focus:ring-offset-[#070908] disabled:opacity-50 disabled:cursor-not-allowed transition-all hover:shadow-lg hover:shadow-[#B8FF85]/30"
+                className="w-full py-3 px-4 bg-gradient-to-r from-[#00A3FF] to-[#0080CC] text-white rounded-lg text-sm font-semibold hover:shadow-lg hover:shadow-[#00A3FF]/30 focus:outline-none focus:ring-2 focus:ring-[#00A3FF] focus:ring-offset-2 focus:ring-offset-black disabled:opacity-50 disabled:cursor-not-allowed transition-all"
               >
                 {loading ? 'Signing in...' : 'Sign in'}
               </button>
             </div>
           </form>
 
-          <div className="mt-6 text-center">
-            <Link href="/" className="text-sm text-[#999F99] hover:text-[#B8FF85] transition-colors">
+          <div className="text-center">
+            <Link href="/" className="text-sm text-gray-400 hover:text-[#00A3FF] transition-colors">
               ← Back to home
             </Link>
           </div>

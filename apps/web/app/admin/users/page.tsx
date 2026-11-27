@@ -116,7 +116,9 @@ export default function AdminUsersPage() {
                 >
                   <option value="">All Roles</option>
                   <option value="USER">USER</option>
+                  <option value="MANAGER">MANAGER</option>
                   <option value="ADMIN">ADMIN</option>
+                  <option value="SUPER_ADMIN">SUPER ADMIN</option>
                 </select>
               </div>
               <div>
@@ -213,8 +215,12 @@ export default function AdminUsersPage() {
                         <td className="px-6 py-4 whitespace-nowrap">
                           <span
                             className={`px-2 py-1 text-xs rounded-full ${
-                              user.role === 'ADMIN'
+                              user.role === 'SUPER_ADMIN'
+                                ? 'bg-red-100 text-red-700'
+                                : user.role === 'ADMIN'
                                 ? 'bg-purple-100 text-purple-700'
+                                : user.role === 'MANAGER'
+                                ? 'bg-orange-100 text-orange-700'
                                 : 'bg-blue-100 text-blue-700'
                             }`}
                           >

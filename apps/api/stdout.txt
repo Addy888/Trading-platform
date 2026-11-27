@@ -1,0 +1,447 @@
+◇ injected env (34) from .env // tip: ⌘ suppress logs { quiet: true }
+[env-loader] Loaded from: C:\Users\ADITYA\OneDrive\Desktop\Trading\tradeing\apps\api\.env
+[env-loader] File exists: true
+[env-loader] TWELVE_DATA_API_KEY present: true
+[env-loader] TWELVE_DATA_API_BASE_URL present: true
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39m[32mTwelve Data configured with API key (32 chars) and base URL: https://api.twelvedata.com[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[EmailService] [39m[32mEmail service is DISABLED[39m
+[33m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [33m   WARN[39m [38;5;3m[BrokerConnectionService] [39m[33m⚠️  ANGELONE_ENCRYPTION_KEY not configured or too short. Broker credentials cannot be encrypted securely.[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrismaModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEmailModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mThrottlerModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDiscoveryModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAccountSnapshotsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMaxDrawdownModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEventEmitterModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDailyLossModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRuleEvaluatorModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWebSocketModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mChallengeProgressModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRiskEngineModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRealtimeModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDashboardModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNotificationPreferencesModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSettingsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mKycModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUsersModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTradingRulesModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRuleSetsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mChallengePlansModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPaymentsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mBrokerModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNotificationsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mOrdersModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTradingAccountsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMarketDataModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAdminModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPayoutsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAnalyticsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mBrokerOrderModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTradingEngineModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mMarketDataGateway subscribed to the "market:subscribe" message[39m[38;5;3m +18ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mMarketDataGateway subscribed to the "market:unsubscribe" message[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mMarketDataGateway subscribed to the "market:unsubscribe:all" message[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mMarketDataGateway subscribed to the "market:status" message[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[TradingGateway] [39m[32mTrading WebSocket Gateway initialized[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mTradingGateway subscribed to the "subscribe:account" message[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mTradingGateway subscribed to the "unsubscribe:account" message[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/api/health}:[39m[38;5;3m +2ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/health, GET} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mMarketDataController {/api/market}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/market/status, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/market/instruments, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/market/exchanges, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/market/exchanges/:exchange/status, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/market/exchanges/:exchange/schedule, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/market/instruments/search, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/market/instruments/details, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/market/quote/:symbol, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/market/quote, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/market/candles, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/register, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/refresh, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/logout, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/change-password, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/logout-all-other-sessions, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/me, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUsersController {/api/users}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/me, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/me, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminController {/api/admin}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/test, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/dashboard, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/health, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/users, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/users/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/users/:id/status, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/audit-logs, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/notifications/send, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminTradingAccountsController {/api/admin/trading-accounts}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts/:id/status, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminPaymentsController {/api/admin/payments}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payments/stats, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payments/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payments/:id/status, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payments/adjust-balance, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminPayoutsController {/api/admin/payouts}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payouts, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payouts/stats, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payouts/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payouts/:id/approve, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payouts/:id/reject, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payouts/:id/mark-paid, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminKYCController {/api/admin/kyc}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/kyc, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/kyc/stats, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/kyc/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/kyc/:id/approve, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/kyc/:id/reject, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/kyc/:id/request-resubmission, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminTradesController {/api/admin/trades}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trades, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trades/stats, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trades/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPaymentsController {/api/payments}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/wallet, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/deposit, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/history, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/my-payments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/transfer-to-trading, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/transfer-from-trading, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/webhook/:provider, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTradingRulesController {/api/admin/trading-rules}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-rules, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-rules, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-rules/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-rules/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-rules/:id/status, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mRuleSetsController {/api/admin/rule-sets}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/rule-sets, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/rule-sets, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/rule-sets/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/rule-sets/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/rule-sets/:id/status, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/rule-sets/:id/rules, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/rule-sets/:id/rules/:ruleId, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminChallengePlansController {/api/admin/challenge-plans}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/challenge-plans, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/challenge-plans, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/challenge-plans/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/challenge-plans/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/challenge-plans/:id/status, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPublicChallengePlansController {/api/challenge-plans}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/challenge-plans, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/challenge-plans/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mOrdersController {/api/orders}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/orders, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/orders, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/orders/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/orders/:id/test-pay, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminOrdersController {/api/admin/orders}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/orders, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/orders/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/orders/:id/approve-payment, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/orders/:id/reject-payment, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTradingAccountsController {/api/trading-accounts}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/test-funding, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:id/progress, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:id/positions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:id/trades, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminTradingAccountsController {/api/admin/trading-accounts}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts/:id/progress, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts/snapshots/missing, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts/snapshots/backfill-all, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts/:id/snapshots/backfill, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTradingEngineController {/api/trading-accounts/:accountId}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:accountId/trades, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:accountId/trades/:tradeId/close, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:accountId/trades/:tradeId, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:accountId/performance, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:accountId/positions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:accountId/trades, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:accountId/pnl/open-positions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:accountId/pnl/closed-trades, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:accountId/pnl/summary, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:accountId/pnl/analytics, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:accountId/pnl/report, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTradingEngineV2Controller {/api/v2/trading-accounts/:accountId}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v2/trading-accounts/:accountId/trades, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v2/trading-accounts/:accountId/trades/:tradeId, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v2/trading-accounts/:accountId/trades/:tradeId, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v2/trading-accounts/:accountId/margin, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v2/trading-accounts/:accountId/quotes, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v2/trading-accounts/:accountId/instruments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v2/trading-accounts/:accountId/instruments/:symbol, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminTradingController {/api/admin/trading-accounts/:accountId}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts/:accountId/performance, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts/:accountId/positions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trading-accounts/:accountId/trades, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSecureTradingController {/api/trading/v3}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading/v3/orders, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading/v3/positions/:tradeId/close, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading/v3/positions/:tradeId/modify, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAnalyticsController {/api/trading-accounts}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:id/analytics, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:id/challenge-progress, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trading-accounts/:id/equity-history, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminAnalyticsController {/api/analytics}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/analytics/admin, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mDashboardController {/api}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dashboard, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/dashboard, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNotificationsController {/api/notifications}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/unread-count, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/:id/read, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/read-all, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNotificationPreferencesController {/api/notification-preferences}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notification-preferences, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notification-preferences, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mKycController {/api/kyc}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/kyc, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/kyc, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/kyc/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/kyc/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPayoutsController {/api/payouts}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payouts, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payouts, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payouts/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payouts/eligibility/:tradingAccountId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSettingsController {/api/admin/settings}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/settings, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/settings/:key, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/settings, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/settings/:key, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/settings/:key, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mBrokerController {/api/api/broker}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/api/broker/connection/status, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/api/broker/connection/connect, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/api/broker/connection, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/api/broker/account/summary, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/api/broker/connection/validate, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/api/broker/portfolio/sync, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/api/broker/portfolio/sync-status, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/api/broker/portfolio, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/api/broker/positions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/api/broker/holdings, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/api/broker/funds, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mBrokerOrderController {/api/broker-orders}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/broker-orders, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/broker-orders, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/broker-orders/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/broker-orders/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/broker-orders/:id/reconcile, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[PrismaService] [39m[32mConnecting to database...[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[PrismaService] [39m[32mDB Config: trading_app@127.0.0.1:3306/tradeing_db[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[PrismaService] [39m[32m✓ Database connected successfully[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[DailyResetSchedulerService] [39m[32mDaily Reset Scheduler initialized[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[DailyResetSchedulerService] [39m[32mStarting scheduler for timezone UTC (reset hour: 0)[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[DailyResetSchedulerService] [39m[32mStarting scheduler for timezone America/New_York (reset hour: 0)[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[DailyResetSchedulerService] [39m[32mStarting scheduler for timezone Europe/London (reset hour: 0)[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[DailyResetSchedulerService] [39m[32mStarting scheduler for timezone Asia/Tokyo (reset hour: 0)[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InactivitySchedulerService] [39m[32mInactivity Scheduler initialized[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InactivitySchedulerService] [39m[32mStarting inactivity scheduler (check interval: 21600s)[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InactivitySchedulerService] [39m[32mStarting inactivity check for all accounts[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[TwelveDataWebSocketService] [39m[32mTwelve Data WebSocket service initialized[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39m[32m[getTimeSeries] Request: symbol=EUR/USD, interval=1h, count=1, exchange=none[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:57 pm [32m    LOG[39m [38;5;3m[InactivitySchedulerService] [39m[32mNo accounts eligible for inactivity evaluation[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:58 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39m[32m[getTimeSeries] Response metadata:[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:58 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39mObject(4) {
+  hasValues: [33mtrue[39m,
+  valueCount: [33m1[39m,
+  status: [32m'ok'[39m,
+  meta: {
+    symbol: [32m'EUR/USD'[39m,
+    interval: [32m'1h'[39m,
+    currency: [90mundefined[39m,
+    exchange: [90mundefined[39m,
+    type: [32m'Physical Currency'[39m
+  }
+}
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:58 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39m[32m[getTimeSeries] Processed 1 valid candles:[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:58 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39mObject(5) {
+  symbol: [32m'EURUSD'[39m,
+  interval: [32m'1h'[39m,
+  dropped: [33m0[39m,
+  first: {
+    timestamp: [32m'2026-11-21T15:00:00.000Z'[39m,
+    open: [32m'1.09679'[39m,
+    high: [32m'1.09749'[39m,
+    low: [32m'1.09642'[39m,
+    close: [32m'1.09715'[39m,
+    volume: [90mundefined[39m
+  },
+  last: [1mnull[22m
+}
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:58 pm [32m    LOG[39m [38;5;3m[MarketDataManagerService] [39m[32mTwelve Data credentials verified by a real API request.[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:58 pm [32m    LOG[39m [38;5;3m[SlTpMonitorService] [39m[32mSL/TP Monitor Service started[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:58 pm [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +7ms[39m
+Backend running on http://localhost:3001
+WebSocket server running on ws://localhost:3001/trading
+Twelve Data: keyConfigured=true, streamingMode=POLLING, endpoint=https://api.twelvedata.com, backendEnvFile=C:\Users\ADITYA\OneDrive\Desktop\Trading\tradeing\apps\api\.env
+CORS enabled for: http://localhost:3000
+Rate limiting enabled (100 req/60s)
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [32m    LOG[39m [38;5;3m[MarketDataGateway] [39m[32mClient connected: sYxYex7c3cTzL9RUAAAC[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [32m    LOG[39m [38;5;3m[MarketDataGateway] [39m[32mClient connected: XrGzkKXGpLhBTg8SAAAD[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [32m    LOG[39m [38;5;3m[WebSocketAuthService] [39m[32mSocket authenticated: sYxYex7c3cTzL9RUAAAC - User: user@tradeing.local (USER)[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [32m    LOG[39m [38;5;3m[TradingGateway] [39m[32mClient connected: sYxYex7c3cTzL9RUAAAC - user@tradeing.local (USER)[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [32m    LOG[39m [38;5;3m[WebSocketAuthService] [39m[32mSocket authenticated: XrGzkKXGpLhBTg8SAAAD - User: user@tradeing.local (USER)[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [32m    LOG[39m [38;5;3m[TradingGateway] [39m[32mClient connected: XrGzkKXGpLhBTg8SAAAD - user@tradeing.local (USER)[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [32m    LOG[39m [38;5;3m[TradingGateway] [39m[32mSocket XrGzkKXGpLhBTg8SAAAD unsubscribed from account:4d27550b-7d6b-43a7-af8c-9fb25e8253e2[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [32m    LOG[39m [38;5;3m[TradingGateway] [39m[32mSocket XrGzkKXGpLhBTg8SAAAD subscribed to account:4d27550b-7d6b-43a7-af8c-9fb25e8253e2[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [32m    LOG[39m [38;5;3m[WebSocketAuthService] [39m[32mSocket authenticated: XrGzkKXGpLhBTg8SAAAD - User: user@tradeing.local (USER)[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [32m    LOG[39m [38;5;3m[TwelveDataWebSocketService] [39m[32mConnecting to Twelve Data WebSocket (gen 1)...[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [32m    LOG[39m [38;5;3m[TwelveDataWebSocketService] [39m[32m✅ Connected to Twelve Data WebSocket[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:41:59 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95mSent subscribe request for EUR/USD[39m
+[market-data.controller] Candles request: {
+  symbol: 'EURUSD',
+  interval: '1h',
+  count: 100,
+  exchange: 'none',
+  timestamp: '2026-11-21T15:12:01.169Z'
+}
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:01 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39m[32m[getTimeSeries] Request: symbol=EUR/USD, interval=1h, count=100, exchange=none[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:01 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39m[32m[getTimeSeries] Response metadata:[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:01 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39mObject(4) {
+  hasValues: [33mtrue[39m,
+  valueCount: [33m100[39m,
+  status: [32m'ok'[39m,
+  meta: {
+    symbol: [32m'EUR/USD'[39m,
+    interval: [32m'1h'[39m,
+    currency: [90mundefined[39m,
+    exchange: [90mundefined[39m,
+    type: [32m'Physical Currency'[39m
+  }
+}
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:01 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39m[32m[getTimeSeries] Processed 100 valid candles:[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:01 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39mObject(5) {
+  symbol: [32m'EURUSD'[39m,
+  interval: [32m'1h'[39m,
+  dropped: [33m0[39m,
+  first: {
+    timestamp: [32m'2026-11-17T12:00:00.000Z'[39m,
+    open: [32m'1.09888'[39m,
+    high: [32m'1.0994'[39m,
+    low: [32m'1.09864'[39m,
+    close: [32m'1.09934'[39m,
+    volume: [90mundefined[39m
+  },
+  last: {
+    timestamp: [32m'2026-11-21T15:00:00.000Z'[39m,
+    open: [32m'1.09679'[39m,
+    high: [32m'1.09749'[39m,
+    low: [32m'1.09642'[39m,
+    close: [32m'1.09715'[39m,
+    volume: [90mundefined[39m
+  }
+}
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:01 pm [95m  DEBUG[39m [38;5;3m[MarketDataManagerService] [39m[95m[Cache SET] candle:EURUSD:NONE:1h:100[39m
+[market-data.controller] Candles response: {
+  symbol: 'EURUSD',
+  interval: '1h',
+  candleCount: 100,
+  firstCandle: '2026-11-17T12:00:00.000Z',
+  lastCandle: '2026-11-21T15:00:00.000Z',
+  dataStatus: 'LIVE',
+  ageMinutes: 12,
+  servedAt: '2026-11-21T15:12:01.458Z'
+}
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:02 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95m📊 EUR/USD: $1.09716 (provider: 2026-11-21T15:12:00.000Z, received: 2026-11-21T15:12:02.903Z)[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:02 pm [95m  DEBUG[39m [38;5;3m[CandleAggregatorService] [39m[95m1m EURUSD 2026-11-21T15:12:00.000Z C=1.09716[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:03 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95m📊 EUR/USD: $1.09716 (provider: 2026-11-21T15:12:00.000Z, received: 2026-11-21T15:12:03.944Z)[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:07 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95m📊 EUR/USD: $1.09716 (provider: 2026-11-21T15:12:00.000Z, received: 2026-11-21T15:12:07.076Z)[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:09 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95m📊 EUR/USD: $1.09716 (provider: 2026-11-21T15:12:00.000Z, received: 2026-11-21T15:12:09.117Z)[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:12 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95m📊 EUR/USD: $1.09716 (provider: 2026-11-21T15:12:00.000Z, received: 2026-11-21T15:12:12.314Z)[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:13 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95m📊 EUR/USD: $1.09716 (provider: 2026-11-21T15:12:00.000Z, received: 2026-11-21T15:12:13.121Z)[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:15 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95m📊 EUR/USD: $1.09716 (provider: 2026-11-21T15:12:00.000Z, received: 2026-11-21T15:12:15.329Z)[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:17 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95m📊 EUR/USD: $1.09716 (provider: 2026-11-21T15:12:00.000Z, received: 2026-11-21T15:12:17.289Z)[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:20 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95m📊 EUR/USD: $1.09716 (provider: 2026-11-21T15:12:00.000Z, received: 2026-11-21T15:12:20.088Z)[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:20 pm [32m    LOG[39m [38;5;3m[MarketDataGateway] [39m[32mClient disconnected: sYxYex7c3cTzL9RUAAAC[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:20 pm [32m    LOG[39m [38;5;3m[TradingGateway] [39m[32mClient disconnected: sYxYex7c3cTzL9RUAAAC - User: 2c42bf4f-56d1-4b1a-8de0-6c99c387d18f[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:20 pm [32m    LOG[39m [38;5;3m[MarketDataGateway] [39m[32mClient disconnected: XrGzkKXGpLhBTg8SAAAD[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:20 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95mSent unsubscribe request for EUR/USD[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:20 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95mUnsubscribed from EUR/USD, remaining: 0[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:20 pm [32m    LOG[39m [38;5;3m[TwelveDataWebSocketService] [39m[32mNo more subscriptions, disconnecting from provider[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:42:20 pm [95m  DEBUG[39m [38;5;3m[TwelveDataWebSocketService] [39m[95mClosed OPEN socket gen 1[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:20 pm [32m    LOG[39m [38;5;3m[TwelveDataWebSocketService] [39m[32mDisconnected from Twelve Data WebSocket[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:20 pm [32m    LOG[39m [38;5;3m[TradingGateway] [39m[32mClient disconnected: XrGzkKXGpLhBTg8SAAAD - User: 2c42bf4f-56d1-4b1a-8de0-6c99c387d18f[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:57 pm [32m    LOG[39m [38;5;3m[DailyResetSchedulerService] [39m[32mExecuting daily reset for timezone Asia/Tokyo at 2026-11-21T15:12:57.842Z[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:57 pm [32m    LOG[39m [38;5;3m[DailyLossService] [39m[32mStarting daily reset for timezone Asia/Tokyo at 2026-11-21T15:12:57.842Z[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:57 pm [32m    LOG[39m [38;5;3m[DailyLossService] [39m[32mFound 0 eligible accounts for daily reset[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:57 pm [32m    LOG[39m [38;5;3m[DailyLossService] [39m[32mDaily reset completed: 0 success, 0 errors[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:42:57 pm [32m    LOG[39m [38;5;3m[DailyResetSchedulerService] [39m[32mDaily reset completed for timezone Asia/Tokyo: 0 accounts reset[39m
+[95m[Nest] 19560  - [39m21/11/2026, 8:44:11 pm [95m  DEBUG[39m [38;5;3m[MarketDataManagerService] [39m[95m[Cache SET] quote:EURUSD:[39m
+[market-data.controller] Candles request: {
+  symbol: 'EURUSD',
+  interval: '1h',
+  count: 10,
+  exchange: 'none',
+  timestamp: '2026-11-21T15:14:11.097Z'
+}
+[95m[Nest] 19560  - [39m21/11/2026, 8:44:11 pm [95m  DEBUG[39m [38;5;3m[MarketDataManagerService] [39m[95m[Throttle] Waiting 7567ms before next provider request[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:44:18 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39m[32m[getTimeSeries] Request: symbol=EUR/USD, interval=1h, count=10, exchange=none[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:44:18 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39m[32m[getTimeSeries] Response metadata:[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:44:18 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39mObject(4) {
+  hasValues: [33mtrue[39m,
+  valueCount: [33m10[39m,
+  status: [32m'ok'[39m,
+  meta: {
+    symbol: [32m'EUR/USD'[39m,
+    interval: [32m'1h'[39m,
+    currency: [90mundefined[39m,
+    exchange: [90mundefined[39m,
+    type: [32m'Physical Currency'[39m
+  }
+}
+[32m[Nest] 19560  - [39m21/11/2026, 8:44:18 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39m[32m[getTimeSeries] Processed 10 valid candles:[39m
+[32m[Nest] 19560  - [39m21/11/2026, 8:44:18 pm [32m    LOG[39m [38;5;3m[TwelveDataProvider] [39mObject(5) {
+  symbol: [32m'EURUSD'[39m,
+  interval: [32m'1h'[39m,
+  dropped: [33m0[39m,
+  first: {
+    timestamp: [32m'2026-11-21T06:00:00.000Z'[39m,
+    open: [32m'1.09682'[39m,
+    high: [32m'1.09727'[39m,
+    low: [32m'1.09669'[39m,
+    close: [32m'1.09682'[39m,
+    volume: [90mundefined[39m
+  },
+  last: {
+    timestamp: [32m'2026-11-21T15:00:00.000Z'[39m,
+    open: [32m'1.09679'[39m,
+    high: [32m'1.09749'[39m,
+    low: [32m'1.09642'[39m,
+    close: [32m'1.09715'[39m,
+    volume: [90mundefined[39m
+  }
+}
+[95m[Nest] 19560  - [39m21/11/2026, 8:44:18 pm [95m  DEBUG[39m [38;5;3m[MarketDataManagerService] [39m[95m[Cache SET] candle:EURUSD:NONE:1h:10[39m
+[market-data.controller] Candles response: {
+  symbol: 'EURUSD',
+  interval: '1h',
+  candleCount: 10,
+  firstCandle: '2026-11-21T06:00:00.000Z',
+  lastCandle: '2026-11-21T15:00:00.000Z',
+  dataStatus: 'LIVE',
+  ageMinutes: 14,
+  servedAt: '2026-11-21T15:14:18.993Z'
+}

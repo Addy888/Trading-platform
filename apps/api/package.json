@@ -43,7 +43,7 @@
     "@planetscale/database": "^1.20.1",
     "@prisma/adapter-mariadb": "^7.9.1",
     "@prisma/adapter-planetscale": "^7.9.1",
-    "@prisma/client": "^7.9.1",
+    "@prisma/client": "^7.10.1",
     "@types/ws": "^8.18.2",
     "bcrypt": "^6.0.0",
     "class-transformer": "^0.5.1",

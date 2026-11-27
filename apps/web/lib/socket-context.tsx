@@ -99,11 +99,20 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
     });
 
     newSocket.on('system:error', (data) => {
-      console.error('System error:', data);
-      setError(data.message);
+      // Safely handle error data - could be empty object or malformed
+      const errorMessage = typeof data === 'object' && data?.message 
+        ? data.message 
+        : 'An unknown system error occurred';
+      
+      // Only log if we have meaningful error info
+      if (typeof data === 'object' && Object.keys(data).length > 0) {
+        console.error('System error:', errorMessage);
+      }
+      
+      setError(errorMessage);
       
       // Stop reconnection on auth failures
-      if (data.code === 'AUTH_FAILED' || data.code === 'UNAUTHORIZED') {
+      if (typeof data === 'object' && (data?.code === 'AUTH_FAILED' || data?.code === 'UNAUTHORIZED')) {
         setAuthenticated(false);
         authFailedTokenRef.current = accessToken;
         newSocket.disconnect();

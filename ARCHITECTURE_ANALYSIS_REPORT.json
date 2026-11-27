@@ -1,0 +1,843 @@
+{
+  "projectName": "ASSETS FUNDED - Trading Platform",
+  "analysisDate": "2024-11-21",
+  "summary": {
+    "description": "Comprehensive analysis of ASSETS FUNDED application architecture, focusing on role-based access control (RBAC), authentication, and admin functionality",
+    "framework": "NestJS (Backend) + Next.js (Frontend)",
+    "database": "MySQL via Prisma ORM",
+    "authentication": "JWT-based with Passport.js"
+  },
+  "backend": {
+    "overview": {
+      "framework": "NestJS",
+      "language": "TypeScript",
+      "architecture": "Modular with feature-based organization"
+    },
+    "authentication": {
+      "strategy": "JWT (JSON Web Tokens)",
+      "files": {
+        "module": "apps/api/src/auth/auth.module.ts",
+        "service": "apps/api/src/auth/auth.service.ts",
+        "jwtStrategy": "apps/api/src/auth/strategies/jwt.strategy.ts",
+        "jwtGuard": "apps/api/src/auth/guards/jwt-auth.guard.ts"
+      },
+      "implementation": {
+        "jwtStrategy": {
+          "file": "apps/api/src/auth/strategies/jwt.strategy.ts",
+          "lines": "1-45",
+          "details": {
+            "type": "PassportStrategy with ExtractJwt.fromAuthHeaderAsBearerToken()",
+            "secretOrKey": "process.env.JWT_SECRET",
+            "ignoreExpiration": "false (enforces token expiration)",
+            "validation": "Fetches user from database to ensure active status",
+            "critical_note": "Returns user object with 'sub' field for consistency across app"
+          },
+          "validation_logic": "Checks if user exists and isActive flag is true; throws UnauthorizedException if either fails"
+        },
+        "jwtGuard": {
+          "file": "apps/api/src/auth/guards/jwt-auth.guard.ts",
+          "lines": "1-6",
+          "details": {
+            "extends": "AuthGuard('jwt')",
+            "usage": "@UseGuards(JwtAuthGuard)",
+            "purpose": "Protects routes requiring authentication"
+          }
+        },
+        "authModule": {
+          "file": "apps/api/src/auth/auth.module.ts",
+          "lines": "1-18",
+          "imports": [
+            "PassportModule",
+            "JwtModule.register({})"
+          ],
+          "providers": [
+            "AuthService",
+            "JwtStrategy"
+          ],
+          "exports": [
+            "AuthService"
+          ]
+        },
+        "authService": {
+          "file": "apps/api/src/auth/auth.service.ts",
+          "lines": "1-370",
+          "methods": {
+            "register": {
+              "description": "Register new user with wallet creation",
+              "creates": [
+                "User with hashed password",
+                "Wallet (USD currency, 0 balance)",
+                "AuditLog for USER_REGISTERED"
+              ],
+              "returns": "User object + JWT tokens (accessToken, refreshToken)"
+            },
+            "login": {
+              "description": "Authenticate user with email and password",
+              "validation": [
+                "Email exists",
+                "Password valid (bcrypt compare)",
+                "Account isActive"
+              ],
+              "logs": "USER_LOGIN audit event"
+            },
+            "refreshToken": {
+              "description": "Issue new access token using refresh token",
+              "validates": "Refresh token against stored hash + expiration"
+            },
+            "changePassword": {
+              "description": "Change user password with current password verification",
+              "invalidates": "All refresh tokens (logout from all sessions)"
+            },
+            "logoutAllOtherSessions": {
+              "description": "Delete all refresh tokens except current"
+            }
+          }
+        }
+      },
+      "tokenGeneration": {
+        "file": "apps/api/src/auth/auth.service.ts",
+        "method": "generateTokens (private)",
+        "lines": "274-299",
+        "details": {
+          "accessToken": {
+            "secret": "process.env.JWT_SECRET",
+            "expiresIn": "process.env.JWT_ACCESS_EXPIRES_IN || '15m'",
+            "payload": "{ sub: userId, email }"
+          },
+          "refreshToken": {
+            "secret": "process.env.JWT_REFRESH_SECRET",
+            "expiresIn": "process.env.JWT_REFRESH_EXPIRES_IN || '7d'",
+            "storage": "Hashed in RefreshToken table with 7-day expiration"
+          }
+        }
+      },
+      "decorators": {
+        "currentUser": {
+          "file": "apps/api/src/auth/decorators/current-user.decorator.ts",
+          "usage": "@CurrentUser('sub') userId: string",
+          "description": "Extracts current user from JWT payload"
+        },
+        "roles": {
+          "file": "apps/api/src/auth/decorators/roles.decorator.ts",
+          "usage": "@Roles(Role.ADMIN, Role.USER)",
+          "description": "Sets required roles metadata for RolesGuard"
+        }
+      }
+    },
+    "roleBasedAccess": {
+      "roleEnum": {
+        "file": "apps/api/prisma/schema.prisma",
+        "lines": "13-16",
+        "values": [
+          "ADMIN",
+          "USER"
+        ],
+        "default": "USER"
+      },
+      "rolesGuard": {
+        "file": "apps/api/src/auth/guards/roles.guard.ts",
+        "lines": "1-18",
+        "implementation": {
+          "type": "CanActivate guard",
+          "logic": [
+            "Reflector checks for 'roles' metadata on handler/class",
+            "If no roles required, allows access (true)",
+            "Extracts user from request",
+            "Checks if user.role matches any required role",
+            "Returns boolean result"
+          ]
+        },
+        "usage_example": {
+          "controller_method": "@Roles(Role.ADMIN) getDashboard()",
+          "applies": "JwtAuthGuard + RolesGuard guards to verify JWT and role"
+        }
+      },
+      "usage_pattern": {
+        "controller": "apps/api/src/admin/admin.controller.ts",
+        "lines": "16-18",
+        "code_snippet": "@Controller('admin')\\n@UseGuards(JwtAuthGuard, RolesGuard)\\n@Roles(Role.ADMIN)"
+      }
+    },
+    "adminModule": {
+      "overview": "Comprehensive admin panel backend with multiple specialized controllers",
+      "file": "apps/api/src/admin/admin.module.ts",
+      "structure": {
+        "controllers": [
+          "AdminController",
+          "AdminTradingAccountsController",
+          "AdminPaymentsController",
+          "AdminPayoutsController",
+          "AdminKYCController",
+          "AdminTradesController"
+        ],
+        "services": [
+          "AdminService",
+          "AdminTradingAccountsService",
+          "AdminPaymentsService",
+          "AdminPayoutsService",
+          "AdminKYCService",
+          "AdminTradesService"
+        ]
+      },
+      "adminService": {
+        "file": "apps/api/src/admin/admin.service.ts",
+        "lines": "1-520",
+        "keyMethods": {
+          "getDashboardStats": {
+            "description": "Aggregated platform metrics",
+            "data_points": [
+              "User counts (total, active, inactive, admins)",
+              "Challenge plans (total, active)",
+              "Orders (total, pending, paid)",
+              "Trading accounts (total, active, passed, breached)",
+              "Financial metrics (total revenue from paid orders)",
+              "Trading metrics (total trades, open/closed)",
+              "Recent activity (last 5 users, orders, accounts)"
+            ],
+            "audit_log": "No audit entry - read-only operation"
+          },
+          "getUsers": {
+            "description": "Paginated user list with filtering",
+            "filters": [
+              "search (email, firstName, lastName)",
+              "role (ADMIN, USER)",
+              "status (active/inactive)"
+            ],
+            "returns": "Paginated users with order/account counts"
+          },
+          "getUserById": {
+            "description": "Detailed user profile with statistics",
+            "includes": [
+              "User info",
+              "Order statistics by status",
+              "Trading account statistics by status",
+              "Recent orders, accounts, audit logs"
+            ]
+          },
+          "updateUserStatus": {
+            "description": "Activate/deactivate user account",
+            "protections": [
+              "Cannot deactivate own account",
+              "Logs status change in AuditLog",
+              "Emits event for notification system"
+            ],
+            "audit_log": "USER_STATUS_CHANGED with previous/new status"
+          },
+          "getAuditLogs": {
+            "description": "Paginated audit log retrieval",
+            "filters": [
+              "search (action, entityType, entityId)",
+              "action type",
+              "actorId (admin who performed action)"
+            ]
+          },
+          "sendNotification": {
+            "description": "Send notifications to users",
+            "modes": [
+              "Targeted: single user via userId",
+              "Multiple: array of userIds",
+              "Broadcast: all active users (broadcastToAll=true)"
+            ],
+            "parameters": [
+              "type (NotificationType enum)",
+              "priority (NotificationPriority enum)",
+              "title, message, data"
+            ],
+            "audit_log": "ADMIN_NOTIFICATION_SENT with recipient count",
+            "events": "Emits notification.created events for real-time delivery"
+          },
+          "getHealth": {
+            "description": "System health status check",
+            "checks": [
+              "Database connection (SELECT 1)",
+              "WebSocket availability (hardcoded 'available')",
+              "Notifications availability (hardcoded 'available')"
+            ]
+          }
+        }
+      },
+      "adminController": {
+        "file": "apps/api/src/admin/admin.controller.ts",
+        "lines": "1-90",
+        "protections": "@UseGuards(JwtAuthGuard, RolesGuard) @Roles(Role.ADMIN)",
+        "endpoints": {
+          "GET /admin/test": {
+            "description": "Quick admin access verification",
+            "response": "{ message: 'Admin access granted', timestamp }"
+          },
+          "GET /admin/dashboard": {
+            "description": "Get dashboard statistics",
+            "calls": "adminService.getDashboardStats()"
+          },
+          "GET /admin/health": {
+            "description": "System health status"
+          },
+          "GET /admin/users": {
+            "description": "List users with pagination and filtering",
+            "parameters": [
+              "page (default: 1)",
+              "limit (default: 20)",
+              "search",
+              "role",
+              "status"
+            ]
+          },
+          "GET /admin/users/:id": {
+            "description": "Get detailed user profile"
+          },
+          "PATCH /admin/users/:id/status": {
+            "description": "Update user account status",
+            "body": "{ isActive: boolean }"
+          },
+          "GET /admin/audit-logs": {
+            "description": "Paginated audit logs",
+            "parameters": [
+              "page, limit, search, action, actorId"
+            ]
+          },
+          "POST /admin/notifications/send": {
+            "description": "Send notifications to users",
+            "authentication": "@CurrentUser('sub') adminId extracted from JWT"
+          }
+        }
+      }
+    },
+    "auditLogging": {
+      "implementation": "Event-driven via Prisma AuditLog model",
+      "schema_location": "apps/api/prisma/schema.prisma (AuditLog model)",
+      "fields": {
+        "id": "UUID primary key",
+        "actorId": "User ID who performed action (nullable, SetNull on user delete)",
+        "action": "Action type (string): USER_REGISTERED, USER_LOGIN, USER_STATUS_CHANGED, etc.",
+        "entityType": "Target entity type (optional): 'User', 'Order', 'Trade', etc.",
+        "entityId": "Target entity ID (optional)",
+        "metadata": "JSON object for additional context",
+        "createdAt": "Timestamp of action"
+      },
+      "tracked_actions": [
+        "USER_REGISTERED",
+        "USER_LOGIN",
+        "USER_LOGOUT",
+        "USER_PASSWORD_CHANGED",
+        "USER_LOGOUT_ALL_OTHER_SESSIONS",
+        "USER_STATUS_CHANGED",
+        "ADMIN_NOTIFICATION_SENT"
+      ],
+      "usage_example": {
+        "file": "apps/api/src/admin/admin.service.ts",
+        "line": "174",
+        "code": "await this.prisma.auditLog.create({ data: { actorId: adminId, action: 'USER_STATUS_CHANGED', entityType: 'User', entityId: userId, metadata: { ... } } })"
+      }
+    },
+    "databaseSchema": {
+      "user_model": {
+        "file": "apps/api/prisma/schema.prisma",
+        "lines": "137-176",
+        "fields": {
+          "id": "String @id @default(uuid())",
+          "email": "String @unique",
+          "passwordHash": "String",
+          "firstName": "String",
+          "lastName": "String",
+          "phone": "String? (optional)",
+          "country": "String? (optional)",
+          "role": "Role @default(USER)",
+          "isEmailVerified": "Boolean @default(false)",
+          "isActive": "Boolean @default(true)",
+          "createdAt": "DateTime @default(now())",
+          "updatedAt": "DateTime @updatedAt"
+        },
+        "relations": {
+          "refreshTokens": "One-to-Many (cascade delete)",
+          "auditLogs": "One-to-Many (SetNull on delete)",
+          "orders": "One-to-Many",
+          "payments": "One-to-Many",
+          "wallet": "One-to-One",
+          "tradingAccounts": "One-to-Many",
+          "notifications": "One-to-Many",
+          "payouts": "One-to-Many",
+          "kycSubmissions": "One-to-Many"
+        }
+      },
+      "refreshToken_model": {
+        "file": "apps/api/prisma/schema.prisma",
+        "lines": "178-190",
+        "purpose": "Store hashed refresh tokens for session management",
+        "fields": {
+          "id": "UUID primary key",
+          "userId": "Foreign key to User",
+          "tokenHash": "Hashed token (bcrypt)",
+          "expiresAt": "Expiration timestamp (default: 7 days)",
+          "createdAt": "Creation timestamp"
+        },
+        "lifecycle": "Created on login, deleted on logout or password change"
+      }
+    },
+    "seedScript": {
+      "file": "apps/api/prisma/seed.ts",
+      "purpose": "Development database seeding with test accounts",
+      "accounts": [
+        {
+          "role": "ADMIN",
+          "email": "admin@tradeing.local",
+          "password": "Admin@12345",
+          "firstName": "Admin",
+          "lastName": "Test",
+          "isEmailVerified": "true",
+          "isActive": "true"
+        },
+        {
+          "role": "USER",
+          "email": "user@tradeing.local",
+          "password": "User@12345",
+          "firstName": "User",
+          "lastName": "Test",
+          "isEmailVerified": "true",
+          "isActive": "true"
+        }
+      ],
+      "features": [
+        "Idempotent (checks existing users before creating)",
+        "Uses bcrypt for password hashing",
+        "Creates AuditLog entry for each account",
+        "Displays credentials after seeding"
+      ]
+    }
+  },
+  "frontend": {
+    "framework": "Next.js 13+ (App Router)",
+    "language": "TypeScript + React",
+    "styling": "Tailwind CSS",
+    "authentication": {
+      "context": "apps/web/lib/auth-context.tsx",
+      "storage": "localStorage (tokens)",
+      "implementation": "React Context API for auth state management"
+    },
+    "adminPanel": {
+      "basePath": "apps/web/app/admin",
+      "structure": {
+        "mainPage": "apps/web/app/admin/page.tsx",
+        "layout": "apps/web/components/layout/admin-layout.tsx",
+        "protectedRoute": "apps/web/components/protected-route.tsx"
+      },
+      "pages": [
+        {
+          "path": "/admin",
+          "file": "apps/web/app/admin/page.tsx",
+          "name": "Dashboard",
+          "features": [
+            "System health status",
+            "Platform overview (users, plans, orders)",
+            "Trading accounts summary",
+            "Financial overview (order values)",
+            "Trading overview (trades, PnL)",
+            "Recent activity feeds"
+          ]
+        },
+        {
+          "path": "/admin/users",
+          "file": "apps/web/app/admin/users/page.tsx",
+          "name": "User Management"
+        },
+        {
+          "path": "/admin/users/:id",
+          "file": "apps/web/app/admin/users/[id]/page.tsx",
+          "name": "User Details"
+        },
+        {
+          "path": "/admin/challenge-plans",
+          "file": "apps/web/app/admin/challenge-plans/page.tsx",
+          "name": "Challenge Plans"
+        },
+        {
+          "path": "/admin/trading-rules",
+          "file": "apps/web/app/admin/trading-rules/page.tsx",
+          "name": "Trading Rules"
+        },
+        {
+          "path": "/admin/rule-sets",
+          "file": "apps/web/app/admin/rule-sets/page.tsx",
+          "name": "Rule Sets"
+        },
+        {
+          "path": "/admin/orders",
+          "file": "apps/web/app/admin/orders/page.tsx",
+          "name": "Orders Management"
+        },
+        {
+          "path": "/admin/orders/:id",
+          "file": "apps/web/app/admin/orders/[id]/page.tsx",
+          "name": "Order Details"
+        },
+        {
+          "path": "/admin/trading-accounts",
+          "file": "apps/web/app/admin/trading-accounts/page.tsx",
+          "name": "Trading Accounts"
+        },
+        {
+          "path": "/admin/trading-accounts/:id",
+          "file": "apps/web/app/admin/trading-accounts/[id]/page.tsx",
+          "name": "Trading Account Details"
+        },
+        {
+          "path": "/admin/trades",
+          "file": "apps/web/app/admin/trades/page.tsx",
+          "name": "Trades"
+        },
+        {
+          "path": "/admin/payments",
+          "file": "apps/web/app/admin/payments/page.tsx",
+          "name": "Payments"
+        },
+        {
+          "path": "/admin/payouts",
+          "file": "apps/web/app/admin/payouts/page.tsx",
+          "name": "Payouts"
+        },
+        {
+          "path": "/admin/kyc",
+          "file": "apps/web/app/admin/kyc/page.tsx",
+          "name": "KYC Management"
+        },
+        {
+          "path": "/admin/analytics",
+          "file": "apps/web/app/admin/analytics/page.tsx",
+          "name": "Analytics"
+        },
+        {
+          "path": "/admin/notifications",
+          "file": "apps/web/app/admin/notifications/page.tsx",
+          "name": "Notifications"
+        },
+        {
+          "path": "/admin/audit-logs",
+          "file": "apps/web/app/admin/audit-logs/page.tsx",
+          "name": "Audit Logs"
+        },
+        {
+          "path": "/admin/settings",
+          "file": "apps/web/app/admin/settings/page.tsx",
+          "name": "Settings"
+        },
+        {
+          "path": "/admin/health",
+          "file": "apps/web/app/admin/health/page.tsx",
+          "name": "System Health"
+        }
+      ],
+      "adminLayout": {
+        "file": "apps/web/components/layout/admin-layout.tsx",
+        "lines": "1-350",
+        "features": {
+          "sidebar": {
+            "desktop": "Fixed left sidebar (270px width on lg+)",
+            "mobile": "Drawer overlay with toggle",
+            "branding": "TRADEING logo with ADMIN badge"
+          },
+          "navigation": "16 main admin menu items with icons",
+          "profileMenu": {
+            "dropdown": "Shows admin name, email, logout button",
+            "avatar": "Circle with initials from firstName/lastName"
+          },
+          "responsive": {
+            "desktop": "Full sidebar navigation",
+            "tablet": "Responsive layout",
+            "mobile": "Hamburger menu with overlay drawer"
+          },
+          "styling": {
+            "colors": "Dark theme (from-[#0B1020] to-[#0a0d1a])",
+            "accent": "Purple gradient ([#573BFF] to [#7c5dff])",
+            "icons": "Lucide React icons"
+          }
+        }
+      },
+      "protectedRoute": {
+        "file": "apps/web/components/protected-route.tsx",
+        "lines": "1-48",
+        "implementation": {
+          "type": "Client Component wrapper",
+          "checks": [
+            "User authentication status (checks useAuth hook)",
+            "Role matching (if requireRole specified)",
+            "Loading state (shows spinner while loading)"
+          ],
+          "behavior": {
+            "not_authenticated": "Redirects to /login",
+            "wrong_role_admin": "Redirects to /dashboard",
+            "wrong_role_user": "Redirects to /admin",
+            "valid": "Renders children"
+          },
+          "usage": "<ProtectedRoute requireRole='ADMIN'>{children}</ProtectedRoute>"
+        }
+      },
+      "adminDashboardPage": {
+        "file": "apps/web/app/admin/page.tsx",
+        "lines": "1-350",
+        "features": {
+          "authentication": "Uses ProtectedRoute with requireRole='ADMIN'",
+          "layout": "Wrapped in AdminLayout component",
+          "dataFetching": [
+            "Uses dashboardApi.getAdminDashboard()",
+            "Uses adminApi.getHealth()",
+            "Parallel Promise.all for efficiency"
+          ],
+          "errorHandling": "Displays error message if fetch fails",
+          "loadingState": "Shows loading indicator while data fetches",
+          "sections": {
+            "systemHealth": {
+              "metrics": [
+                "Database connection status (connected/error)",
+                "WebSocket availability",
+                "Notifications availability"
+              ],
+              "lastChecked": "Timestamp display"
+            },
+            "platformOverview": {
+              "metrics": [
+                "Total Users (count)",
+                "Active Users (green badge)",
+                "Challenge Plans",
+                "Total Orders / Pending / Paid Orders"
+              ]
+            },
+            "tradingAccounts": {
+              "metrics": [
+                "Total Accounts",
+                "Active / Passed / Breached accounts",
+                "Link to detailed view"
+              ]
+            },
+            "financialOverview": {
+              "metrics": [
+                "Total Order Value",
+                "Total Paid Order Value",
+                "Pending Payments Value"
+              ],
+              "formatting": "Currency format with Intl.NumberFormat"
+            },
+            "tradingOverview": {
+              "metrics": [
+                "Total Trades",
+                "Open Positions",
+                "Closed Trades",
+                "Aggregate Realized PnL (green/red based on sign)",
+                "Aggregate Unrealized PnL"
+              ]
+            },
+            "recentActivity": {
+              "users": "Last 5 users with name, email, role, creation date",
+              "orders": "Last 5 orders with status badges (PAID/PENDING/etc)",
+              "accounts": "Last 5 trading accounts with status colors",
+              "trades": "Last 5 trades with side indicators (BUY/SELL)"
+            }
+          }
+        }
+      }
+    },
+    "apiClient": {
+      "file": "apps/web/lib/admin-api.ts",
+      "baseUrl": "process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'",
+      "authentication": "Bearer token in Authorization header",
+      "endpoints": {
+        "users": {
+          "getUsers": "GET /admin/users (with pagination/filters)",
+          "getUserById": "GET /admin/users/:id",
+          "updateUserStatus": "PATCH /admin/users/:id/status"
+        },
+        "tradingAccounts": {
+          "getTradingAccounts": "GET /admin/trading-accounts",
+          "getTradingAccountById": "GET /admin/trading-accounts/:id",
+          "updateTradingAccountStatus": "PATCH /admin/trading-accounts/:id/status"
+        },
+        "orders": {
+          "getOrders": "GET /admin/orders",
+          "getOrderById": "GET /admin/orders/:id",
+          "approvePayment": "POST /admin/orders/:id/approve-payment"
+        },
+        "auditLogs": {
+          "getAuditLogs": "GET /admin/audit-logs"
+        },
+        "health": {
+          "getHealth": "GET /admin/health"
+        }
+      },
+      "errorHandling": {
+        "implementation": "handleResponse() helper",
+        "behavior": [
+          "Checks response.ok status",
+          "Throws Error with message if not ok",
+          "Returns parsed JSON on success"
+        ]
+      }
+    },
+    "routing": {
+      "authentication_flow": {
+        "unauthenticated": "User lands on /login",
+        "login_success": "Redirects to /dashboard (USER) or /admin (ADMIN)",
+        "unauthorized_access": "Redirected back to appropriate dashboard"
+      },
+      "roleBasedRouting": {
+        "admin_routes": "/admin/* protected by requireRole='ADMIN'",
+        "user_routes": "/dashboard/* protected by requireRole='USER'",
+        "enforcement": "Client-side ProtectedRoute component + API-side RolesGuard"
+      }
+    }
+  },
+  "securityPatterns": {
+    "authentication": {
+      "passwordHashing": "bcrypt with salt rounds = 10",
+      "tokenStorage": "localStorage (accessToken, refreshToken) - frontend",
+      "tokenTransport": "Authorization: Bearer {token} header",
+      "refreshTokenHashing": "Hashed with bcrypt before storage in database"
+    },
+    "authorization": {
+      "strategy": "Role-based Access Control (RBAC)",
+      "roles": ["ADMIN", "USER"],
+      "implementation": {
+        "backend": "RolesGuard + @Roles() decorator on routes",
+        "frontend": "ProtectedRoute component with requireRole prop",
+        "dualValidation": "Both client and server-side checks"
+      }
+    },
+    "auditTrail": {
+      "coverage": "Critical user and admin actions logged",
+      "retention": "No explicit pruning - all history preserved",
+      "metadata": "JSON flexible structure for context"
+    },
+    "accountProtection": {
+      "inactiveAccounts": "isActive flag prevents login",
+      "sessionControl": "Can revoke all other sessions via logoutAllOtherSessions",
+      "passwordChange": "Invalidates all sessions on password change",
+      "selfDeactivation": "Admin cannot deactivate own account"
+    }
+  },
+  "dataModels": {
+    "enums": {
+      "Role": ["ADMIN", "USER"],
+      "ChallengeStatus": ["DRAFT", "ACTIVE", "INACTIVE"],
+      "OrderStatus": ["PENDING", "PAID", "CANCELLED", "FAILED", "REFUNDED"],
+      "TradingAccountStatus": ["PENDING", "ACTIVE", "PASSED", "BREACHED", "SUSPENDED", "CLOSED"],
+      "AccountStage": ["CHALLENGE", "VERIFICATION", "FUNDED"],
+      "TradeStatus": ["OPEN", "CLOSED", "CANCELLED"],
+      "NotificationType": "12+ types (ACCOUNT_CREATED, TRADE_OPENED, etc)",
+      "NotificationPriority": ["LOW", "NORMAL", "HIGH", "CRITICAL"],
+      "PayoutStatus": ["PENDING", "APPROVED", "PROCESSING", "COMPLETED", "REJECTED", "FAILED"],
+      "KycStatus": ["NOT_SUBMITTED", "PENDING", "APPROVED", "REJECTED", "RESUBMISSION_REQUESTED"]
+    }
+  },
+  "fileReferences": {
+    "backend": {
+      "authentication": {
+        "module": "apps/api/src/auth/auth.module.ts",
+        "service": "apps/api/src/auth/auth.service.ts",
+        "jwtStrategy": "apps/api/src/auth/strategies/jwt.strategy.ts",
+        "jwtGuard": "apps/api/src/auth/guards/jwt-auth.guard.ts",
+        "rolesGuard": "apps/api/src/auth/guards/roles.guard.ts",
+        "rolesDecorator": "apps/api/src/auth/decorators/roles.decorator.ts",
+        "currentUserDecorator": "apps/api/src/auth/decorators/current-user.decorator.ts"
+      },
+      "admin": {
+        "module": "apps/api/src/admin/admin.module.ts",
+        "controller": "apps/api/src/admin/admin.controller.ts",
+        "service": "apps/api/src/admin/admin.service.ts",
+        "subServices": [
+          "apps/api/src/admin/admin-trading-accounts.service.ts",
+          "apps/api/src/admin/admin-payments.service.ts",
+          "apps/api/src/admin/admin-payouts.service.ts",
+          "apps/api/src/admin/admin-kyc.service.ts",
+          "apps/api/src/admin/admin-trades.service.ts"
+        ]
+      },
+      "database": {
+        "schema": "apps/api/prisma/schema.prisma",
+        "seed": "apps/api/prisma/seed.ts",
+        "migrations": "apps/api/prisma/migrations/*"
+      }
+    },
+    "frontend": {
+      "adminPages": {
+        "dashboard": "apps/web/app/admin/page.tsx",
+        "users": "apps/web/app/admin/users/page.tsx",
+        "userDetail": "apps/web/app/admin/users/[id]/page.tsx",
+        "tradingAccounts": "apps/web/app/admin/trading-accounts/page.tsx",
+        "accountDetail": "apps/web/app/admin/trading-accounts/[id]/page.tsx",
+        "orders": "apps/web/app/admin/orders/page.tsx",
+        "orderDetail": "apps/web/app/admin/orders/[id]/page.tsx",
+        "trades": "apps/web/app/admin/trades/page.tsx",
+        "payments": "apps/web/app/admin/payments/page.tsx",
+        "payouts": "apps/web/app/admin/payouts/page.tsx",
+        "kyc": "apps/web/app/admin/kyc/page.tsx",
+        "auditLogs": "apps/web/app/admin/audit-logs/page.tsx",
+        "notifications": "apps/web/app/admin/notifications/page.tsx",
+        "analytics": "apps/web/app/admin/analytics/page.tsx",
+        "settings": "apps/web/app/admin/settings/page.tsx",
+        "health": "apps/web/app/admin/health/page.tsx"
+      },
+      "components": {
+        "adminLayout": "apps/web/components/layout/admin-layout.tsx",
+        "protectedRoute": "apps/web/components/protected-route.tsx"
+      },
+      "api": {
+        "adminApi": "apps/web/lib/admin-api.ts",
+        "adminKycApi": "apps/web/lib/admin-kyc-api.ts",
+        "adminNotificationApi": "apps/web/lib/admin-notification-api.ts",
+        "adminTradesApi": "apps/web/lib/admin-trades-api.ts"
+      }
+    }
+  },
+  "architecturalPatterns": {
+    "backend": {
+      "modulePattern": "Feature-based modules (Auth, Admin, Payments, etc)",
+      "layering": ["Controllers (routes/request handling)", "Services (business logic)", "Prisma ORM (data access)"],
+      "guardPattern": "Guard composition for multi-level protection (JwtAuthGuard + RolesGuard)",
+      "decoratorPattern": "Metadata via @Roles() for declarative authorization",
+      "eventDriven": "EventEmitter2 for notifications and async operations"
+    },
+    "frontend": {
+      "contextAPI": "AuthContext for global auth state",
+      "componentWrappers": "ProtectedRoute for route-level access control",
+      "layoutPattern": "AdminLayout provides navigation and structure",
+      "apiClientPattern": "Centralized adminApi module with method composition",
+      "clientComponent": "Use 'use client' directive for interactive admin pages"
+    },
+    "shared": {
+      "roleEnumAlignment": "Same Role enum values in Prisma schema and frontend types",
+      "auditPattern": "Centralized AuditLog model for compliance",
+      "errorHandling": "Consistent error responses with meaningful messages"
+    }
+  },
+  "recommendations": {
+    "security": [
+      "Consider implementing CSRF protection if admin changes state via GET",
+      "Add rate limiting on authentication endpoints",
+      "Implement email verification requirement before admin access",
+      "Add session timeout and re-authentication for sensitive operations",
+      "Consider implementing 2FA for admin accounts"
+    ],
+    "scalability": [
+      "Cache dashboard statistics for high-volume periods",
+      "Implement pagination for all list endpoints (already done)",
+      "Consider adding search indexing for large user bases",
+      "Monitor audit log table growth - consider archival strategy"
+    ],
+    "monitoring": [
+      "Add logging for all role check failures",
+      "Track failed login attempts per user",
+      "Monitor admin action frequency for anomalies",
+      "Set up alerts for privilege escalation attempts"
+    ],
+    "testing": [
+      "Integration tests for guard chain (JWT + Roles)",
+      "E2E tests for role-based access to admin routes",
+      "Audit log verification tests",
+      "Session invalidation tests (password change, logout all sessions)"
+    ]
+  },
+  "extensionPoints": {
+    "adding_new_role": "Add to Role enum in schema.prisma, update frontend type definitions",
+    "new_admin_feature": "Create subcontroller in admin module following AdminTradingAccountsController pattern",
+    "audit_tracking": "Create AuditLog entry in service methods - use existing pattern",
+    "notifications": "Use EventEmitter2 pattern seen in sendNotification method",
+    "admin_pages": "Create new TSX file in /admin/* directory, wrap with ProtectedRoute, use adminApi"
+  }
+}

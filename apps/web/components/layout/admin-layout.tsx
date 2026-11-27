@@ -71,6 +71,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   const navigation: NavItem[] = [
     { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
     { name: 'Users', href: '/admin/users', icon: Users },
+    { name: 'Manager Management', href: '/admin/managers', icon: Briefcase },
     { name: 'Challenge Plans', href: '/admin/challenge-plans', icon: Target },
     { name: 'Trading Rules', href: '/admin/trading-rules', icon: FileText },
     { name: 'Rule Sets', href: '/admin/rule-sets', icon: Files },

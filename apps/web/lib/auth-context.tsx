@@ -77,7 +77,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
-    const response = await api.login({ email, password });
+    // Use unified login that handles all roles
+    const response = await api.unifiedLogin(email, password);
     localStorage.setItem('accessToken', response.accessToken);
     localStorage.setItem('refreshToken', response.refreshToken);
     setAccessToken(response.accessToken);

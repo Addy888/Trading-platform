@@ -12,7 +12,9 @@ datasource db {
 }
 
 enum Role {
+  SUPER_ADMIN
   ADMIN
+  MANAGER
   USER
 }
 
@@ -82,6 +84,12 @@ enum NotificationType {
   DAILY_RESET
 }
 
+enum ManagerStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
 enum NotificationPriority {
   LOW
   NORMAL
@@ -146,6 +154,8 @@ model User {
   brokerPositions        BrokerPosition[]
   brokerHoldings         BrokerHolding[]
   brokerPortfolioSyncs   BrokerPortfolioSync[]
+  managedBy              UserManagerAssignment? @relation("managedBy")
+  manager                Manager?
 
   @@map("users")
 }
@@ -938,4 +948,103 @@ model BrokerPortfolioSync {
   @@index([status])
   @@index([startedAt])
   @@map("broker_portfolio_syncs")
+}
+
+// Manager Models for Manager Panel
+model Manager {
+  id              String        @id @default(uuid())
+  userId          String?       @unique // Link to User table (role=MANAGER)
+  managerId       String        @unique // Unique Manager ID like MGR-001
+  status          ManagerStatus @default(ACTIVE)
+  
+  // Track if password change is required on first login
+  requiresPasswordChange Boolean @default(true)
+  
+  // Last login tracking
+  lastLoginAt     DateTime?
+  lastLoginIp     String?
+  
+  // Created/Updated by admin
+  createdByAdminId String
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  
+  // Relations
+  user            User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  permissions     ManagerPermission[]
+  assignedUsers   UserManagerAssignment[]
+  auditLogs       ManagerAuditLog[]
+  loginHistory    ManagerLoginHistory[]
+  
+  @@index([status])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("managers")
+}
+
+model ManagerPermission {
+  id          String   @id @default(uuid())
+  managerId   String
+  permission  String   // e.g., "VIEW_USERS", "EDIT_USER_PROFILE", "VIEW_ACCOUNTS", etc.
+  granted     Boolean  @default(true)
+  grantedAt   DateTime @default(now())
+  grantedBy   String   // Admin ID who granted
+  
+  manager     Manager  @relation(fields: [managerId], references: [id], onDelete: Cascade)
+  
+  @@unique([managerId, permission])
+  @@index([managerId])
+  @@map("manager_permissions")
+}
+
+model UserManagerAssignment {
+  id          String   @id @default(uuid())
+  managerId   String
+  userId      String   @unique // User can only be managed by one manager
+  assignedAt  DateTime @default(now())
+  assignedBy  String   // Admin ID
+  notes       String?  @db.Text
+  
+  manager     Manager  @relation(fields: [managerId], references: [id], onDelete: Cascade)
+  user        User     @relation("managedBy", fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([managerId, userId])
+  @@index([managerId])
+  @@index([userId])
+  @@map("user_manager_assignments")
+}
+
+model ManagerAuditLog {
+  id          String   @id @default(uuid())
+  managerId   String
+  action      String   // "LOGIN", "LOGOUT", "PROFILE_CHANGED", "USER_ASSIGNED", etc.
+  entityType  String?  // "User", "TradingAccount", etc.
+  entityId    String?
+  metadata    Json?
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+  
+  manager     Manager  @relation(fields: [managerId], references: [id], onDelete: Cascade)
+  
+  @@index([managerId, createdAt])
+  @@index([action, createdAt])
+  @@index([managerId, action])
+  @@map("manager_audit_logs")
+}
+
+model ManagerLoginHistory {
+  id          String   @id @default(uuid())
+  managerId   String
+  ipAddress   String?
+  userAgent   String?  @db.Text
+  loginAt     DateTime @default(now())
+  logoutAt    DateTime?
+  success     Boolean  @default(true)
+  failureReason String? @db.Text
+  
+  manager     Manager  @relation(fields: [managerId], references: [id], onDelete: Cascade)
+  
+  @@index([managerId, loginAt])
+  @@index([managerId])
+  @@map("manager_login_history")
 }
