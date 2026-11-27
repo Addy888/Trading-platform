@@ -79,9 +79,33 @@ export default function ManagerLayout({ children }: { children: React.ReactNode 
             expanded={sidebarOpen}
           />
           <NavLink
-            href="/manager/users"
+            href="/manager/traders"
             icon={<Users className="w-5 h-5" />}
-            label="Assigned Users"
+            label="My Traders"
+            expanded={sidebarOpen}
+          />
+          <NavLink
+            href="/manager/tickets"
+            icon={<AlertCircle className="w-5 h-5" />}
+            label="Support Tickets"
+            expanded={sidebarOpen}
+          />
+          <NavLink
+            href="/manager/conversations"
+            icon={<AlertCircle className="w-5 h-5" />}
+            label="Conversations"
+            expanded={sidebarOpen}
+          />
+          <NavLink
+            href="/manager/accounts"
+            icon={<Users className="w-5 h-5" />}
+            label="Trading Accounts"
+            expanded={sidebarOpen}
+          />
+          <NavLink
+            href="/manager/escalations"
+            icon={<AlertCircle className="w-5 h-5" />}
+            label="Escalations"
             expanded={sidebarOpen}
           />
           <NavLink
