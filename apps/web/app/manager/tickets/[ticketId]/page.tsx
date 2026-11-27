@@ -60,7 +60,7 @@ export default function TicketDetailPage() {
       setError('');
 
       const response = await fetch(
-        `http://localhost:3001/support-tickets/${ticketId}`,
+        `http://localhost:3001/api/support-tickets/${ticketId}`,
         {
           headers: {
             'Authorization': `Bearer ${accessToken}`,
@@ -90,7 +90,7 @@ export default function TicketDetailPage() {
     try {
       setSending(true);
       const response = await fetch(
-        `http://localhost:3001/support-tickets/${ticketId}/messages`,
+        `http://localhost:3001/api/support-tickets/${ticketId}/messages`,
         {
           method: 'POST',
           headers: {
@@ -120,7 +120,7 @@ export default function TicketDetailPage() {
     try {
       setSending(true);
       const response = await fetch(
-        `http://localhost:3001/support-tickets/${ticketId}/internal-notes`,
+        `http://localhost:3001/api/support-tickets/${ticketId}/internal-notes`,
         {
           method: 'POST',
           headers: {
@@ -150,7 +150,7 @@ export default function TicketDetailPage() {
     try {
       setSending(true);
       const response = await fetch(
-        `http://localhost:3001/support-tickets/${ticketId}/status`,
+        `http://localhost:3001/api/support-tickets/${ticketId}/status`,
         {
           method: 'PATCH',
           headers: {

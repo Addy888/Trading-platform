@@ -59,7 +59,7 @@ function ManagerDashboardContent() {
       if (accessToken) {
         try {
           const response = await fetch(
-            'http://localhost:3001/support-tickets/assigned?page=1&limit=1000',
+            'http://localhost:3001/api/support-tickets/assigned?page=1&limit=1000',
             {
               headers: {
                 'Authorization': `Bearer ${accessToken}`,

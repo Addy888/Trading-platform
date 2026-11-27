@@ -42,7 +42,7 @@ export default function TicketsPage() {
       }
       
       const response = await fetch(
-        `http://localhost:3001/support-tickets/assigned?${params.toString()}`,
+        `http://localhost:3001/api/support-tickets/assigned?${params.toString()}`,
         {
           headers: {
             'Authorization': `Bearer ${accessToken}`,

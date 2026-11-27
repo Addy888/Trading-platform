@@ -32,7 +32,7 @@ export default function TradersPage() {
       setError('');
 
       const response = await fetch(
-        'http://localhost:3001/managers/self/assigned-users?page=1&limit=50',
+        'http://localhost:3001/api/managers/self/assigned-users?page=1&limit=50',
         {
           headers: {
             'Authorization': `Bearer ${accessToken}`,
@@ -46,7 +46,9 @@ export default function TradersPage() {
       }
 
       const data = await response.json();
-      setTraders(data.users || []);
+      // Map assignments to trader format
+      const traderList = (data.data || []).map((assignment: any) => assignment.user);
+      setTraders(traderList);
     } catch (err) {
       console.error('Error loading traders:', err);
       setError(err instanceof Error ? err.message : 'Failed to load traders');
