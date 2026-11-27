@@ -125,6 +125,22 @@ enum PaymentStatusExtended {
   REFUNDED
 }
 
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_FOR_USER
+  ESCALATED
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
 model User {
   id              String   @id @default(uuid())
   email           String   @unique
@@ -156,6 +172,7 @@ model User {
   brokerPortfolioSyncs   BrokerPortfolioSync[]
   managedBy              UserManagerAssignment? @relation("managedBy")
   manager                Manager?
+  supportTickets         SupportTicket[]        @relation("UserTickets")
 
   @@map("users")
 }
@@ -951,6 +968,130 @@ model BrokerPortfolioSync {
 }
 
 // Manager Models for Manager Panel
+model SupportTicket {
+  id               String         @id @default(uuid())
+  userId           String         // User who created the ticket
+  managerId        String?        // Manager assigned to this ticket
+  status           TicketStatus   @default(OPEN)
+  priority         TicketPriority @default(MEDIUM)
+  subject          String
+  description      String         @db.Text
+  
+  // Assignment tracking
+  assignedAt       DateTime?
+  assignedBy       String?        // Admin or previous manager
+  
+  // Resolution tracking
+  resolvedAt       DateTime?
+  resolvedBy       String?        // Manager who resolved
+  resolutionNotes  String?        @db.Text
+  
+  // Escalation
+  escalatedAt      DateTime?
+  escalationReason String?        @db.Text
+  escalationNotes  String?        @db.Text
+  
+  // Timestamps
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  
+  // Relations
+  user             User           @relation("UserTickets", fields: [userId], references: [id], onDelete: Cascade)
+  manager          Manager?       @relation("ManagerTickets", fields: [managerId], references: [id], onDelete: SetNull)
+  messages         SupportMessage[]
+  internalNotes    TicketInternalNote[]
+  statusHistory    TicketStatusHistory[]
+  escalations      TicketEscalation[]
+  
+  @@index([userId, createdAt])
+  @@index([managerId, status])
+  @@index([status])
+  @@index([priority])
+  @@map("support_tickets")
+}
+
+model SupportMessage {
+  id               String    @id @default(uuid())
+  ticketId         String
+  senderId         String    // User or Manager ID
+  senderRole       String    // "USER" or "MANAGER"
+  message          String    @db.Text
+  isRead           Boolean   @default(false)
+  readAt           DateTime?
+  createdAt        DateTime  @default(now())
+  
+  ticket           SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  attachments      SupportAttachment[]
+  
+  @@index([ticketId, createdAt])
+  @@index([senderId])
+  @@map("support_messages")
+}
+
+model SupportAttachment {
+  id               String    @id @default(uuid())
+  messageId        String
+  fileName         String
+  fileUrl          String    @db.Text
+  fileSize         Int       // Size in bytes
+  fileType         String    // MIME type
+  uploadedAt       DateTime  @default(now())
+  
+  message          SupportMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  
+  @@index([messageId])
+  @@map("support_attachments")
+}
+
+model TicketInternalNote {
+  id               String    @id @default(uuid())
+  ticketId         String
+  managerId        String    // Only managers can create internal notes
+  note             String    @db.Text
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  
+  ticket           SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  manager          Manager   @relation("InternalNotes", fields: [managerId], references: [id], onDelete: Cascade)
+  
+  @@index([ticketId])
+  @@index([managerId])
+  @@map("ticket_internal_notes")
+}
+
+model TicketStatusHistory {
+  id               String    @id @default(uuid())
+  ticketId         String
+  previousStatus   TicketStatus?
+  newStatus        TicketStatus
+  changedBy        String    // Manager or Admin ID
+  changeReason     String?   @db.Text
+  changedAt        DateTime  @default(now())
+  
+  ticket           SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  
+  @@index([ticketId, changedAt])
+  @@map("ticket_status_history")
+}
+
+model TicketEscalation {
+  id               String    @id @default(uuid())
+  ticketId         String
+  managerId        String    // Manager who escalated
+  escalationReason String    @db.Text
+  priority         TicketPriority
+  adminNotes       String?   @db.Text
+  escalatedAt      DateTime  @default(now())
+  resolvedAt       DateTime?
+  
+  ticket           SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  manager          Manager   @relation("EscalatedBy", fields: [managerId], references: [id], onDelete: Cascade)
+  
+  @@index([ticketId])
+  @@index([managerId])
+  @@map("ticket_escalations")
+}
+
 model Manager {
   id              String        @id @default(uuid())
   userId          String?       @unique // Link to User table (role=MANAGER)
@@ -975,6 +1116,9 @@ model Manager {
   assignedUsers   UserManagerAssignment[]
   auditLogs       ManagerAuditLog[]
   loginHistory    ManagerLoginHistory[]
+  supportTickets  SupportTicket[] @relation("ManagerTickets")
+  internalNotes   TicketInternalNote[] @relation("InternalNotes")
+  escalatedTickets TicketEscalation[] @relation("EscalatedBy")
   
   @@index([status])
   @@index([userId])
