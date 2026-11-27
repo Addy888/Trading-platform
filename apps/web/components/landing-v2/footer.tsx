@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 
 export function AssetsFundedFooter() {
   return (
@@ -11,42 +12,14 @@ export function AssetsFundedFooter() {
           {/* Brand Column */}
           <div className="col-span-1 md:col-span-2">
             <Link href="/" className="inline-block mb-6">
-              <div className="relative h-10 w-40 sm:w-44">
-                {/* Using inline SVG until PNG is provided */}
-                <svg
-                  viewBox="0 0 900 600"
-                  className="w-full h-full object-contain object-left"
-                  style={{ maxHeight: '40px' }}
-                >
-                  <rect width="900" height="600" fill="#000000"/>
-                  
-                  {/* AF Logo Symbol */}
-                  <g transform="translate(250, 120)">
-                    {/* White A shape */}
-                    <path d="M 80 180 L 120 60 L 160 180" stroke="#FFFFFF" strokeWidth="18" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-                    <line x1="90" y1="140" x2="150" y2="140" stroke="#FFFFFF" strokeWidth="18" strokeLinecap="round"/>
-                    
-                    {/* Blue accent in A */}
-                    <path d="M 95 155 L 120 85 L 145 155" stroke="#00A3FF" strokeWidth="12" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-                    
-                    {/* White F shape */}
-                    <line x1="200" y1="60" x2="200" y2="180" stroke="#FFFFFF" strokeWidth="18" strokeLinecap="round"/>
-                    <line x1="200" y1="60" x2="270" y2="60" stroke="#FFFFFF" strokeWidth="18" strokeLinecap="round"/>
-                    <path d="M 200 60 Q 210 70, 220 80 L 250 85" stroke="#00A3FF" strokeWidth="14" fill="none" strokeLinecap="round"/>
-                    <line x1="200" y1="120" x2="250" y2="120" stroke="#FFFFFF" strokeWidth="18" strokeLinecap="round"/>
-                  </g>
-                  
-                  {/* ASSETS text */}
-                  <text x="220" y="380" fontFamily="Arial, sans-serif" fontSize="80" fontWeight="bold" fill="#FFFFFF" letterSpacing="8">ASSETS</text>
-                  
-                  {/* FUNDED text */}
-                  <text x="250" y="470" fontFamily="Arial, sans-serif" fontSize="72" fontWeight="bold" fill="#00A3FF" letterSpacing="16">FUNDED</text>
-                  
-                  {/* Decorative lines */}
-                  <line x1="140" y1="490" x2="220" y2="490" stroke="#00A3FF" strokeWidth="3"/>
-                  <line x1="680" y1="490" x2="760" y2="490" stroke="#00A3FF" strokeWidth="3"/>
-                </svg>
-              </div>
+              <Image
+                src="/images/assets-funded-logo.jpeg"
+                alt="ASSETS FUNDED"
+                width={184}
+                height={122}
+                className="h-10 w-auto object-contain"
+                priority
+              />
             </Link>
             <p className="text-gray-400 max-w-md mb-6">
               Empowering traders worldwide with access to funded trading opportunities. Trade bigger, think smarter, get funded.
@@ -102,9 +75,9 @@ export function AssetsFundedFooter() {
                 </Link>
               </li>
               <li>
-                <a href="mailto:support@assetsfunded.com" className="text-gray-400 hover:text-[#00A3FF] transition-colors">
+                <Link href="/contact" className="text-gray-400 hover:text-[#00A3FF] transition-colors">
                   Contact
-                </a>
+                </Link>
               </li>
               <li>
                 <Link href="/terms" className="text-gray-400 hover:text-[#00A3FF] transition-colors">

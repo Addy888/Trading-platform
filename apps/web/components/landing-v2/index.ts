@@ -1,4 +1,4 @@
-export { PremiumNavbar as AssetsFundedNavbar } from './navbar-premium';
+export { AssetsFundedNavbar } from './navbar';
 export { PremiumHero as HeroSection } from './hero-premium';
 export { PremiumMarketTicker as MarketTicker } from './market-ticker-premium';
 export { PremiumFeatures as FeaturesSection } from './features-premium';
@@ -7,4 +7,4 @@ export { PremiumChallengeSelector as ChallengeSelection } from './challenge-prem
 export { PremiumHowItWorks as HowItWorksSection } from './how-it-works-premium';
 export { PremiumFAQ as FAQSection } from './faq-premium';
 export { PremiumFinalCTA as FinalCTA } from './final-cta-premium';
-export { PremiumFooter as AssetsFundedFooter } from './footer-premium';
+export { AssetsFundedFooter } from './footer';
