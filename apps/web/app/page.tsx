@@ -1,52 +1,15 @@
-'use client';
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '@/lib/auth-context';
-import {
-  AssetsFundedNavbar,
-  HeroSection,
-  MarketTicker,
-  FeaturesSection,
-  StatsSection,
-  ChallengeSelection,
-  HowItWorksSection,
-  FAQSection,
-  FinalCTA,
-  AssetsFundedFooter,
-} from '@/components/landing-v2';
-export default function Home() {
-  const router = useRouter();
-  const { user, loading } = useAuth();
-  useEffect(() => {
-    if (!loading && user) {
-      router.push('/dashboard');
-    }
-  }, [user, loading, router]);
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
-        <div className="flex items-center gap-3">
-          <div className="w-6 h-6 border-2 border-[#1769E8] border-t-transparent rounded-full animate-spin" />
-          <span className="text-[#64748B]">Loading...</span>
-        </div>
-      </div>
-    );
-  }
-  // If user is logged in, they'll be redirected, but show landing page during check
-  return (
-    <div className="min-h-screen bg-white">
-      <AssetsFundedNavbar />
-      <main>
-        <HeroSection />
-        <MarketTicker />
-        <FeaturesSection />
-        <StatsSection />
-        <ChallengeSelection />
-        <HowItWorksSection />
-        <FAQSection />
-        <FinalCTA />
-      </main>
-      <AssetsFundedFooter />
-    </div>
-  );
+﻿import type { Metadata } from 'next';
+import { challengePlansApi } from '@/lib/challenge-plans-api';
+import LandingPage from '@/components/landing-v2/public-landing';
+
+export const metadata: Metadata = {
+  title: 'ASSETS FUNDED | Trading Challenges',
+  description: 'Compare trading challenge fees, account sizes and evaluation rules from ASSETS FUNDED.',
+};
+
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  const catalog = await challengePlansApi.getAllPublic().catch(() => null);
+  return <LandingPage catalog={catalog} />;
 }

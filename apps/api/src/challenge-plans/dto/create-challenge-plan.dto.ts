@@ -1,5 +1,5 @@
 import { IsString, IsNotEmpty, IsOptional, IsNumber, Min, IsEnum } from 'class-validator';
-import { ChallengeStatus } from '@prisma/client';
+import { ChallengeStatus, ChallengeType } from '@prisma/client';
 
 export class CreateChallengePlanDto {
   @IsString()
@@ -22,7 +22,16 @@ export class CreateChallengePlanDto {
   @IsOptional()
   currency?: string;
 
+  @IsEnum(ChallengeType)
+  @IsOptional()
+  challengeType?: ChallengeType;
+
+  @IsNumber()
+  @IsOptional()
+  displayOrder?: number;
+
   @IsString()
   @IsNotEmpty()
   ruleSetId: string;
 }
+

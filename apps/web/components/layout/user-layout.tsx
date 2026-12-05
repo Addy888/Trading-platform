@@ -71,9 +71,8 @@ export function UserLayout({ children }: UserLayoutProps) {
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, group: 'workspace' },
     { name: 'Trading', href: '/dashboard/trading', icon: TrendingUp, group: 'workspace' },
     { name: 'Markets', href: '/dashboard/markets', icon: Globe2, group: 'workspace' },
-    { name: 'Wallet & Deposits', href: '/dashboard/wallet', icon: Wallet, group: 'workspace' },
+    { name: 'Challenge Store', href: '/dashboard/challenge-store', icon: Package, group: 'workspace' },
     { name: 'Trading Accounts', href: '/dashboard/accounts', icon: Briefcase, group: 'workspace' },
-    { name: 'Challenges', href: '/dashboard/challenges', icon: Target, group: 'workspace' },
     
     // ACCOUNT group
     { name: 'My Orders', href: '/dashboard/orders', icon: Package, group: 'account' },

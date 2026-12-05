@@ -7,7 +7,10 @@ export interface ChallengePlan {
   accountSize: string;
   price: string;
   currency: string;
+  challengeType: 'TWO_STEP' | 'ONE_STEP' | 'INSTANT_FUNDING';
   status: 'DRAFT' | 'ACTIVE' | 'INACTIVE';
+  displayOrder: number;
+  isFeatured: boolean;
   ruleSetId: string;
   createdAt: string;
   updatedAt: string;
@@ -37,6 +40,9 @@ export interface CreateChallengePlanDto {
   accountSize: number;
   price: number;
   currency?: string;
+  challengeType?: 'TWO_STEP' | 'ONE_STEP' | 'INSTANT_FUNDING';
+  displayOrder?: number;
+  isFeatured?: boolean;
   ruleSetId: string;
 }
 

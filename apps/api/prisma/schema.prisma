@@ -31,6 +31,12 @@ enum ChallengeStatus {
   INACTIVE
 }
 
+enum ChallengeType {
+  TWO_STEP
+  ONE_STEP
+  INSTANT_FUNDING
+}
+
 enum OrderStatus {
   PENDING
   PAID
@@ -258,7 +264,10 @@ model ChallengePlan {
   accountSize Decimal         @db.Decimal(12, 2)
   price       Decimal         @db.Decimal(10, 2)
   currency    String          @default("USD")
+  challengeType ChallengeType  @default(TWO_STEP)
   status      ChallengeStatus @default(DRAFT)
+  displayOrder Int            @default(0)
+  isFeatured  Boolean         @default(false)
   ruleSetId   String
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
@@ -1192,3 +1201,4 @@ model ManagerLoginHistory {
   @@index([managerId])
   @@map("manager_login_history")
 }
+

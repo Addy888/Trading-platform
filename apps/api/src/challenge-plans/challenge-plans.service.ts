@@ -82,7 +82,7 @@ export class ChallengePlansService {
           },
         },
       },
-      orderBy: { createdAt: 'desc' },
+      orderBy: [{ displayOrder: 'asc' }, { createdAt: 'desc' }],
     });
   }
 
