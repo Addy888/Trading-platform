@@ -37,11 +37,32 @@ export default function LandingPage({catalog}:{catalog:ChallengePlan[]|null}){
   const root=useRef<HTMLDivElement>(null);
   useEffect(()=>{if(!loading && user) router.push('/dashboard');},[user,loading,router]);
   useEffect(()=>{
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add('entered');observer.unobserve(entry.target);}
-    }),{threshold:.08});
-    root.current?.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-    return ()=>observer.disconnect();
+    const page = root.current;
+    if (!page || !('IntersectionObserver' in window)) return;
+
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('entered');
+        reveal.unobserve(entry.target);
+      }
+    }, { threshold: 0.08 });
+    page.querySelectorAll('.reveal, .pricing h2, .final h2, .steps article').forEach(el => reveal.observe(el));
+
+    const visibility = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute('data-moving', entry.isIntersecting);
+      }
+    });
+    page.querySelectorAll('.hero, .terminal').forEach(el => visibility.observe(el));
+    const syncVisibility = () => page.toggleAttribute('data-background', document.hidden);
+    syncVisibility();
+    document.addEventListener('visibilitychange', syncVisibility);
+    return () => {
+      reveal.disconnect();
+      visibility.disconnect();
+      document.removeEventListener('visibilitychange', syncVisibility);
+    };
   },[]);
   return <div ref={root} className={styles.page} id="home">
     <a href="#main" className="skip">Skip to content</a>
@@ -50,7 +71,15 @@ export default function LandingPage({catalog}:{catalog:ChallengePlan[]|null}){
       <Brand/><nav aria-label="Main navigation">{nav.map(([label,id])=><a href={'#'+id} key={id}>{label}</a>)}</nav>
       <div className="actions"><Link href="/login">Login</Link><Link className="primary" href="/register">Get Started <ArrowUpRight size={16}/></Link><button ref={toggle} aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} aria-controls="mobile-links" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>
     </div><div id="mobile-links" className={'mobileMenu '+(menu?'opened':'')} inert={!menu}><nav aria-label="Mobile navigation">{nav.map(([label,id])=><a href={'#'+id} key={id} onClick={()=>setMenu(false)}>{label}</a>)}</nav></div></header>
-    <main id="main"><section className="hero"><div className="wrap heroGrid">
+    <main id="main"><section className="hero">
+      <svg className="network" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        {[[[42,90],[105,54],[155,115],[232,78]],[[474,290],[539,231],[606,257],[649,201]],[[788,44],[846,75],[907,39],[976,110]]].map((points, layer) => (
+          <g key={layer}>
+            <polyline points={points.map(point => point.join(',')).join(' ')} fill="none" stroke="currentColor" strokeWidth=".7"/>
+            {points.map(([x,y]) => <circle key={x} cx={x} cy={y} r={1.6 + layer * .35} fill="currentColor"/>)}
+          </g>
+        ))}
+      </svg><div className="wrap heroGrid">
       <div className="intro"><span className="eyebrow">Proprietary trading challenges</span>
       <h1>Trade your skill.<br/><em>Unlock your<br/>potential.</em></h1>
       <p>Take on trading challenges, demonstrate your skills, and progress through a structured trading evaluation.</p>

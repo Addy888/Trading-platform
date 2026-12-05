@@ -10,7 +10,7 @@ export function MarketStudy({ compact = false }: { compact?: boolean }) {
       <radialGradient id={id+'halo'}><stop stopColor="#b5d8ff" stopOpacity=".8"/><stop offset="1" stopColor="#eff6ff" stopOpacity="0"/></radialGradient>
     </defs>
     <ellipse cx="300" cy="210" rx="270" ry="154" fill={'url(#'+id+'halo)'}/>
-    <g fill="none" stroke="#a4c6ed" strokeWidth=".8">
+    <g className="perspectiveGrid" fill="none" stroke="#a4c6ed" strokeWidth=".8">
       {Array.from({length:19},(_,i)=><path key={i} d={`M ${19+i*17} ${224+i*5.2} l 213 -103`}/>)}
       {Array.from({length:15},(_,i)=><path key={i} d={`M ${19+i*15.2} ${224-i*7.35} l 306 94`}/>)}
     </g>
@@ -24,6 +24,6 @@ export function MarketStudy({ compact = false }: { compact?: boolean }) {
         <path d={`M ${x+1} ${y+3} l 6 -4 v ${height} l -6 4z`} fill={down?'#7d9cbf':'#164fb1'}/>
       </g>;
     })}</g>
-    {!compact && <g fill="none" stroke="#377ddd"><path d="M 70 114 h 50 l 15 15 M 409 229 h 50 l 14 -14" strokeWidth="1"/><circle cx="70" cy="114" r="3"/><circle cx="473" cy="215" r="3"/></g>}
+    {!compact && <g fill="none" stroke="#377ddd"><path className="studyLine" pathLength="1" d="M 70 114 h 50 l 15 15 M 409 229 h 50 l 14 -14" strokeWidth="1"/><circle cx="70" cy="114" r="3"/><circle cx="473" cy="215" r="3"/></g>}
   </svg>;
 }

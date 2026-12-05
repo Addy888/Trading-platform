@@ -55,3 +55,63 @@
 @keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:no-preference){:global(html):has(.page){scroll-behavior:smooth}}
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    --motion-ease: cubic-bezier(.22,.68,.24,1);
+    :global(.hero) { position: relative; isolation: isolate; }
+    :global(.hero)::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse at 72% 57%, #1769e80d, transparent 55%);
+      animation: ambient 16s ease-in-out infinite alternate;
+    }
+    :global(.network) {
+      display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: -1; pointer-events: none; color: var(--blue); opacity: .18;
+    }
+    :global(.network) g { animation: parallax 18s ease-in-out infinite alternate; }
+    :global(.network) g:nth-child(2) { animation-duration: 24s; animation-direction: alternate-reverse; }
+    :global(.network) g:last-child { animation-delay: -9s; }
+    :global(.network) circle { filter: drop-shadow(0 0 2px #78acfa); }
+    :global(.perspectiveGrid) { animation: gridDrift 10s ease-in-out infinite alternate; }
+    :global(.studyLine) { stroke-dasharray: 1; animation: draw 1.2s var(--motion-ease) both; }
+    :global(.terminal) { animation: hoverMockup 8s ease-in-out infinite; }
+    :global(.steps) article { --step-delay: 0ms; }
+    :global(.steps) article:nth-child(2) { --step-delay: 70ms; }
+    :global(.steps) article:nth-child(3) { --step-delay: 140ms; }
+    :global(.steps) article:nth-child(4) { --step-delay: 210ms; }
+    :global(.steps) article:global(.entered) { animation-delay: var(--step-delay); }
+    :global(.steps) article:global(.entered)::after {
+      transform-origin: left; animation: connect .45s var(--motion-ease) var(--step-delay) both;
+    }
+    :global(.steps) article:global(.entered) svg { animation: iconIn .5s var(--motion-ease) var(--step-delay) both; }
+    :global(.cards) article { transition: transform .3s var(--motion-ease), border-color .3s, box-shadow .3s; }
+    :global(.cards) article:focus-within { border-color: #8eb6ee; box-shadow: 0 7px 18px #1554b812; }
+    :global(.selector) button:active { transform: scale(.97); }
+    :global(.selector) button { transition: background .2s, color .2s, transform .2s; }
+    :global(.cardButton) svg { transition: transform .2s var(--motion-ease); }
+    @media (hover: hover) and (pointer: fine) {
+      :global(.cards) article:hover { transform: translateY(-3px); border-color: #8eb6ee; box-shadow: 0 8px 20px #1554b814; }
+      :global(.cardButton):hover svg { transform: translate(2px,-2px); }
+    }
+    @media (max-width: 680px) {
+      :global(.network) g:not(:first-child) { display: none; }
+      :global(.terminal) { animation: none; }
+    }
+    :global(.hero):not([data-moving])::before,
+    :global(.hero):not([data-moving]) :is(g,path),
+    :global(.terminal):not([data-moving]),
+    :global(.terminal):not([data-moving]) g,
+    &[data-background] :is(g,path,figure),
+    &[data-background] :global(.hero)::before { animation-play-state: paused; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page :global(.network) { display: none; }
+}
+@keyframes ambient { to { transform: translateX(-5%); } }
+@keyframes parallax { to { transform: translate(10px,-6px); } }
+@keyframes gridDrift { to { transform: translate(1px,-2px); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hoverMockup { 50% { transform: perspective(1200px) translateY(-3px) rotateX(.45deg); } }
+@keyframes connect { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes iconIn { from { opacity: .65; transform: scale(.92); } }
