@@ -16,9 +16,9 @@ export default function ManagerLoginPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-black to-[#0A0A0F]">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-surface">
       <div className="text-center">
-        <p className="text-gray-400">Redirecting to login page...</p>
+        <p className="text-muted">Redirecting to login page...</p>
       </div>
     </div>
   );

@@ -48,15 +48,15 @@ export function ClosePositionDialog({
   };
 
   const pnlNum = unrealizedPnl ? parseFloat(unrealizedPnl) : 0;
-  const pnlColor = pnlNum >= 0 ? 'text-green-600' : 'text-red-600';
+  const pnlColor = pnlNum >= 0 ? 'text-tone-green' : 'text-tone-red';
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-lg max-w-md w-full mx-4">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+      <div className="bg-card rounded-lg shadow-lg max-w-md w-full mx-4">
         {/* Header */}
         <div className="bg-gradient-to-r from-red-500 to-red-600 px-6 py-4 text-white rounded-t-lg">
           <h2 className="text-xl font-bold">Close Position</h2>
-          <p className="text-red-100 text-sm">Close this {side} position?</p>
+          <p className="text-tone-red text-sm">Close this {side} position?</p>
         </div>
 
         {/* Content */}
@@ -65,15 +65,15 @@ export function ClosePositionDialog({
             {/* Symbol & Side */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-xs font-medium text-gray-500 uppercase">Instrument</p>
-                <p className="text-lg font-bold text-gray-900 mt-1">{symbol}</p>
+                <p className="text-xs font-medium text-muted uppercase">Instrument</p>
+                <p className="text-lg font-bold text-foreground mt-1">{symbol}</p>
               </div>
               <div>
-                <p className="text-xs font-medium text-gray-500 uppercase">Direction</p>
+                <p className="text-xs font-medium text-muted uppercase">Direction</p>
                 <p className="mt-1">
                   <span
                     className={`px-3 py-1 text-sm font-medium rounded ${
-                      side === 'BUY' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                      side === 'BUY' ? 'bg-tint-green text-tone-green' : 'bg-tint-red text-tone-red'
                     }`}
                   >
                     {side}
@@ -83,37 +83,37 @@ export function ClosePositionDialog({
             </div>
 
             {/* Divider */}
-            <hr className="border-gray-200" />
+            <hr className="border-line" />
 
             {/* Position Details */}
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <p className="text-sm text-gray-600">Quantity</p>
-                <p className="text-sm font-semibold text-gray-900">{quantity}</p>
+                <p className="text-sm text-muted">Quantity</p>
+                <p className="text-sm font-semibold text-foreground">{quantity}</p>
               </div>
               <div className="flex justify-between items-center">
-                <p className="text-sm text-gray-600">Entry Price</p>
-                <p className="text-sm font-mono text-gray-900">{formatPrice(entryPrice)}</p>
+                <p className="text-sm text-muted">Entry Price</p>
+                <p className="text-sm font-mono text-foreground">{formatPrice(entryPrice)}</p>
               </div>
               <div className="flex justify-between items-center">
-                <p className="text-sm text-gray-600">Closing Price</p>
-                <p className="text-sm font-mono text-gray-900">{formatPrice(currentPrice)}</p>
+                <p className="text-sm text-muted">Closing Price</p>
+                <p className="text-sm font-mono text-foreground">{formatPrice(currentPrice)}</p>
               </div>
             </div>
 
             {/* Divider */}
-            <hr className="border-gray-200" />
+            <hr className="border-line" />
 
             {/* Estimated P&L */}
-            <div className="bg-gray-50 rounded-lg p-4">
-              <p className="text-xs font-medium text-gray-500 uppercase mb-2">Estimated P&L</p>
+            <div className="bg-surface rounded-lg p-4">
+              <p className="text-xs font-medium text-muted uppercase mb-2">Estimated P&L</p>
               <p className={`text-2xl font-bold ${pnlColor}`}>{formatCurrency(unrealizedPnl)}</p>
-              <p className="text-xs text-gray-500 mt-1">Based on current market price</p>
+              <p className="text-xs text-muted mt-1">Based on current market price</p>
             </div>
 
             {/* Warning */}
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
-              <p className="text-xs text-yellow-800">
+            <div className="bg-tint-yellow border border-yellow-200 rounded-lg p-3">
+              <p className="text-xs text-tone-yellow">
                 <span className="font-semibold">Warning:</span> This action will close the position
                 immediately and realize the P&L shown above.
               </p>
@@ -122,11 +122,11 @@ export function ClosePositionDialog({
         </div>
 
         {/* Footer */}
-        <div className="border-t border-gray-200 px-6 py-4 flex gap-3 bg-gray-50 rounded-b-lg">
+        <div className="border-t border-line px-6 py-4 flex gap-3 bg-surface rounded-b-lg">
           <button
             onClick={onCancel}
             disabled={isLoading}
-            className="flex-1 px-4 py-2 bg-gray-300 text-gray-800 rounded-lg hover:bg-gray-400 disabled:opacity-50 disabled:cursor-not-allowed font-medium transition"
+            className="flex-1 px-4 py-2 bg-raised text-muted rounded-lg hover:bg-raised disabled:opacity-50 disabled:cursor-not-allowed font-medium transition"
           >
             Cancel
           </button>

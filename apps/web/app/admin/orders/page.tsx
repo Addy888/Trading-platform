@@ -89,16 +89,16 @@ export default function AdminOrdersPage() {
         <div className="space-y-6">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Orders Management</h1>
-              <p className="text-gray-600 mt-1">View and manage all platform orders</p>
+              <h1 className="text-3xl font-bold text-foreground">Orders Management</h1>
+              <p className="text-muted mt-1">View and manage all platform orders</p>
             </div>
           </div>
 
           {/* Filters */}
-          <div className="bg-white rounded-lg shadow p-4">
+          <div className="bg-card rounded-lg shadow p-4">
             <form onSubmit={handleSearch} className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Search
                 </label>
                 <input
@@ -106,11 +106,11 @@ export default function AdminOrdersPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Order ID, user email..."
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Status
                 </label>
                 <select
@@ -119,7 +119,7 @@ export default function AdminOrdersPage() {
                     setStatusFilter(e.target.value);
                     setPage(1);
                   }}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="">All Status</option>
                   <option value="PENDING">PENDING</option>
@@ -140,94 +140,94 @@ export default function AdminOrdersPage() {
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-              <p className="text-red-800">{error}</p>
+            <div className="bg-tint-red border border-red-200 rounded-lg p-4">
+              <p className="text-tone-red">{error}</p>
             </div>
           )}
 
           {/* Results Summary */}
-          <div className="text-sm text-gray-600">
+          <div className="text-sm text-muted">
             Showing {orders.length} of {total} orders
           </div>
 
           {/* Orders Table */}
-          <div className="bg-white rounded-lg shadow overflow-hidden">
+          <div className="bg-card rounded-lg shadow overflow-hidden">
             {loading ? (
-              <div className="text-center py-12 text-gray-600">Loading orders...</div>
+              <div className="text-center py-12 text-muted">Loading orders...</div>
             ) : orders.length === 0 ? (
-              <div className="text-center py-12 text-gray-600">No orders found</div>
+              <div className="text-center py-12 text-muted">No orders found</div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200">
-                  <thead className="bg-gray-50">
+                <table className="min-w-full divide-y divide-line">
+                  <thead className="bg-surface">
                     <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                         Order ID
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                         User
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                         Challenge
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                         Amount
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                         Status
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                         Created
                       </th>
-                      <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-right text-xs font-medium text-muted uppercase tracking-wider">
                         Actions
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
+                  <tbody className="bg-card divide-y divide-line">
                     {orders.map((order) => (
-                      <tr key={order.id} className="hover:bg-gray-50">
+                      <tr key={order.id} className="hover:bg-surface">
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="text-sm font-mono text-gray-900">
+                          <div className="text-sm font-mono text-foreground">
                             {order.id.substring(0, 8)}...
                           </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div>
-                            <div className="text-sm font-medium text-gray-900">
+                            <div className="text-sm font-medium text-foreground">
                               {order.user?.firstName} {order.user?.lastName}
                             </div>
-                            <div className="text-sm text-gray-500">{order.user?.email}</div>
+                            <div className="text-sm text-muted">{order.user?.email}</div>
                           </div>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
                           {order.challengePlan?.name || 'N/A'}
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
                           {formatCurrency(order.amount)} {order.currency}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <span
                             className={`px-2 py-1 text-xs rounded-full ${
                               order.status === 'PAID'
-                                ? 'bg-green-100 text-green-700'
+                                ? 'bg-tint-green text-tone-green'
                                 : order.status === 'PENDING'
-                                ? 'bg-yellow-100 text-yellow-700'
+                                ? 'bg-tint-yellow text-tone-yellow'
                                 : order.status === 'CANCELLED'
-                                ? 'bg-red-100 text-red-700'
-                                : 'bg-gray-100 text-gray-700'
+                                ? 'bg-tint-red text-tone-red'
+                                : 'bg-surface text-muted'
                             }`}
                           >
                             {order.status}
                           </span>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-muted">
                           {new Date(order.createdAt).toLocaleDateString()}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm space-x-2">
                           <button
                             onClick={() => router.push(`/admin/orders/${order.id}`)}
-                            className="text-blue-600 hover:text-blue-800 mr-3"
+                            className="text-tone-blue hover:text-tone-blue mr-3"
                           >
                             View Details
                           </button>
@@ -235,7 +235,7 @@ export default function AdminOrdersPage() {
                             <button
                               onClick={() => handleApprovePayment(order.id)}
                               disabled={actionLoading === order.id}
-                              className="text-green-600 hover:text-green-800 disabled:opacity-50"
+                              className="text-tone-green hover:text-tone-green disabled:opacity-50"
                             >
                               {actionLoading === order.id ? 'Processing...' : 'Approve'}
                             </button>
@@ -255,17 +255,17 @@ export default function AdminOrdersPage() {
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 border border-line rounded-lg text-muted hover:bg-surface disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Previous
               </button>
-              <span className="text-sm text-gray-600">
+              <span className="text-sm text-muted">
                 Page {page} of {totalPages}
               </span>
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 border border-line rounded-lg text-muted hover:bg-surface disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Next
               </button>

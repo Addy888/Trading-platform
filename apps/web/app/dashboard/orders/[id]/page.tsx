@@ -64,22 +64,22 @@ export default function OrderDetailPage() {
     switch (status) {
       case 'PAID':
       case 'SUCCESS':
-        return 'bg-green-100 text-green-800';
+        return 'bg-tint-green text-tone-green';
       case 'PENDING':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-tint-yellow text-tone-yellow';
       case 'CANCELLED':
       case 'FAILED':
-        return 'bg-red-100 text-red-800';
+        return 'bg-tint-red text-tone-red';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-surface text-muted';
     }
   };
 
   if (loading) {
     return (
       <ProtectedRoute>
-        <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-          <div className="text-gray-600">Loading order...</div>
+        <div className="min-h-screen bg-surface flex items-center justify-center">
+          <div className="text-muted">Loading order...</div>
         </div>
       </ProtectedRoute>
     );
@@ -88,12 +88,12 @@ export default function OrderDetailPage() {
   if (error || !order) {
     return (
       <ProtectedRoute>
-        <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="min-h-screen bg-surface flex items-center justify-center">
           <div className="text-center">
-            <p className="text-red-600 mb-4">{error || 'Order not found'}</p>
+            <p className="text-tone-red mb-4">{error || 'Order not found'}</p>
             <button
               onClick={() => router.push('/dashboard/orders')}
-              className="text-blue-600 hover:text-blue-800"
+              className="text-tone-blue hover:text-tone-blue"
             >
               Back to Orders
             </button>
@@ -105,16 +105,16 @@ export default function OrderDetailPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-100">
-        <div className="bg-white shadow">
+      <div className="min-h-screen bg-surface">
+        <div className="bg-card shadow">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <button
               onClick={() => router.push('/dashboard/orders')}
-              className="text-blue-600 hover:text-blue-800 mb-4 flex items-center"
+              className="text-tone-blue hover:text-tone-blue mb-4 flex items-center"
             >
               ← Back to Orders
             </button>
-            <h1 className="text-3xl font-bold text-gray-900">Order Details</h1>
+            <h1 className="text-3xl font-bold text-foreground">Order Details</h1>
           </div>
         </div>
 
@@ -123,49 +123,49 @@ export default function OrderDetailPage() {
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-6">
               {/* Order Information */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Order Information</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">Order Information</h2>
                 <div className="space-y-3">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Order ID:</span>
-                    <span className="font-mono text-gray-900">{order.id}</span>
+                    <span className="text-muted">Order ID:</span>
+                    <span className="font-mono text-foreground">{order.id}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Status:</span>
+                    <span className="text-muted">Status:</span>
                     <span className={`px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(order.status)}`}>
                       {order.status}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Created:</span>
-                    <span className="text-gray-900">{new Date(order.createdAt).toLocaleString()}</span>
+                    <span className="text-muted">Created:</span>
+                    <span className="text-foreground">{new Date(order.createdAt).toLocaleString()}</span>
                   </div>
                 </div>
               </div>
 
               {/* Challenge Details */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Challenge Details</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">Challenge Details</h2>
                 <div className="space-y-3">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Challenge:</span>
-                    <span className="font-semibold text-gray-900">{order.planSnapshot?.name}</span>
+                    <span className="text-muted">Challenge:</span>
+                    <span className="font-semibold text-foreground">{order.planSnapshot?.name}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Account Size:</span>
-                    <span className="text-gray-900">
+                    <span className="text-muted">Account Size:</span>
+                    <span className="text-foreground">
                       {order.currency} {order.planSnapshot?.accountSize ? parseFloat(order.planSnapshot.accountSize).toLocaleString() : 'N/A'}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Price:</span>
-                    <span className="font-semibold text-gray-900">
+                    <span className="text-muted">Price:</span>
+                    <span className="font-semibold text-foreground">
                       {order.currency} {parseFloat(order.amount).toLocaleString()}
                     </span>
                   </div>
                   {order.planSnapshot?.description && (
                     <div className="pt-3 border-t">
-                      <p className="text-sm text-gray-600">{order.planSnapshot.description}</p>
+                      <p className="text-sm text-muted">{order.planSnapshot.description}</p>
                     </div>
                   )}
                 </div>
@@ -173,13 +173,13 @@ export default function OrderDetailPage() {
 
               {/* Trading Rules */}
               {order.planSnapshot?.ruleSet?.rules && (
-                <div className="bg-white rounded-lg shadow p-6">
-                  <h2 className="text-xl font-bold text-gray-900 mb-4">Trading Rules</h2>
+                <div className="bg-card rounded-lg shadow p-6">
+                  <h2 className="text-xl font-bold text-foreground mb-4">Trading Rules</h2>
                   <div className="space-y-2">
                     {order.planSnapshot.ruleSet.rules.map((rule: any, index: number) => (
-                      <div key={index} className="flex justify-between py-2 px-3 bg-gray-50 rounded">
-                        <span className="text-gray-700">{rule.name}</span>
-                        <span className="font-semibold text-gray-900">
+                      <div key={index} className="flex justify-between py-2 px-3 bg-surface rounded">
+                        <span className="text-muted">{rule.name}</span>
+                        <span className="font-semibold text-foreground">
                           {rule.value}{rule.isPercentage ? '%' : ''}
                         </span>
                       </div>
@@ -190,18 +190,18 @@ export default function OrderDetailPage() {
 
               {/* Trading Account */}
               {order.tradingAccount && (
-                <div className="bg-green-50 border border-green-200 rounded-lg p-6">
-                  <h2 className="text-xl font-bold text-green-900 mb-4">✓ Trading Account Created</h2>
+                <div className="bg-tint-green border border-green-200 rounded-lg p-6">
+                  <h2 className="text-xl font-bold text-tone-green mb-4">✓ Trading Account Created</h2>
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <span className="text-green-700">Account Number:</span>
-                      <span className="font-mono font-semibold text-green-900">
+                      <span className="text-tone-green">Account Number:</span>
+                      <span className="font-mono font-semibold text-tone-green">
                         {order.tradingAccount.accountNumber}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-green-700">Status:</span>
-                      <span className="font-semibold text-green-900">{order.tradingAccount.status}</span>
+                      <span className="text-tone-green">Status:</span>
+                      <span className="font-semibold text-tone-green">{order.tradingAccount.status}</span>
                     </div>
                     <div className="pt-3">
                       <button
@@ -218,11 +218,11 @@ export default function OrderDetailPage() {
 
             {/* Sidebar */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-lg shadow p-6 sticky top-6">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Payment Status</h3>
+              <div className="bg-card rounded-lg shadow p-6 sticky top-6">
+                <h3 className="text-lg font-bold text-foreground mb-4">Payment Status</h3>
                 
                 <div className="mb-4">
-                  <div className="text-sm text-gray-600 mb-2">Payment Status</div>
+                  <div className="text-sm text-muted mb-2">Payment Status</div>
                   <span className={`px-3 py-1 text-sm font-semibold rounded-full ${getStatusColor(order.payment?.status || 'PENDING')}`}>
                     {order.payment?.status || 'PENDING'}
                   </span>
@@ -230,17 +230,17 @@ export default function OrderDetailPage() {
 
                 <div className="border-t pt-4 mb-4">
                   <div className="flex justify-between items-center mb-2">
-                    <span className="text-gray-600">Total Amount</span>
+                    <span className="text-muted">Total Amount</span>
                   </div>
-                  <div className="text-3xl font-bold text-gray-900">
+                  <div className="text-3xl font-bold text-foreground">
                     {order.currency} {parseFloat(order.amount).toLocaleString()}
                   </div>
                 </div>
 
                 {order.payment?.status === 'PENDING' && isDevelopment && !order.tradingAccount && (
                   <div className="border-t pt-4">
-                    <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4">
-                      <p className="text-xs text-yellow-800">
+                    <div className="bg-tint-yellow border border-yellow-200 rounded-lg p-3 mb-4">
+                      <p className="text-xs text-tone-yellow">
                         <strong>Development Mode:</strong> Use the test payment button below to simulate a successful payment and create your trading account.
                       </p>
                     </div>
@@ -256,8 +256,8 @@ export default function OrderDetailPage() {
 
                 {order.payment?.status === 'PENDING' && !isDevelopment && (
                   <div className="border-t pt-4">
-                    <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                      <p className="text-sm text-yellow-800">
+                    <div className="bg-tint-yellow border border-yellow-200 rounded-lg p-4">
+                      <p className="text-sm text-tone-yellow">
                         <strong>Payment Pending:</strong> Your order is awaiting payment verification. You will be notified once the payment is processed.
                       </p>
                     </div>
@@ -266,11 +266,11 @@ export default function OrderDetailPage() {
 
                 {order.payment?.status === 'FAILED' && (
                   <div className="border-t pt-4">
-                    <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                      <p className="text-sm text-red-800 font-semibold mb-2">
+                    <div className="bg-tint-red border border-red-200 rounded-lg p-4">
+                      <p className="text-sm text-tone-red font-semibold mb-2">
                         Payment Rejected
                       </p>
-                      <p className="text-sm text-red-700">
+                      <p className="text-sm text-tone-red">
                         Your payment could not be verified. Please review the payment instructions or contact support for assistance.
                       </p>
                     </div>
@@ -279,8 +279,8 @@ export default function OrderDetailPage() {
 
                 {order.payment?.status === 'COMPLETED' && order.tradingAccount && (
                   <div className="border-t pt-4">
-                    <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                      <p className="text-sm text-green-800">
+                    <div className="bg-tint-green border border-green-200 rounded-lg p-4">
+                      <p className="text-sm text-tone-green">
                         <strong>Payment Completed:</strong> Your trading account is ready!
                       </p>
                     </div>
@@ -289,7 +289,7 @@ export default function OrderDetailPage() {
 
                 {order.payment?.provider && (
                   <div className="border-t pt-4 mt-4">
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-muted">
                       <div>Provider: {order.payment.provider}</div>
                       {order.payment.providerReference && (
                         <div className="font-mono">Ref: {order.payment.providerReference}</div>

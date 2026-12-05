@@ -1,20 +1,75 @@
 @import "tailwindcss";
 :root {
-  --background: #000000;
-  --foreground: #FFFFFF;
-  --surface: #0A0A0F;
-  --primary: #00A3FF;
-  --primary-dark: #0080CC;
-  --muted: #6B7280;
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f8fafc;
+  --card: #ffffff;
+  --sidebar: #f1f6fd;
+  --input: #ffffff;
+  --raised: #e3edf9;
+  --line: #cbdced;
+  --foreground: #102b50;
+  --muted: #51657d;
+  --primary: #1769e8;
+  --primary-dark: #1554b8;
+  --link: #1554b8;
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #080f1e;
+  --surface: #101b30;
+  --sidebar: #0b1425;
+  --card: #14213a;
+  --input: #101b30;
+  --raised: #20334e;
+  --line: #334966;
+  --foreground: #f8fafc;
+  --muted: #a8b6cc;
+  --primary: #3985ff;
+  --primary-dark: #2563eb;
+  --link: #79b6ff;
+}
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-sidebar: var(--sidebar);
+  --color-input: var(--input);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-link: var(--link);
+  --color-ink: var(--on-fill, var(--foreground));
+  --color-tone-green: light-dark(var(--color-green-800), var(--color-green-300));
+  --color-tint-green: light-dark(var(--color-green-50), color-mix(in srgb, var(--color-green-500) 15%, var(--card)));
+  --color-tone-emerald: light-dark(var(--color-emerald-800), var(--color-emerald-300));
+  --color-tint-emerald: light-dark(var(--color-emerald-50), color-mix(in srgb, var(--color-emerald-500) 15%, var(--card)));
+  --color-tone-red: light-dark(var(--color-red-800), var(--color-red-300));
+  --color-tint-red: light-dark(var(--color-red-50), color-mix(in srgb, var(--color-red-500) 15%, var(--card)));
+  --color-tone-rose: light-dark(var(--color-rose-800), var(--color-rose-300));
+  --color-tint-rose: light-dark(var(--color-rose-50), color-mix(in srgb, var(--color-rose-500) 15%, var(--card)));
+  --color-tone-yellow: light-dark(var(--color-yellow-800), var(--color-yellow-300));
+  --color-tint-yellow: light-dark(var(--color-yellow-50), color-mix(in srgb, var(--color-yellow-500) 15%, var(--card)));
+  --color-tone-amber: light-dark(var(--color-amber-800), var(--color-amber-300));
+  --color-tint-amber: light-dark(var(--color-amber-50), color-mix(in srgb, var(--color-amber-500) 15%, var(--card)));
+  --color-tone-orange: light-dark(var(--color-orange-800), var(--color-orange-300));
+  --color-tint-orange: light-dark(var(--color-orange-50), color-mix(in srgb, var(--color-orange-500) 15%, var(--card)));
+  --color-tone-blue: light-dark(var(--color-blue-800), var(--color-blue-300));
+  --color-tint-blue: light-dark(var(--color-blue-50), color-mix(in srgb, var(--color-blue-500) 15%, var(--card)));
+  --color-tone-indigo: light-dark(var(--color-indigo-800), var(--color-indigo-300));
+  --color-tint-indigo: light-dark(var(--color-indigo-50), color-mix(in srgb, var(--color-indigo-500) 15%, var(--card)));
+  --color-tone-cyan: light-dark(var(--color-cyan-800), var(--color-cyan-300));
+  --color-tint-cyan: light-dark(var(--color-cyan-50), color-mix(in srgb, var(--color-cyan-500) 15%, var(--card)));
+  --color-tone-purple: light-dark(var(--color-purple-800), var(--color-purple-300));
+  --color-tint-purple: light-dark(var(--color-purple-50), color-mix(in srgb, var(--color-purple-500) 15%, var(--card)));
+  --color-tone-pink: light-dark(var(--color-pink-800), var(--color-pink-300));
+  --color-tint-pink: light-dark(var(--color-pink-50), color-mix(in srgb, var(--color-pink-500) 15%, var(--card)));
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-surface: var(--surface);
-  --color-primary: var(--primary);
-  --color-muted: var(--muted);
 }
 body {
   background: var(--background);
@@ -77,10 +132,10 @@ body {
 }
 /* Glass effect utility */
 .glass-effect {
-  background: rgba(10, 10, 15, 0.6);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line);
 }
 /* Glow effects */
 .glow-blue {
@@ -98,12 +153,41 @@ html {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #000;
+  background: var(--surface);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1a1a1f;
+  background: var(--line);
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2a2a2f;
+  background: var(--muted);
+}
+
+/* Inverse labels inside solid feature banners and brand marks. */
+:where(.text-white, [class~="from-[#573BFF]"], [class~="from-[#00A3FF]"]) {
+  --on-fill: white;
+}
+:where(.bg-card, .bg-surface, .bg-sidebar, .bg-input, .bg-raised) {
+  --on-fill: var(--foreground);
+}
+
+.theme-toggle {
+  display: inline-grid; place-items: center; flex: none;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); color: var(--link);
+  cursor: pointer;
+}
+.theme-toggle svg { grid-area: 1 / 1; transition: opacity .18s, transform .2s; }
+.theme-toggle svg:last-child,
+html[data-theme=dark] .theme-toggle svg:first-child { opacity: 0; transform: rotate(-25deg) scale(.72); }
+html[data-theme=dark] .theme-toggle svg:last-child { opacity: 1; transform: none; }
+.theme-toggle:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.theme-toggle:hover { background: var(--raised); }
+@layer base {
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+  select, textarea, option { background-color: var(--input); color: var(--foreground); }
+  ::placeholder { color: var(--muted); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body, .theme-toggle { transition: background-color .18s, color .18s, border-color .18s; }
 }

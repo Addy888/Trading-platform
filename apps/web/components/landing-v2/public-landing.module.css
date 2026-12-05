@@ -17,7 +17,7 @@
  :global(.primary),:global(.secondary),:global(.cardButton){justify-content:center;gap:12px;font-size:14px;font-weight:650;padding:14px 20px;border-radius:8px;transition:background .2s,transform .2s}
  :global(.primary){background:var(--blue);color:white;box-shadow:0 4px 12px #1769e823}:global(.primary):hover{background:#1554b8;transform:translateY(-2px)}
  :global(.secondary),:global(.cardButton){background:white;border:1px solid #c7d7ea}:global(.secondary):hover,:global(.cardButton):hover{background:#eff6ff}
- :global(.actions) :global(.primary){padding:10px 16px}:global(.actions) button,:global(.mobileMenu){display:none}
+ :global(.actions) :global(.primary){padding:10px 16px}:global(.actions) button:where(:not(:global(.theme-toggle))),:global(.mobileMenu){display:none}
  :global(.hero){background:radial-gradient(ellipse at 82% 60%,#e8f2ff 0,transparent 49%),linear-gradient(110deg,#fff 40%,#f7fbff);overflow:hidden}
  :global(.heroGrid),:global(.showcase),:global(.faq){display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
  :global(.heroGrid){min-height:clamp(490px,42vw,650px);padding-block:58px}
@@ -115,3 +115,51 @@
 @keyframes hoverMockup { 50% { transform: perspective(1200px) translateY(-3px) rotateX(.45deg); } }
 @keyframes connect { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes iconIn { from { opacity: .65; transform: scale(.92); } }
+
+:global(html[data-theme=dark]) .page {
+  color-scheme: dark;
+  --navy: #f8fafc;
+  --blue: #3985ff;
+  --line: #263a58;
+  --surface: #101b30;
+  --card: #14213a;
+  --muted: #a8b6cc;
+  --accent: #60a5fa;
+  --switch-bg: #1c3150;
+  --switch-icon: var(--accent);
+  background-color: #080f1e;
+  :global(.announcement) { background: #122641; }
+  header, :global(.soft), :global(.selector), :global(.skip), footer { background-color: var(--surface); }
+  :global(.hero) { background: radial-gradient(ellipse at 82% 60%,#152e51,transparent 50%),linear-gradient(110deg,#080f1e 40%,#101b30); }
+  p, :global(.cards) small, :global(.steps) small { color: var(--muted); }
+  :global(.eyebrow), :global(.cardButton), :global(.faq) a, :global(.studyHead), figcaption { color: var(--accent); }
+  :global(.cards) article, :global(.steps) article, :global(.secondary), :global(.cardButton) {
+    background-color: var(--card); border-color: var(--line); box-shadow: 0 5px 15px #03081430;
+  }
+  :global(.cards) article:is(:hover,:focus-within) { border-color: #4976ad; }
+  :global(.primary), :global(.selector) button[aria-pressed=true] { background: var(--blue); color: #070f1d; }
+  :global(.primary):hover { background: var(--accent); }
+  :global(.tileIcon), :global(.secondary):hover, :global(.cardButton):hover { background: #203554; color: var(--accent); }
+  :global(.question), :global(.study), :global(.terminal), figcaption { border-color: var(--line); }
+  :global(.study), :global(.terminal) { background-color: #112039; box-shadow: 0 18px 44px -24px #020610; }
+  :global(.study) figcaption, :global(.terminal) figcaption { background: #101b30ed; border-color: var(--line); }
+  :global(.perspectiveGrid) { stroke: #476584; }
+  :global(.marketArt) radialGradient stop:first-child { stop-color: #28518c; }
+  :global(.network) { color: var(--accent); opacity: .32; }
+  :global(.final) { background: linear-gradient(115deg,#14213a,#183d6d); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page,
+  .page :is(header,footer,p,figcaption,:global(.soft),:global(.announcement),:global(.selector)) {
+    transition: background-color .22s ease, color .22s ease, border-color .22s ease;
+  }
+  .page :is(:global(.steps),:global(.cards)) article {
+    transition: background-color .22s, color .22s, border-color .3s, box-shadow .3s, transform .3s;
+  }
+}
+@media (max-width: 380px) {
+  .page :global(.bar) { width: 96%; gap: 4px; }
+  .page :global(.actions) { gap: 5px; }
+  .page :global(.actions) :global(.primary) { padding-inline: 8px; gap: 4px; }
+}

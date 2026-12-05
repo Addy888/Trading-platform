@@ -106,7 +106,7 @@ export default function TradingRulesPage() {
       <AdminLayout>
         <div>
           <div className="flex justify-between items-center mb-6">
-            <h1 className="text-2xl font-bold text-gray-900">Trading Rules</h1>
+            <h1 className="text-2xl font-bold text-foreground">Trading Rules</h1>
             <button
               onClick={handleCreate}
               className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
@@ -116,16 +116,16 @@ export default function TradingRulesPage() {
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-              <p className="text-red-800">{error}</p>
+            <div className="bg-tint-red border border-red-200 rounded-lg p-4 mb-6">
+              <p className="text-tone-red">{error}</p>
             </div>
           )}
 
           {loading ? (
-            <div className="text-center py-12 text-gray-600">Loading...</div>
+            <div className="text-center py-12 text-muted">Loading...</div>
           ) : rules.length === 0 ? (
-            <div className="bg-white rounded-lg shadow p-12 text-center">
-              <p className="text-gray-600 mb-4">No trading rules yet</p>
+            <div className="bg-card rounded-lg shadow p-12 text-center">
+              <p className="text-muted mb-4">No trading rules yet</p>
               <button
                 onClick={handleCreate}
                 className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
@@ -134,38 +134,38 @@ export default function TradingRulesPage() {
               </button>
             </div>
           ) : (
-            <div className="bg-white rounded-lg shadow overflow-hidden">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
+            <div className="bg-card rounded-lg shadow overflow-hidden">
+              <table className="min-w-full divide-y divide-line">
+                <thead className="bg-surface">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Value</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase">Name</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase">Type</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase">Value</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase">Status</th>
+                    <th className="px-6 py-3 text-right text-xs font-medium text-muted uppercase">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody className="bg-card divide-y divide-line">
                   {rules.map((rule) => (
                     <tr key={rule.id}>
                       <td className="px-6 py-4">
-                        <div className="text-sm font-medium text-gray-900">{rule.name}</div>
+                        <div className="text-sm font-medium text-foreground">{rule.name}</div>
                         {rule.description && (
-                          <div className="text-sm text-gray-500">{rule.description}</div>
+                          <div className="text-sm text-muted">{rule.description}</div>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-900">
+                      <td className="px-6 py-4 text-sm text-foreground">
                         {getRuleTypeLabel(rule.type)}
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-900">
+                      <td className="px-6 py-4 text-sm text-foreground">
                         {rule.value}{rule.isPercentage ? '%' : ''}
                       </td>
                       <td className="px-6 py-4">
                         <span
                           className={`px-2 py-1 text-xs font-semibold rounded-full ${
                             rule.isActive
-                              ? 'bg-green-100 text-green-800'
-                              : 'bg-red-100 text-red-800'
+                              ? 'bg-tint-green text-tone-green'
+                              : 'bg-tint-red text-tone-red'
                           }`}
                         >
                           {rule.isActive ? 'Active' : 'Inactive'}
@@ -174,13 +174,13 @@ export default function TradingRulesPage() {
                       <td className="px-6 py-4 text-right text-sm space-x-2">
                         <button
                           onClick={() => handleEdit(rule)}
-                          className="text-blue-600 hover:text-blue-900"
+                          className="text-tone-blue hover:text-tone-blue"
                         >
                           Edit
                         </button>
                         <button
                           onClick={() => handleToggleStatus(rule)}
-                          className={rule.isActive ? 'text-red-600 hover:text-red-900' : 'text-green-600 hover:text-green-900'}
+                          className={rule.isActive ? 'text-tone-red hover:text-tone-red' : 'text-tone-green hover:text-tone-green'}
                         >
                           {rule.isActive ? 'Deactivate' : 'Activate'}
                         </button>
@@ -193,45 +193,45 @@ export default function TradingRulesPage() {
           )}
 
           {showModal && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-              <div className="bg-white rounded-lg p-6 w-full max-w-md">
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+              <div className="bg-card rounded-lg p-6 w-full max-w-md">
                 <h2 className="text-xl font-bold mb-4">
                   {editingRule ? 'Edit Trading Rule' : 'Create Trading Rule'}
                 </h2>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Name
                     </label>
                     <input
                       type="text"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                      className="w-full px-3 py-2 border border-line rounded-lg"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Description
                     </label>
                     <textarea
                       value={formData.description}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                      className="w-full px-3 py-2 border border-line rounded-lg"
                       rows={3}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Type
                     </label>
                     <select
                       value={formData.type}
                       onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                      className="w-full px-3 py-2 border border-line rounded-lg"
                       required
                     >
                       <option value="PROFIT_TARGET">Profit Target</option>
@@ -242,7 +242,7 @@ export default function TradingRulesPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Value
                     </label>
                     <input
@@ -250,7 +250,7 @@ export default function TradingRulesPage() {
                       step="0.01"
                       value={formData.value}
                       onChange={(e) => setFormData({ ...formData, value: parseFloat(e.target.value) })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                      className="w-full px-3 py-2 border border-line rounded-lg"
                       required
                     />
                   </div>
@@ -261,9 +261,9 @@ export default function TradingRulesPage() {
                       id="isPercentage"
                       checked={formData.isPercentage}
                       onChange={(e) => setFormData({ ...formData, isPercentage: e.target.checked })}
-                      className="h-4 w-4 text-blue-600 border-gray-300 rounded"
+                      className="h-4 w-4 text-tone-blue border-line rounded"
                     />
-                    <label htmlFor="isPercentage" className="ml-2 text-sm text-gray-700">
+                    <label htmlFor="isPercentage" className="ml-2 text-sm text-muted">
                       Value is a percentage
                     </label>
                   </div>
@@ -272,7 +272,7 @@ export default function TradingRulesPage() {
                     <button
                       type="button"
                       onClick={() => setShowModal(false)}
-                      className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+                      className="px-4 py-2 border border-line rounded-lg hover:bg-surface"
                     >
                       Cancel
                     </button>

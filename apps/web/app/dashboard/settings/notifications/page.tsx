@@ -1,5 +1,6 @@
 'use client';
 
+import { ThemeToggle } from '@/components/theme-toggle';
 import { useState } from 'react';
 import { useNotificationPreferences } from '@/lib/hooks/useNotifications';
 
@@ -30,7 +31,7 @@ export default function NotificationSettingsPage() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-          <p className="mt-4 text-gray-600">Loading preferences...</p>
+          <p className="mt-4 text-muted">Loading preferences...</p>
         </div>
       </div>
     );
@@ -39,8 +40,8 @@ export default function NotificationSettingsPage() {
   if (!preferences) {
     return (
       <div className="max-w-2xl mx-auto p-6">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <p className="text-red-800">Failed to load notification preferences</p>
+        <div className="bg-tint-red border border-red-200 rounded-lg p-4">
+          <p className="text-tone-red">Failed to load notification preferences</p>
         </div>
       </div>
     );
@@ -50,8 +51,8 @@ export default function NotificationSettingsPage() {
     <div className="max-w-2xl mx-auto p-6">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Notification Settings</h1>
-        <p className="mt-2 text-gray-600">
+        <div className="flex items-start justify-between gap-3"><h1 className="text-3xl font-bold text-foreground">Notification Settings</h1><ThemeToggle /></div>
+        <p className="mt-2 text-muted">
           Manage how you receive notifications about your trading activity
         </p>
       </div>
@@ -61,8 +62,8 @@ export default function NotificationSettingsPage() {
         <div
           className={`mb-6 p-4 rounded-lg ${
             message.type === 'success'
-              ? 'bg-green-50 border border-green-200 text-green-800'
-              : 'bg-red-50 border border-red-200 text-red-800'
+              ? 'bg-tint-green border border-green-200 text-tone-green'
+              : 'bg-tint-red border border-red-200 text-tone-red'
           }`}
         >
           {message.text}
@@ -70,17 +71,17 @@ export default function NotificationSettingsPage() {
       )}
 
       {/* Settings Form */}
-      <div className="bg-white rounded-lg border border-gray-200">
+      <div className="bg-card rounded-lg border border-line">
         {/* General Settings */}
-        <div className="p-6 border-b border-gray-200">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">General</h2>
+        <div className="p-6 border-b border-line">
+          <h2 className="text-lg font-semibold text-foreground mb-4">General</h2>
 
           <div className="space-y-4">
             {/* In-App Notifications */}
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-medium text-gray-900">In-App Notifications</h3>
-                <p className="text-sm text-gray-500">
+                <h3 className="text-sm font-medium text-foreground">In-App Notifications</h3>
+                <p className="text-sm text-muted">
                   Receive notifications within the application
                 </p>
               </div>
@@ -88,11 +89,11 @@ export default function NotificationSettingsPage() {
                 onClick={() => handleToggle('inAppEnabled', !preferences.inAppEnabled)}
                 disabled={saving}
                 className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                  preferences.inAppEnabled ? 'bg-blue-600' : 'bg-gray-200'
+                  preferences.inAppEnabled ? 'bg-blue-600' : 'bg-raised'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-card shadow ring-0 transition duration-200 ease-in-out ${
                     preferences.inAppEnabled ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
@@ -102,9 +103,9 @@ export default function NotificationSettingsPage() {
             {/* Email Notifications */}
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-medium text-gray-900">Email Notifications</h3>
-                <p className="text-sm text-gray-500">Receive important updates via email</p>
-                <p className="text-xs text-gray-400 mt-1">
+                <h3 className="text-sm font-medium text-foreground">Email Notifications</h3>
+                <p className="text-sm text-muted">Receive important updates via email</p>
+                <p className="text-xs text-muted mt-1">
                   Note: Email must be configured in environment settings
                 </p>
               </div>
@@ -112,11 +113,11 @@ export default function NotificationSettingsPage() {
                 onClick={() => handleToggle('emailEnabled', !preferences.emailEnabled)}
                 disabled={saving}
                 className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                  preferences.emailEnabled ? 'bg-blue-600' : 'bg-gray-200'
+                  preferences.emailEnabled ? 'bg-blue-600' : 'bg-raised'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-card shadow ring-0 transition duration-200 ease-in-out ${
                     preferences.emailEnabled ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
@@ -127,14 +128,14 @@ export default function NotificationSettingsPage() {
 
         {/* Notification Types */}
         <div className="p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Notification Types</h2>
+          <h2 className="text-lg font-semibold text-foreground mb-4">Notification Types</h2>
 
           <div className="space-y-4">
             {/* Trade Notifications */}
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-medium text-gray-900">Trade Notifications</h3>
-                <p className="text-sm text-gray-500">Alerts when trades are opened or closed</p>
+                <h3 className="text-sm font-medium text-foreground">Trade Notifications</h3>
+                <p className="text-sm text-muted">Alerts when trades are opened or closed</p>
               </div>
               <button
                 onClick={() =>
@@ -142,11 +143,11 @@ export default function NotificationSettingsPage() {
                 }
                 disabled={saving}
                 className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                  preferences.tradeNotifications ? 'bg-blue-600' : 'bg-gray-200'
+                  preferences.tradeNotifications ? 'bg-blue-600' : 'bg-raised'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-card shadow ring-0 transition duration-200 ease-in-out ${
                     preferences.tradeNotifications ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
@@ -156,8 +157,8 @@ export default function NotificationSettingsPage() {
             {/* Account Notifications */}
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-medium text-gray-900">Account Notifications</h3>
-                <p className="text-sm text-gray-500">Updates about your trading accounts</p>
+                <h3 className="text-sm font-medium text-foreground">Account Notifications</h3>
+                <p className="text-sm text-muted">Updates about your trading accounts</p>
               </div>
               <button
                 onClick={() =>
@@ -165,11 +166,11 @@ export default function NotificationSettingsPage() {
                 }
                 disabled={saving}
                 className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                  preferences.accountNotifications ? 'bg-blue-600' : 'bg-gray-200'
+                  preferences.accountNotifications ? 'bg-blue-600' : 'bg-raised'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-card shadow ring-0 transition duration-200 ease-in-out ${
                     preferences.accountNotifications ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
@@ -179,8 +180,8 @@ export default function NotificationSettingsPage() {
             {/* Challenge Notifications */}
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-medium text-gray-900">Challenge Notifications</h3>
-                <p className="text-sm text-gray-500">
+                <h3 className="text-sm font-medium text-foreground">Challenge Notifications</h3>
+                <p className="text-sm text-muted">
                   Alerts for challenge progress and status changes
                 </p>
               </div>
@@ -190,11 +191,11 @@ export default function NotificationSettingsPage() {
                 }
                 disabled={saving}
                 className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                  preferences.challengeNotifications ? 'bg-blue-600' : 'bg-gray-200'
+                  preferences.challengeNotifications ? 'bg-blue-600' : 'bg-raised'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-card shadow ring-0 transition duration-200 ease-in-out ${
                     preferences.challengeNotifications ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
@@ -204,8 +205,8 @@ export default function NotificationSettingsPage() {
             {/* Order Notifications */}
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-medium text-gray-900">Order Notifications</h3>
-                <p className="text-sm text-gray-500">
+                <h3 className="text-sm font-medium text-foreground">Order Notifications</h3>
+                <p className="text-sm text-muted">
                   Updates about orders and payment status
                 </p>
               </div>
@@ -215,11 +216,11 @@ export default function NotificationSettingsPage() {
                 }
                 disabled={saving}
                 className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                  preferences.orderNotifications ? 'bg-blue-600' : 'bg-gray-200'
+                  preferences.orderNotifications ? 'bg-blue-600' : 'bg-raised'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-card shadow ring-0 transition duration-200 ease-in-out ${
                     preferences.orderNotifications ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
@@ -229,8 +230,8 @@ export default function NotificationSettingsPage() {
             {/* System Notifications */}
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-medium text-gray-900">System Notifications</h3>
-                <p className="text-sm text-gray-500">
+                <h3 className="text-sm font-medium text-foreground">System Notifications</h3>
+                <p className="text-sm text-muted">
                   Important platform updates and announcements
                 </p>
               </div>
@@ -240,11 +241,11 @@ export default function NotificationSettingsPage() {
                 }
                 disabled={saving}
                 className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                  preferences.systemNotifications ? 'bg-blue-600' : 'bg-gray-200'
+                  preferences.systemNotifications ? 'bg-blue-600' : 'bg-raised'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-card shadow ring-0 transition duration-200 ease-in-out ${
                     preferences.systemNotifications ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
@@ -255,11 +256,11 @@ export default function NotificationSettingsPage() {
       </div>
 
       {/* Info Box */}
-      <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+      <div className="mt-6 bg-tint-blue border border-blue-200 rounded-lg p-4">
         <div className="flex">
           <div className="flex-shrink-0">
             <svg
-              className="h-5 w-5 text-blue-400"
+              className="h-5 w-5 text-tone-blue"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -271,8 +272,8 @@ export default function NotificationSettingsPage() {
             </svg>
           </div>
           <div className="ml-3">
-            <h3 className="text-sm font-medium text-blue-800">About Email Notifications</h3>
-            <div className="mt-2 text-sm text-blue-700">
+            <h3 className="text-sm font-medium text-tone-blue">About Email Notifications</h3>
+            <div className="mt-2 text-sm text-tone-blue">
               <p>
                 Email notifications are sent only for critical events like account passed,
                 account breached, payment completed, and payment rejected. Email delivery must

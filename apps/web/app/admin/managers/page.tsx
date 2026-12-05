@@ -312,8 +312,8 @@ function ManagersPageContent() {
       {/* Header */}
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">Manager Management</h1>
-          <p className="text-slate-400">Create and manage manager accounts</p>
+          <h1 className="text-3xl font-bold text-ink mb-2">Manager Management</h1>
+          <p className="text-muted">Create and manage manager accounts</p>
         </div>
         <button
           onClick={() => setShowCreateModal(true)}
@@ -326,43 +326,43 @@ function ManagersPageContent() {
 
       {/* Statistics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-        <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+        <div className="bg-card border border-line rounded-lg p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-slate-400 text-sm mb-1">Total Managers</p>
-              <p className="text-2xl font-bold text-white">{statistics.totalManagers}</p>
+              <p className="text-muted text-sm mb-1">Total Managers</p>
+              <p className="text-2xl font-bold text-ink">{statistics.totalManagers}</p>
             </div>
-            <Users className="w-10 h-10 text-blue-500/30" />
+            <Users className="w-10 h-10 text-tone-blue/30" />
           </div>
         </div>
 
-        <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+        <div className="bg-card border border-line rounded-lg p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-slate-400 text-sm mb-1">Active Managers</p>
-              <p className="text-2xl font-bold text-green-400">{statistics.activeManagers}</p>
+              <p className="text-muted text-sm mb-1">Active Managers</p>
+              <p className="text-2xl font-bold text-tone-green">{statistics.activeManagers}</p>
             </div>
-            <UserCheck className="w-10 h-10 text-green-500/30" />
+            <UserCheck className="w-10 h-10 text-tone-green/30" />
           </div>
         </div>
 
-        <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+        <div className="bg-card border border-line rounded-lg p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-slate-400 text-sm mb-1">Inactive Managers</p>
-              <p className="text-2xl font-bold text-red-400">{statistics.inactiveManagers}</p>
+              <p className="text-muted text-sm mb-1">Inactive Managers</p>
+              <p className="text-2xl font-bold text-tone-red">{statistics.inactiveManagers}</p>
             </div>
-            <UserX className="w-10 h-10 text-red-500/30" />
+            <UserX className="w-10 h-10 text-tone-red/30" />
           </div>
         </div>
 
-        <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+        <div className="bg-card border border-line rounded-lg p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-slate-400 text-sm mb-1">Total Assigned Users</p>
-              <p className="text-2xl font-bold text-purple-400">{statistics.totalAssignedUsers}</p>
+              <p className="text-muted text-sm mb-1">Total Assigned Users</p>
+              <p className="text-2xl font-bold text-tone-purple">{statistics.totalAssignedUsers}</p>
             </div>
-            <TrendingUp className="w-10 h-10 text-purple-500/30" />
+            <TrendingUp className="w-10 h-10 text-tone-purple/30" />
           </div>
         </div>
       </div>
@@ -370,23 +370,23 @@ function ManagersPageContent() {
       {/* Error Message */}
       {error && (
         <div className="mb-6 p-4 bg-red-500/10 border border-red-500/50 rounded-lg flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-red-500">{error}</p>
+          <AlertCircle className="w-5 h-5 text-tone-red flex-shrink-0 mt-0.5" />
+          <p className="text-sm text-tone-red">{error}</p>
         </div>
       )}
 
       {/* Success Message */}
       {success && (
         <div className="mb-6 p-4 bg-green-500/10 border border-green-500/50 rounded-lg flex items-start gap-3">
-          <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-green-500">{success}</p>
+          <CheckCircle className="w-5 h-5 text-tone-green flex-shrink-0 mt-0.5" />
+          <p className="text-sm text-tone-green">{success}</p>
         </div>
       )}
 
       {/* Search and Filter Bar */}
       <div className="mb-6 flex flex-col md:flex-row gap-4">
         <div className="flex-1 relative">
-          <Search className="absolute left-3 top-3 w-5 h-5 text-slate-500" />
+          <Search className="absolute left-3 top-3 w-5 h-5 text-muted" />
           <input
             type="text"
             placeholder="Search managers..."
@@ -395,7 +395,7 @@ function ManagersPageContent() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="w-full pl-10 pr-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-10 pr-4 py-2 bg-raised border border-line rounded-lg text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <div className="flex gap-3">
@@ -405,7 +405,7 @@ function ManagersPageContent() {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-4 py-2 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="">All Status</option>
             <option value="ACTIVE">Active</option>
@@ -413,7 +413,7 @@ function ManagersPageContent() {
           </select>
           <button
             onClick={() => loadManagers()}
-            className="px-4 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 rounded-lg transition flex items-center gap-2"
+            className="px-4 py-2 bg-raised hover:bg-raised border border-line rounded-lg transition flex items-center gap-2"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh
@@ -422,76 +422,76 @@ function ManagersPageContent() {
       </div>
 
       {/* Managers Table */}
-      <div className="bg-slate-800 border border-slate-700 rounded-lg overflow-hidden">
+      <div className="bg-card border border-line rounded-lg overflow-hidden">
         {loading ? (
           <div className="p-8 text-center">
-            <p className="text-slate-400">Loading managers...</p>
+            <p className="text-muted">Loading managers...</p>
           </div>
         ) : managers.length === 0 ? (
           <div className="p-8 text-center">
-            <p className="text-slate-400">No managers created yet</p>
+            <p className="text-muted">No managers created yet</p>
           </div>
         ) : (
           <>
             <table className="w-full">
-              <thead className="border-b border-slate-700 bg-slate-700/50">
+              <thead className="border-b border-line bg-raised/50">
                 <tr>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-muted">
                     Name
                   </th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-muted">
                     Email
                   </th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-muted">
                     Manager ID
                   </th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-muted">
                     Status
                   </th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-muted">
                     Users / Perms
                   </th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-muted">
                     Created Date
                   </th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-muted">
                     Last Login
                   </th>
-                  <th className="text-right px-6 py-4 text-sm font-semibold text-slate-300">
+                  <th className="text-right px-6 py-4 text-sm font-semibold text-muted">
                     Actions
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-700">
+              <tbody className="divide-y divide-line">
                 {managers.map((manager) => (
-                  <tr key={manager.id} className="hover:bg-slate-700/50 transition">
-                    <td className="px-6 py-4 text-sm text-white">
+                  <tr key={manager.id} className="hover:bg-raised/50 transition">
+                    <td className="px-6 py-4 text-sm text-ink">
                       {manager.firstName} {manager.lastName}
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-300">
+                    <td className="px-6 py-4 text-sm text-muted">
                       {manager.email}
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-300">
+                    <td className="px-6 py-4 text-sm text-muted">
                       {manager.managerId}
                     </td>
                     <td className="px-6 py-4 text-sm">
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-medium ${
                           manager.status === 'ACTIVE'
-                            ? 'bg-green-500/20 text-green-400'
-                            : 'bg-red-500/20 text-red-400'
+                            ? 'bg-green-500/20 text-tone-green'
+                            : 'bg-red-500/20 text-tone-red'
                         }`}
                       >
                         {manager.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-300">
+                    <td className="px-6 py-4 text-sm text-muted">
                       {manager._count?.assignedUsers || 0} / {manager._count?.permissions || 0}
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-300">
+                    <td className="px-6 py-4 text-sm text-muted">
                       {new Date(manager.createdAt).toLocaleDateString()}
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-300">
+                    <td className="px-6 py-4 text-sm text-muted">
                       {manager.lastLoginAt 
                         ? new Date(manager.lastLoginAt).toLocaleDateString()
                         : 'Never'}
@@ -540,21 +540,21 @@ function ManagersPageContent() {
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="p-4 border-t border-slate-700 flex items-center justify-between">
+              <div className="p-4 border-t border-line flex items-center justify-between">
                 <button
                   onClick={() => setPage(Math.max(1, page - 1))}
                   disabled={page === 1}
-                  className="px-4 py-2 bg-slate-700 hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed rounded transition"
+                  className="px-4 py-2 bg-raised hover:bg-raised disabled:opacity-50 disabled:cursor-not-allowed rounded transition"
                 >
                   Previous
                 </button>
-                <span className="text-sm text-slate-400">
+                <span className="text-sm text-muted">
                   Page {page} of {totalPages}
                 </span>
                 <button
                   onClick={() => setPage(Math.min(totalPages, page + 1))}
                   disabled={page === totalPages}
-                  className="px-4 py-2 bg-slate-700 hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed rounded transition"
+                  className="px-4 py-2 bg-raised hover:bg-raised disabled:opacity-50 disabled:cursor-not-allowed rounded transition"
                 >
                   Next
                 </button>
@@ -567,17 +567,17 @@ function ManagersPageContent() {
       {/* Create Manager Modal */}
       {showCreateModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-y-auto">
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 max-w-md w-full my-8">
-            <h2 className="text-xl font-semibold text-white mb-4">Create Manager</h2>
+          <div className="bg-card border border-line rounded-lg p-6 max-w-md w-full my-8">
+            <h2 className="text-xl font-semibold text-ink mb-4">Create Manager</h2>
 
             <form onSubmit={handleCreateManager} className="space-y-4">
               {/* Password Validation Errors */}
               {passwordErrors.length > 0 && (
                 <div className="p-3 bg-red-500/10 border border-red-500/50 rounded-lg">
-                  <p className="text-xs font-semibold text-red-400 mb-2">Password Requirements:</p>
+                  <p className="text-xs font-semibold text-tone-red mb-2">Password Requirements:</p>
                   <ul className="space-y-1">
                     {passwordErrors.map((error, idx) => (
-                      <li key={idx} className="text-xs text-red-400 flex items-start gap-2">
+                      <li key={idx} className="text-xs text-tone-red flex items-start gap-2">
                         <span className="mt-0.5">•</span>
                         <span>{error}</span>
                       </li>
@@ -587,7 +587,7 @@ function ManagersPageContent() {
               )}
 
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   First Name *
                 </label>
                 <input
@@ -596,13 +596,13 @@ function ManagersPageContent() {
                   onChange={(e) =>
                     setCreateForm({ ...createForm, firstName: e.target.value })
                   }
-                  className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Last Name *
                 </label>
                 <input
@@ -611,13 +611,13 @@ function ManagersPageContent() {
                   onChange={(e) =>
                     setCreateForm({ ...createForm, lastName: e.target.value })
                   }
-                  className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Email *
                 </label>
                 <input
@@ -626,13 +626,13 @@ function ManagersPageContent() {
                   onChange={(e) =>
                     setCreateForm({ ...createForm, email: e.target.value })
                   }
-                  className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Manager ID (e.g., MGR-001) *
                 </label>
                 <input
@@ -641,13 +641,13 @@ function ManagersPageContent() {
                   onChange={(e) =>
                     setCreateForm({ ...createForm, managerId: e.target.value })
                   }
-                  className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Phone (Optional)
                 </label>
                 <input
@@ -656,13 +656,13 @@ function ManagersPageContent() {
                   onChange={(e) =>
                     setCreateForm({ ...createForm, phone: e.target.value })
                   }
-                  className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
               {/* Password Field */}
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Password *
                 </label>
                 <div className="relative">
@@ -673,26 +673,26 @@ function ManagersPageContent() {
                       setCreateForm({ ...createForm, password: e.target.value });
                       setPasswordErrors([]); // Clear errors on change
                     }}
-                    className="w-full px-4 py-2 pr-10 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 pr-10 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-200"
+                    className="absolute right-3 top-2.5 text-muted hover:text-muted"
                     title={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? '👁️‍🗨️' : '👁️'}
                   </button>
                 </div>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-muted">
                   Must be 8+ characters with uppercase, lowercase, number, and special character (!@#$%^&*)
                 </p>
               </div>
 
               {/* Confirm Password Field */}
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Confirm Password *
                 </label>
                 <div className="relative">
@@ -703,13 +703,13 @@ function ManagersPageContent() {
                       setCreateForm({ ...createForm, confirmPassword: e.target.value });
                       setPasswordErrors([]); // Clear errors on change
                     }}
-                    className="w-full px-4 py-2 pr-10 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 pr-10 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-200"
+                    className="absolute right-3 top-2.5 text-muted hover:text-muted"
                     title={showConfirmPassword ? 'Hide password' : 'Show password'}
                   >
                     {showConfirmPassword ? '👁️‍🗨️' : '👁️'}
@@ -728,7 +728,7 @@ function ManagersPageContent() {
                   }
                   className="rounded"
                 />
-                <label htmlFor="requirePasswordChange" className="text-sm text-slate-300">
+                <label htmlFor="requirePasswordChange" className="text-sm text-muted">
                   Require password change on first login
                 </label>
               </div>
@@ -746,7 +746,7 @@ function ManagersPageContent() {
                     setShowCreateModal(false);
                     setPasswordErrors([]);
                   }}
-                  className="flex-1 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-lg transition"
+                  className="flex-1 px-4 py-2 bg-raised hover:bg-raised text-ink font-medium rounded-lg transition"
                 >
                   Cancel
                 </button>

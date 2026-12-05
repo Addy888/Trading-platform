@@ -334,7 +334,7 @@ export default function ManagerDetailPage() {
   if (loading) {
     return (
       <div className="p-6">
-        <p className="text-slate-400">Loading manager details...</p>
+        <p className="text-muted">Loading manager details...</p>
       </div>
     );
   }
@@ -342,7 +342,7 @@ export default function ManagerDetailPage() {
   if (!manager) {
     return (
       <div className="p-6">
-        <p className="text-red-500">Manager not found</p>
+        <p className="text-tone-red">Manager not found</p>
       </div>
     );
   }
@@ -353,7 +353,7 @@ export default function ManagerDetailPage() {
       <div className="mb-8">
         <button
           onClick={() => router.back()}
-          className="flex items-center gap-2 text-slate-400 hover:text-white mb-4 transition"
+          className="flex items-center gap-2 text-muted hover:text-ink mb-4 transition"
         >
           <ArrowLeft className="w-5 h-5" />
           Back to Managers
@@ -361,10 +361,10 @@ export default function ManagerDetailPage() {
 
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">
+            <h1 className="text-3xl font-bold text-ink mb-2">
               {manager.firstName} {manager.lastName}
             </h1>
-            <p className="text-slate-400">Manager ID: {manager.managerId}</p>
+            <p className="text-muted">Manager ID: {manager.managerId}</p>
           </div>
 
           <div className="flex gap-3">
@@ -384,15 +384,15 @@ export default function ManagerDetailPage() {
       {/* Error/Success Messages */}
       {error && (
         <div className="mb-6 p-4 bg-red-500/10 border border-red-500/50 rounded-lg flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-red-500">{error}</p>
+          <AlertCircle className="w-5 h-5 text-tone-red flex-shrink-0 mt-0.5" />
+          <p className="text-sm text-tone-red">{error}</p>
         </div>
       )}
 
       {success && (
         <div className="mb-6 p-4 bg-green-500/10 border border-green-500/50 rounded-lg flex items-start gap-3">
-          <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-green-500">{success}</p>
+          <CheckCircle className="w-5 h-5 text-tone-green flex-shrink-0 mt-0.5" />
+          <p className="text-sm text-tone-green">{success}</p>
         </div>
       )}
 
@@ -400,14 +400,14 @@ export default function ManagerDetailPage() {
         {/* Main Info */}
         <div className="lg:col-span-2 space-y-6">
           {/* Details Card */}
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-white mb-4">Manager Details</h2>
+          <div className="bg-card border border-line rounded-lg p-6">
+            <h2 className="text-xl font-semibold text-ink mb-4">Manager Details</h2>
 
             {editing ? (
               <form onSubmit={handleUpdate} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       First Name
                     </label>
                     <input
@@ -416,13 +416,13 @@ export default function ManagerDetailPage() {
                       onChange={(e) =>
                         setEditForm({ ...editForm, firstName: e.target.value })
                       }
-                      className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Last Name
                     </label>
                     <input
@@ -431,14 +431,14 @@ export default function ManagerDetailPage() {
                       onChange={(e) =>
                         setEditForm({ ...editForm, lastName: e.target.value })
                       }
-                      className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1">
+                  <label className="block text-sm font-medium text-muted mb-1">
                     Email
                   </label>
                   <input
@@ -447,13 +447,13 @@ export default function ManagerDetailPage() {
                     onChange={(e) =>
                       setEditForm({ ...editForm, email: e.target.value })
                     }
-                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1">
+                  <label className="block text-sm font-medium text-muted mb-1">
                     Phone
                   </label>
                   <input
@@ -462,12 +462,12 @@ export default function ManagerDetailPage() {
                     onChange={(e) =>
                       setEditForm({ ...editForm, phone: e.target.value })
                     }
-                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1">
+                  <label className="block text-sm font-medium text-muted mb-1">
                     Status
                   </label>
                   <select
@@ -475,7 +475,7 @@ export default function ManagerDetailPage() {
                     onChange={(e) =>
                       setEditForm({ ...editForm, status: e.target.value })
                     }
-                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="ACTIVE">Active</option>
                     <option value="INACTIVE">Inactive</option>
@@ -504,7 +504,7 @@ export default function ManagerDetailPage() {
                         status: manager.status,
                       });
                     }}
-                    className="flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg transition"
+                    className="flex items-center gap-2 px-4 py-2 bg-raised hover:bg-raised rounded-lg transition"
                   >
                     <X className="w-5 h-5" />
                     Cancel
@@ -513,33 +513,33 @@ export default function ManagerDetailPage() {
               </form>
             ) : (
               <div className="space-y-4">
-                <div className="flex items-center gap-3 text-slate-300">
-                  <Mail className="w-5 h-5 text-slate-500" />
+                <div className="flex items-center gap-3 text-muted">
+                  <Mail className="w-5 h-5 text-muted" />
                   <div>
-                    <div className="text-xs text-slate-500">Email</div>
-                    <div className="text-white">{manager.email}</div>
+                    <div className="text-xs text-muted">Email</div>
+                    <div className="text-ink">{manager.email}</div>
                   </div>
                 </div>
 
                 {manager.phone && (
-                  <div className="flex items-center gap-3 text-slate-300">
-                    <Phone className="w-5 h-5 text-slate-500" />
+                  <div className="flex items-center gap-3 text-muted">
+                    <Phone className="w-5 h-5 text-muted" />
                     <div>
-                      <div className="text-xs text-slate-500">Phone</div>
-                      <div className="text-white">{manager.phone}</div>
+                      <div className="text-xs text-muted">Phone</div>
+                      <div className="text-ink">{manager.phone}</div>
                     </div>
                   </div>
                 )}
 
-                <div className="flex items-center gap-3 text-slate-300">
-                  <Activity className="w-5 h-5 text-slate-500" />
+                <div className="flex items-center gap-3 text-muted">
+                  <Activity className="w-5 h-5 text-muted" />
                   <div>
-                    <div className="text-xs text-slate-500">Status</div>
+                    <div className="text-xs text-muted">Status</div>
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-medium ${
                         manager.status === 'ACTIVE'
-                          ? 'bg-green-500/20 text-green-400'
-                          : 'bg-red-500/20 text-red-400'
+                          ? 'bg-green-500/20 text-tone-green'
+                          : 'bg-red-500/20 text-tone-red'
                       }`}
                     >
                       {manager.status}
@@ -547,11 +547,11 @@ export default function ManagerDetailPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 text-slate-300">
-                  <Clock className="w-5 h-5 text-slate-500" />
+                <div className="flex items-center gap-3 text-muted">
+                  <Clock className="w-5 h-5 text-muted" />
                   <div>
-                    <div className="text-xs text-slate-500">Last Login</div>
-                    <div className="text-white">
+                    <div className="text-xs text-muted">Last Login</div>
+                    <div className="text-ink">
                       {manager.lastLoginAt
                         ? new Date(manager.lastLoginAt).toLocaleString()
                         : 'Never'}
@@ -559,11 +559,11 @@ export default function ManagerDetailPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 text-slate-300">
-                  <Calendar className="w-5 h-5 text-slate-500" />
+                <div className="flex items-center gap-3 text-muted">
+                  <Calendar className="w-5 h-5 text-muted" />
                   <div>
-                    <div className="text-xs text-slate-500">Created At</div>
-                    <div className="text-white">
+                    <div className="text-xs text-muted">Created At</div>
+                    <div className="text-ink">
                       {new Date(manager.createdAt).toLocaleString()}
                     </div>
                   </div>
@@ -573,9 +573,9 @@ export default function ManagerDetailPage() {
           </div>
 
           {/* Permissions Card */}
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+          <div className="bg-card border border-line rounded-lg p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-ink flex items-center gap-2">
                 <Shield className="w-6 h-6" />
                 Permissions ({manager.permissions.filter((p) => p.granted).length})
               </h2>
@@ -596,7 +596,7 @@ export default function ManagerDetailPage() {
                 .map((perm) => (
                   <div
                     key={perm.id}
-                    className="px-3 py-2 bg-slate-700 border border-slate-600 rounded text-sm text-slate-300"
+                    className="px-3 py-2 bg-raised border border-line rounded text-sm text-muted"
                   >
                     {perm.permission.replace(/_/g, ' ')}
                   </div>
@@ -604,14 +604,14 @@ export default function ManagerDetailPage() {
             </div>
 
             {manager.permissions.filter((p) => p.granted).length === 0 && (
-              <p className="text-sm text-slate-500">No permissions assigned</p>
+              <p className="text-sm text-muted">No permissions assigned</p>
             )}
           </div>
 
           {/* Assigned Users Card */}
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+          <div className="bg-card border border-line rounded-lg p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-ink flex items-center gap-2">
                 <Users className="w-6 h-6" />
                 Assigned Users ({manager.assignedUsers.length})
               </h2>
@@ -630,13 +630,13 @@ export default function ManagerDetailPage() {
               {manager.assignedUsers.map((assignment) => (
                 <div
                   key={assignment.id}
-                  className="flex items-center justify-between p-3 bg-slate-700 border border-slate-600 rounded-lg"
+                  className="flex items-center justify-between p-3 bg-raised border border-line rounded-lg"
                 >
                   <div>
-                    <div className="text-white font-medium">
+                    <div className="text-ink font-medium">
                       {assignment.user.firstName} {assignment.user.lastName}
                     </div>
-                    <div className="text-sm text-slate-400">{assignment.user.email}</div>
+                    <div className="text-sm text-muted">{assignment.user.email}</div>
                   </div>
                   <button
                     onClick={() => handleRemoveUser(assignment.userId)}
@@ -650,15 +650,15 @@ export default function ManagerDetailPage() {
             </div>
 
             {manager.assignedUsers.length === 0 && (
-              <p className="text-sm text-slate-500">No users assigned</p>
+              <p className="text-sm text-muted">No users assigned</p>
             )}
           </div>
         </div>
 
         {/* Actions Sidebar */}
         <div className="space-y-6">
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-white mb-4">Actions</h2>
+          <div className="bg-card border border-line rounded-lg p-6">
+            <h2 className="text-xl font-semibold text-ink mb-4">Actions</h2>
 
             <div className="space-y-3">
               <button
@@ -684,14 +684,14 @@ export default function ManagerDetailPage() {
       {/* Permission Modal */}
       {showPermissionModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
-            <h2 className="text-xl font-semibold text-white mb-4">Manage Permissions</h2>
+          <div className="bg-card border border-line rounded-lg p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <h2 className="text-xl font-semibold text-ink mb-4">Manage Permissions</h2>
 
             <div className="space-y-2 mb-6">
               {availablePermissions.map((permission) => (
                 <label
                   key={permission}
-                  className="flex items-center gap-3 p-3 bg-slate-700 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-600 transition"
+                  className="flex items-center gap-3 p-3 bg-raised border border-line rounded-lg cursor-pointer hover:bg-raised transition"
                 >
                   <input
                     type="checkbox"
@@ -707,7 +707,7 @@ export default function ManagerDetailPage() {
                     }}
                     className="w-5 h-5"
                   />
-                  <span className="text-white">{permission.replace(/_/g, ' ')}</span>
+                  <span className="text-ink">{permission.replace(/_/g, ' ')}</span>
                 </label>
               ))}
             </div>
@@ -727,7 +727,7 @@ export default function ManagerDetailPage() {
                     manager.permissions.filter((p) => p.granted).map((p) => p.permission)
                   );
                 }}
-                className="flex-1 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-lg transition"
+                className="flex-1 px-4 py-2 bg-raised hover:bg-raised text-ink font-medium rounded-lg transition"
               >
                 Cancel
               </button>
@@ -739,8 +739,8 @@ export default function ManagerDetailPage() {
       {/* Assign Users Modal */}
       {showAssignUsersModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
-            <h2 className="text-xl font-semibold text-white mb-4">Assign Users</h2>
+          <div className="bg-card border border-line rounded-lg p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <h2 className="text-xl font-semibold text-ink mb-4">Assign Users</h2>
 
             <div className="space-y-2 mb-6">
               {availableUsers
@@ -751,7 +751,7 @@ export default function ManagerDetailPage() {
                 .map((user) => (
                   <label
                     key={user.id}
-                    className="flex items-center gap-3 p-3 bg-slate-700 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-600 transition"
+                    className="flex items-center gap-3 p-3 bg-raised border border-line rounded-lg cursor-pointer hover:bg-raised transition"
                   >
                     <input
                       type="checkbox"
@@ -766,10 +766,10 @@ export default function ManagerDetailPage() {
                       className="w-5 h-5"
                     />
                     <div>
-                      <div className="text-white font-medium">
+                      <div className="text-ink font-medium">
                         {user.firstName} {user.lastName}
                       </div>
-                      <div className="text-sm text-slate-400">{user.email}</div>
+                      <div className="text-sm text-muted">{user.email}</div>
                     </div>
                   </label>
                 ))}
@@ -778,7 +778,7 @@ export default function ManagerDetailPage() {
             {availableUsers.filter(
               (user) => !manager.assignedUsers.some((a) => a.userId === user.id)
             ).length === 0 && (
-              <p className="text-sm text-slate-500 mb-6">All users are already assigned</p>
+              <p className="text-sm text-muted mb-6">All users are already assigned</p>
             )}
 
             <div className="flex gap-3">
@@ -794,7 +794,7 @@ export default function ManagerDetailPage() {
                   setShowAssignUsersModal(false);
                   setSelectedUsers([]);
                 }}
-                className="flex-1 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-lg transition"
+                className="flex-1 px-4 py-2 bg-raised hover:bg-raised text-ink font-medium rounded-lg transition"
               >
                 Cancel
               </button>

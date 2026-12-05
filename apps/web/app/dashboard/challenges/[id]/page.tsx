@@ -79,8 +79,8 @@ export default function ChallengePlanDetailPage() {
   if (loading) {
     return (
       <ProtectedRoute>
-        <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-          <div className="text-gray-600">Loading challenge details...</div>
+        <div className="min-h-screen bg-surface flex items-center justify-center">
+          <div className="text-muted">Loading challenge details...</div>
         </div>
       </ProtectedRoute>
     );
@@ -89,12 +89,12 @@ export default function ChallengePlanDetailPage() {
   if (error || !plan) {
     return (
       <ProtectedRoute>
-        <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="min-h-screen bg-surface flex items-center justify-center">
           <div className="text-center">
-            <p className="text-red-600 mb-4">{error || 'Challenge not found'}</p>
+            <p className="text-tone-red mb-4">{error || 'Challenge not found'}</p>
             <button
               onClick={() => router.push('/dashboard/challenges')}
-              className="text-blue-600 hover:text-blue-800"
+              className="text-tone-blue hover:text-tone-blue"
             >
               Back to Challenges
             </button>
@@ -106,7 +106,7 @@ export default function ChallengePlanDetailPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen bg-surface">
         {/* Header */}
         <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -129,18 +129,18 @@ export default function ChallengePlanDetailPage() {
             {/* Main Details */}
             <div className="lg:col-span-2 space-y-6">
               {/* Challenge Overview */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Challenge Overview</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">Challenge Overview</h2>
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-blue-50 p-4 rounded-lg">
-                    <div className="text-sm text-blue-600 font-medium mb-1">Account Size</div>
-                    <div className="text-2xl font-bold text-gray-900">
+                  <div className="bg-tint-blue p-4 rounded-lg">
+                    <div className="text-sm text-tone-blue font-medium mb-1">Account Size</div>
+                    <div className="text-2xl font-bold text-foreground">
                       {plan.currency} {parseFloat(plan.accountSize).toLocaleString()}
                     </div>
                   </div>
-                  <div className="bg-green-50 p-4 rounded-lg">
-                    <div className="text-sm text-green-600 font-medium mb-1">Challenge Price</div>
-                    <div className="text-2xl font-bold text-gray-900">
+                  <div className="bg-tint-green p-4 rounded-lg">
+                    <div className="text-sm text-tone-green font-medium mb-1">Challenge Price</div>
+                    <div className="text-2xl font-bold text-foreground">
                       {plan.currency} {parseFloat(plan.price).toLocaleString()}
                     </div>
                   </div>
@@ -148,28 +148,28 @@ export default function ChallengePlanDetailPage() {
               </div>
 
               {/* Trading Rules */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Trading Rules</h2>
-                <p className="text-gray-600 mb-6">
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">Trading Rules</h2>
+                <p className="text-muted mb-6">
                   You must follow these rules to successfully pass the challenge. Breaking any rule will result in challenge failure.
                 </p>
                 <div className="space-y-4">
                   {plan.ruleSet.ruleSetRules.map((rsr) => (
-                    <div key={rsr.id} className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                    <div key={rsr.id} className="border border-line rounded-lg p-4 hover:border-blue-300 transition-colors">
                       <div className="flex justify-between items-start mb-2">
                         <div>
-                          <h3 className="font-semibold text-gray-900">
+                          <h3 className="font-semibold text-foreground">
                             {getRuleTypeLabel(rsr.rule.type)}
                           </h3>
                           {rsr.rule.description && (
-                            <p className="text-sm text-gray-600 mt-1">{rsr.rule.description}</p>
+                            <p className="text-sm text-muted mt-1">{rsr.rule.description}</p>
                           )}
                           {!rsr.rule.description && (
-                            <p className="text-sm text-gray-600 mt-1">{getRuleDescription(rsr.rule.type)}</p>
+                            <p className="text-sm text-muted mt-1">{getRuleDescription(rsr.rule.type)}</p>
                           )}
                         </div>
                         <div className="text-right">
-                          <div className="text-2xl font-bold text-blue-600">
+                          <div className="text-2xl font-bold text-tone-blue">
                             {rsr.rule.value}{rsr.rule.isPercentage ? '%' : ''}
                           </div>
                         </div>
@@ -180,16 +180,16 @@ export default function ChallengePlanDetailPage() {
               </div>
 
               {/* How It Works */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">How It Works</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">How It Works</h2>
                 <div className="space-y-4">
                   <div className="flex items-start">
                     <div className="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">
                       1
                     </div>
                     <div className="ml-4">
-                      <h3 className="font-semibold text-gray-900">Purchase Challenge</h3>
-                      <p className="text-gray-600 text-sm">
+                      <h3 className="font-semibold text-foreground">Purchase Challenge</h3>
+                      <p className="text-muted text-sm">
                         Complete the purchase to gain access to your trading account
                       </p>
                     </div>
@@ -199,8 +199,8 @@ export default function ChallengePlanDetailPage() {
                       2
                     </div>
                     <div className="ml-4">
-                      <h3 className="font-semibold text-gray-900">Trade & Follow Rules</h3>
-                      <p className="text-gray-600 text-sm">
+                      <h3 className="font-semibold text-foreground">Trade & Follow Rules</h3>
+                      <p className="text-muted text-sm">
                         Execute your trading strategy while adhering to all challenge rules
                       </p>
                     </div>
@@ -210,8 +210,8 @@ export default function ChallengePlanDetailPage() {
                       3
                     </div>
                     <div className="ml-4">
-                      <h3 className="font-semibold text-gray-900">Pass & Get Funded</h3>
-                      <p className="text-gray-600 text-sm">
+                      <h3 className="font-semibold text-foreground">Pass & Get Funded</h3>
+                      <p className="text-muted text-sm">
                         Meet the profit target and you'll receive a funded trading account
                       </p>
                     </div>
@@ -222,27 +222,27 @@ export default function ChallengePlanDetailPage() {
 
             {/* Sidebar */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-lg shadow p-6 sticky top-6">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Purchase Challenge</h3>
+              <div className="bg-card rounded-lg shadow p-6 sticky top-6">
+                <h3 className="text-lg font-bold text-foreground mb-4">Purchase Challenge</h3>
                 
-                <div className="border-t border-b border-gray-200 py-4 mb-4">
+                <div className="border-t border-b border-line py-4 mb-4">
                   <div className="flex justify-between items-center mb-2">
-                    <span className="text-gray-600">Account Size</span>
-                    <span className="font-semibold text-gray-900">
+                    <span className="text-muted">Account Size</span>
+                    <span className="font-semibold text-foreground">
                       {plan.currency} {parseFloat(plan.accountSize).toLocaleString()}
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-600">Challenge Price</span>
-                    <span className="font-semibold text-gray-900">
+                    <span className="text-muted">Challenge Price</span>
+                    <span className="font-semibold text-foreground">
                       {plan.currency} {parseFloat(plan.price).toLocaleString()}
                     </span>
                   </div>
                 </div>
 
                 <div className="mb-4">
-                  <div className="text-sm text-gray-600 mb-2">Total Amount</div>
-                  <div className="text-3xl font-bold text-gray-900">
+                  <div className="text-sm text-muted mb-2">Total Amount</div>
+                  <div className="text-3xl font-bold text-foreground">
                     {plan.currency} {parseFloat(plan.price).toLocaleString()}
                   </div>
                 </div>
@@ -254,31 +254,31 @@ export default function ChallengePlanDetailPage() {
                 >
                   {purchasing ? 'Processing...' : 'Purchase Challenge'}
                 </button>
-                <p className="text-xs text-center text-gray-500">
+                <p className="text-xs text-center text-muted">
                   Secure payment processing
                 </p>
 
-                <div className="mt-6 pt-6 border-t border-gray-200">
-                  <h4 className="font-semibold text-gray-900 mb-3">What's Included</h4>
-                  <ul className="space-y-2 text-sm text-gray-600">
+                <div className="mt-6 pt-6 border-t border-line">
+                  <h4 className="font-semibold text-foreground mb-3">What's Included</h4>
+                  <ul className="space-y-2 text-sm text-muted">
                     <li className="flex items-start">
-                      <span className="text-green-500 mr-2">✓</span>
+                      <span className="text-tone-green mr-2">✓</span>
                       <span>Demo trading account with {plan.currency} {parseFloat(plan.accountSize).toLocaleString()}</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-green-500 mr-2">✓</span>
+                      <span className="text-tone-green mr-2">✓</span>
                       <span>Real-time market data</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-green-500 mr-2">✓</span>
+                      <span className="text-tone-green mr-2">✓</span>
                       <span>24/7 platform access</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-green-500 mr-2">✓</span>
+                      <span className="text-tone-green mr-2">✓</span>
                       <span>Performance tracking</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-green-500 mr-2">✓</span>
+                      <span className="text-tone-green mr-2">✓</span>
                       <span>Certificate upon completion</span>
                     </li>
                   </ul>

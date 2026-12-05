@@ -21,7 +21,7 @@ interface TradesTableProps {
 export function TradesTable({ trades, simulated = false }: TradesTableProps) {
   if (trades.length === 0) {
     return (
-      <div className="text-center py-8 text-gray-400">
+      <div className="text-center py-8 text-muted">
         No trades yet
       </div>
     );
@@ -30,7 +30,7 @@ export function TradesTable({ trades, simulated = false }: TradesTableProps) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="bg-gray-800 text-gray-300">
+        <thead className="bg-card text-muted">
           <tr>
             <th className="px-4 py-2 text-left">Symbol</th>
             <th className="px-4 py-2 text-left">Side</th>
@@ -48,7 +48,7 @@ export function TradesTable({ trades, simulated = false }: TradesTableProps) {
             const pnl = parseFloat(trade.realizedPnl);
 
             return (
-              <tr key={trade.id} className="border-b border-gray-700 hover:bg-gray-800">
+              <tr key={trade.id} className="border-b border-line hover:bg-card">
                 <td className="px-4 py-2 font-semibold">{trade.symbol}</td>
                 <td className="px-4 py-2">
                   <span
@@ -69,7 +69,7 @@ export function TradesTable({ trades, simulated = false }: TradesTableProps) {
                   {trade.exitPrice ? parseFloat(trade.exitPrice).toFixed(5) : '-'}
                 </td>
                 <td className={`px-4 py-2 text-right font-mono font-semibold ${
-                  pnl >= 0 ? 'text-green-400' : 'text-red-400'
+                  pnl >= 0 ? 'text-tone-green' : 'text-tone-red'
                 }`}>
                   {pnl >= 0 ? '+' : ''}{pnl.toFixed(2)}
                 </td>
@@ -79,17 +79,17 @@ export function TradesTable({ trades, simulated = false }: TradesTableProps) {
                       trade.status === 'OPEN'
                         ? 'bg-blue-600 text-white'
                         : trade.status === 'CLOSED'
-                        ? 'bg-gray-600 text-white'
+                        ? 'bg-raised text-ink'
                         : 'bg-yellow-600 text-white'
                     }`}
                   >
                     {trade.status}
                   </span>
                 </td>
-                <td className="px-4 py-2 text-xs text-gray-400">
+                <td className="px-4 py-2 text-xs text-muted">
                   {new Date(trade.openedAt).toLocaleString()}
                 </td>
-                <td className="px-4 py-2 text-xs text-gray-400">
+                <td className="px-4 py-2 text-xs text-muted">
                   {trade.closedAt ? new Date(trade.closedAt).toLocaleString() : '-'}
                 </td>
               </tr>

@@ -40,7 +40,7 @@ export function PositionsTable({ positions, simulated = false, onClose, onModify
 
   if (positions.length === 0) {
     return (
-      <div className="text-center py-8 text-gray-400">
+      <div className="text-center py-8 text-muted">
         No open positions
       </div>
     );
@@ -49,7 +49,7 @@ export function PositionsTable({ positions, simulated = false, onClose, onModify
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="bg-gray-800 text-gray-300">
+        <thead className="bg-card text-muted">
           <tr>
             <th className="px-4 py-2 text-left">Symbol</th>
             <th className="px-4 py-2 text-left">Side</th>
@@ -70,7 +70,7 @@ export function PositionsTable({ positions, simulated = false, onClose, onModify
             const isModifying = modifyingId === position.id;
 
             return (
-              <tr key={position.id} className="border-b border-gray-700 hover:bg-gray-800">
+              <tr key={position.id} className="border-b border-line hover:bg-card">
                 <td className="px-4 py-2 font-semibold">{position.symbol}</td>
                 <td className="px-4 py-2">
                   <span
@@ -89,12 +89,12 @@ export function PositionsTable({ positions, simulated = false, onClose, onModify
                 </td>
                 <td className="px-4 py-2 text-right font-mono">
                   {position.currentPrice === null ? (
-                    <span className="text-gray-400">Unavailable</span>
+                    <span className="text-muted">Unavailable</span>
                   ) : (
                     <span>
                       {parseFloat(position.currentPrice).toFixed(5)}
                       {simulated && position.priceSource?.includes('SIMULATED') && (
-                        <span className="text-xs text-gray-500 ml-1" title="Indicative price from Twelve Data last quote (not executable)">
+                        <span className="text-xs text-muted ml-1" title="Indicative price from Twelve Data last quote (not executable)">
                           *
                         </span>
                       )}
@@ -102,7 +102,7 @@ export function PositionsTable({ positions, simulated = false, onClose, onModify
                   )}
                 </td>
                 <td className={`px-4 py-2 text-right font-mono font-semibold ${
-                  pnl === null ? 'text-gray-400' : pnl >= 0 ? 'text-green-400' : 'text-red-400'
+                  pnl === null ? 'text-muted' : pnl >= 0 ? 'text-tone-green' : 'text-tone-red'
                 }`}>
                   {pnl === null ? (
                     'Unavailable'
@@ -110,7 +110,7 @@ export function PositionsTable({ positions, simulated = false, onClose, onModify
                     <span>
                       {`${pnl >= 0 ? '+' : ''}${pnl.toFixed(2)}`}
                       {simulated && position.priceSource?.includes('SIMULATED') && (
-                        <span className="text-xs text-gray-500 ml-1" title="Simulated P&L based on indicative pricing">
+                        <span className="text-xs text-muted ml-1" title="Simulated P&L based on indicative pricing">
                           *
                         </span>
                       )}
@@ -156,7 +156,7 @@ export function PositionsTable({ positions, simulated = false, onClose, onModify
                           placeholder="SL"
                           value={modifySL}
                           onChange={(e) => setModifySL(e.target.value)}
-                          className="w-20 px-1 py-1 bg-gray-700 rounded text-xs"
+                          className="w-20 px-1 py-1 bg-raised rounded text-xs"
                         />
                         <input
                           type="number"
@@ -164,7 +164,7 @@ export function PositionsTable({ positions, simulated = false, onClose, onModify
                           placeholder="TP"
                           value={modifyTP}
                           onChange={(e) => setModifyTP(e.target.value)}
-                          className="w-20 px-1 py-1 bg-gray-700 rounded text-xs"
+                          className="w-20 px-1 py-1 bg-raised rounded text-xs"
                         />
                         <button
                           onClick={() => handleModify(position.id)}
@@ -174,7 +174,7 @@ export function PositionsTable({ positions, simulated = false, onClose, onModify
                         </button>
                         <button
                           onClick={() => setModifyingId(null)}
-                          className="px-2 py-1 bg-gray-600 hover:bg-gray-700 rounded text-xs"
+                          className="px-2 py-1 bg-raised hover:bg-raised rounded text-xs"
                         >
                           ✕
                         </button>

@@ -1,5 +1,6 @@
 'use client';
 
+import { ThemeToggle } from '@/components/theme-toggle';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
@@ -56,19 +57,19 @@ export default function TermsPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-card">
       {/* Header */}
-      <header className="bg-gradient-to-br from-white to-blue-50 border-b border-blue-200 py-12">
+      <header className="bg-gradient-to-br from-card to-tint-blue border-b border-blue-200 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center text-[#1769E8] hover:text-[#0d47a1] mb-6 transition-colors">
+          <div className="flex items-start justify-between gap-3"><Link href="/" className="inline-flex items-center text-link hover:text-link mb-6 transition-colors">
             <ArrowRight size={18} className="mr-2 rotate-180" />
             Back to Home
-          </Link>
+          </Link><ThemeToggle /></div>
           
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#102B50] mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
             Terms & Conditions
           </h1>
-          <p className="text-lg text-[#64748B] max-w-2xl">
+          <p className="text-lg text-muted max-w-2xl">
             Please read these terms carefully before using ASSETS FUNDED.
           </p>
         </div>
@@ -77,12 +78,12 @@ export default function TermsPage() {
       {/* Main Content */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Last Updated */}
-        <div className="mb-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-          <p className="text-sm text-[#64748B]">
-            <span className="font-semibold text-[#102B50]">Last Updated:</span> November 2026
+        <div className="mb-8 p-4 bg-tint-blue border border-blue-200 rounded-lg">
+          <p className="text-sm text-muted">
+            <span className="font-semibold text-foreground">Last Updated:</span> November 2026
           </p>
-          <p className="text-sm text-[#64748B] mt-2">
-            <span className="font-semibold text-[#102B50]">Important:</span> This document contains sections marked for legal review. Some policies are pending company approval before final publication.
+          <p className="text-sm text-muted mt-2">
+            <span className="font-semibold text-foreground">Important:</span> This document contains sections marked for legal review. Some policies are pending company approval before final publication.
           </p>
         </div>
 
@@ -91,12 +92,12 @@ export default function TermsPage() {
           {sections.map((section, index) => (
             <div
               key={index}
-              className="border-l-4 border-[#1769E8] pl-6 py-4 hover:bg-blue-50 rounded-r transition-colors"
+              className="border-l-4 border-[#1769E8] pl-6 py-4 hover:bg-tint-blue rounded-r transition-colors"
             >
-              <h2 className="text-xl font-bold text-[#102B50] mb-3">
+              <h2 className="text-xl font-bold text-foreground mb-3">
                 {section.title}
               </h2>
-              <p className="text-[#64748B] leading-relaxed">
+              <p className="text-muted leading-relaxed">
                 {section.content}
               </p>
             </div>
@@ -104,21 +105,21 @@ export default function TermsPage() {
         </div>
 
         {/* Legal Disclaimer */}
-        <div className="mt-12 p-6 bg-gradient-to-br from-blue-50 to-white border border-blue-200 rounded-lg">
-          <h3 className="text-lg font-bold text-[#102B50] mb-3">
+        <div className="mt-12 p-6 bg-gradient-to-br from-tint-blue to-card border border-blue-200 rounded-lg">
+          <h3 className="text-lg font-bold text-foreground mb-3">
             ⚠️ Legal Disclaimer
           </h3>
-          <p className="text-sm text-[#64748B] mb-3">
+          <p className="text-sm text-muted mb-3">
             This Terms & Conditions document is provided for informational purposes. <span className="font-semibold">This document has not been reviewed or approved by legal counsel.</span>
           </p>
-          <p className="text-sm text-[#64748B]">
+          <p className="text-sm text-muted">
             Before this document is published as the official Terms & Conditions for ASSETS FUNDED, it must be reviewed and approved by qualified legal counsel to ensure compliance with all applicable laws and regulations.
           </p>
         </div>
 
         {/* Support Contact */}
         <div className="mt-8 text-center">
-          <p className="text-[#64748B] mb-4">
+          <p className="text-muted mb-4">
             Have questions about our Terms? Contact our support team.
           </p>
           <a

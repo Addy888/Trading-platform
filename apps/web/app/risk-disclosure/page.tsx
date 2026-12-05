@@ -1,5 +1,6 @@
 'use client';
 
+import { ThemeToggle } from '@/components/theme-toggle';
 import Link from 'next/link';
 import { ArrowRight, AlertTriangle } from 'lucide-react';
 
@@ -44,24 +45,24 @@ export default function RiskDisclosurePage() {
   ];
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-card">
       {/* Header */}
-      <header className="bg-gradient-to-br from-white to-blue-50 border-b border-blue-200 py-12">
+      <header className="bg-gradient-to-br from-card to-tint-blue border-b border-blue-200 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center text-[#1769E8] hover:text-[#0d47a1] mb-6 transition-colors">
+          <div className="flex items-start justify-between gap-3"><Link href="/" className="inline-flex items-center text-link hover:text-link mb-6 transition-colors">
             <ArrowRight size={18} className="mr-2 rotate-180" />
             Back to Home
-          </Link>
+          </Link><ThemeToggle /></div>
           
           <div className="flex items-start gap-4">
-            <div className="bg-red-100 rounded-lg p-3">
-              <AlertTriangle className="text-red-600" size={32} />
+            <div className="bg-tint-red rounded-lg p-3">
+              <AlertTriangle className="text-tone-red" size={32} />
             </div>
             <div>
-              <h1 className="text-4xl sm:text-5xl font-bold text-[#102B50] mb-4">
+              <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
                 Risk Disclosure
               </h1>
-              <p className="text-lg text-[#64748B] max-w-2xl">
+              <p className="text-lg text-muted max-w-2xl">
                 Important: Please read this risk disclosure carefully before participating in any ASSETS FUNDED trading challenge.
               </p>
             </div>
@@ -72,17 +73,17 @@ export default function RiskDisclosurePage() {
       {/* Main Content */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Critical Warning */}
-        <div className="mb-8 p-6 bg-red-50 border-2 border-red-300 rounded-lg">
+        <div className="mb-8 p-6 bg-tint-red border-2 border-red-300 rounded-lg">
           <div className="flex items-start gap-4">
-            <AlertTriangle className="text-red-600 flex-shrink-0 mt-1" size={24} />
+            <AlertTriangle className="text-tone-red flex-shrink-0 mt-1" size={24} />
             <div>
-              <h2 className="text-lg font-bold text-red-900 mb-2">
+              <h2 className="text-lg font-bold text-tone-red mb-2">
                 ⚠️ Critical Risk Warning
               </h2>
-              <p className="text-red-800 mb-3">
+              <p className="text-tone-red mb-3">
                 Trading financial instruments involves substantial risk of loss. You may lose all or more than your initial investment. The risks described below are not exhaustive.
               </p>
-              <p className="text-red-800 font-semibold">
+              <p className="text-tone-red font-semibold">
                 Only trade with money you can afford to lose completely.
               </p>
             </div>
@@ -92,12 +93,12 @@ export default function RiskDisclosurePage() {
         {/* Key Risks - Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           {riskSections.slice(0, 6).map((section, index) => (
-            <div key={index} className="bg-gradient-to-br from-red-50/50 to-orange-50/50 border border-orange-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="font-bold text-[#102B50] mb-2 flex items-start gap-2">
-                <span className="text-red-600 mt-1">●</span>
+            <div key={index} className="bg-gradient-to-br from-tint-red/50 to-tint-orange/50 border border-orange-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
+              <h3 className="font-bold text-foreground mb-2 flex items-start gap-2">
+                <span className="text-tone-red mt-1">●</span>
                 {section.title}
               </h3>
-              <p className="text-sm text-[#64748B] leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 {section.description}
               </p>
             </div>
@@ -109,12 +110,12 @@ export default function RiskDisclosurePage() {
           {riskSections.slice(6).map((section, index) => (
             <div
               key={index + 6}
-              className="border-l-4 border-red-500 pl-6 py-4 hover:bg-red-50/30 rounded-r transition-colors"
+              className="border-l-4 border-red-500 pl-6 py-4 hover:bg-tint-red/30 rounded-r transition-colors"
             >
-              <h2 className="text-lg font-bold text-[#102B50] mb-2">
+              <h2 className="text-lg font-bold text-foreground mb-2">
                 {section.title}
               </h2>
-              <p className="text-[#64748B] leading-relaxed">
+              <p className="text-muted leading-relaxed">
                 {section.description}
               </p>
             </div>
@@ -122,89 +123,89 @@ export default function RiskDisclosurePage() {
         </div>
 
         {/* Important Acknowledgments */}
-        <div className="p-6 bg-blue-50 border border-blue-200 rounded-lg mb-8">
-          <h3 className="text-lg font-bold text-[#102B50] mb-4">
+        <div className="p-6 bg-tint-blue border border-blue-200 rounded-lg mb-8">
+          <h3 className="text-lg font-bold text-foreground mb-4">
             Important Acknowledgments
           </h3>
           <ul className="space-y-3">
             <li className="flex items-start gap-3">
-              <span className="text-blue-600 font-bold mt-1">•</span>
-              <span className="text-[#64748B]">
-                <span className="font-semibold text-[#102B50]">No Guarantees:</span> There are no guarantees of profit or funding access.
+              <span className="text-tone-blue font-bold mt-1">•</span>
+              <span className="text-muted">
+                <span className="font-semibold text-foreground">No Guarantees:</span> There are no guarantees of profit or funding access.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="text-blue-600 font-bold mt-1">•</span>
-              <span className="text-[#64748B]">
-                <span className="font-semibold text-[#102B50]">Your Responsibility:</span> You are solely responsible for your trading decisions.
+              <span className="text-tone-blue font-bold mt-1">•</span>
+              <span className="text-muted">
+                <span className="font-semibold text-foreground">Your Responsibility:</span> You are solely responsible for your trading decisions.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="text-blue-600 font-bold mt-1">•</span>
-              <span className="text-[#64748B]">
-                <span className="font-semibold text-[#102B50]">Simulated Trading:</span> ASSETS FUNDED uses simulated trading environments, not real market execution.
+              <span className="text-tone-blue font-bold mt-1">•</span>
+              <span className="text-muted">
+                <span className="font-semibold text-foreground">Simulated Trading:</span> ASSETS FUNDED uses simulated trading environments, not real market execution.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="text-blue-600 font-bold mt-1">•</span>
-              <span className="text-[#64748B]">
-                <span className="font-semibold text-[#102B50]">No Investment Advice:</span> ASSETS FUNDED does not provide investment advice or recommendations.
+              <span className="text-tone-blue font-bold mt-1">•</span>
+              <span className="text-muted">
+                <span className="font-semibold text-foreground">No Investment Advice:</span> ASSETS FUNDED does not provide investment advice or recommendations.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="text-blue-600 font-bold mt-1">•</span>
-              <span className="text-[#64748B]">
-                <span className="font-semibold text-[#102B50]">Review Terms:</span> Always review challenge-specific rules before participating.
+              <span className="text-tone-blue font-bold mt-1">•</span>
+              <span className="text-muted">
+                <span className="font-semibold text-foreground">Review Terms:</span> Always review challenge-specific rules before participating.
               </span>
             </li>
           </ul>
         </div>
 
         {/* Legal Disclaimer */}
-        <div className="p-6 bg-gradient-to-br from-yellow-50 to-orange-50 border border-orange-300 rounded-lg mb-8">
-          <h3 className="text-lg font-bold text-[#102B50] mb-3">
+        <div className="p-6 bg-gradient-to-br from-tint-yellow to-tint-orange border border-orange-300 rounded-lg mb-8">
+          <h3 className="text-lg font-bold text-foreground mb-3">
             ⚠️ Disclosure Notice
           </h3>
-          <p className="text-sm text-[#64748B] mb-3">
+          <p className="text-sm text-muted mb-3">
             This Risk Disclosure is provided for informational purposes. <span className="font-semibold">This document has not been reviewed or approved by qualified legal counsel or a risk compliance officer.</span>
           </p>
-          <p className="text-sm text-[#64748B]">
+          <p className="text-sm text-muted">
             Before this document is published as the official Risk Disclosure for ASSETS FUNDED, it must be reviewed by qualified legal counsel to ensure accuracy and compliance with all applicable financial regulations and disclosure requirements.
           </p>
         </div>
 
         {/* Before You Trade */}
-        <div className="p-6 bg-gradient-to-br from-green-50 to-emerald-50 border border-green-300 rounded-lg mb-8">
-          <h3 className="text-lg font-bold text-[#102B50] mb-4">
+        <div className="p-6 bg-gradient-to-br from-tint-green to-tint-emerald border border-green-300 rounded-lg mb-8">
+          <h3 className="text-lg font-bold text-foreground mb-4">
             ✓ Before You Start Trading
           </h3>
           <div className="space-y-3">
             <label className="flex items-start gap-3">
               <input type="checkbox" disabled className="mt-1 cursor-pointer" />
-              <span className="text-[#64748B]">I understand that I may lose my entire investment</span>
+              <span className="text-muted">I understand that I may lose my entire investment</span>
             </label>
             <label className="flex items-start gap-3">
               <input type="checkbox" disabled className="mt-1 cursor-pointer" />
-              <span className="text-[#64748B]">I have read and understand all trading rules and risks</span>
+              <span className="text-muted">I have read and understand all trading rules and risks</span>
             </label>
             <label className="flex items-start gap-3">
               <input type="checkbox" disabled className="mt-1 cursor-pointer" />
-              <span className="text-[#64748B]">I am using money I can afford to lose</span>
+              <span className="text-muted">I am using money I can afford to lose</span>
             </label>
             <label className="flex items-start gap-3">
               <input type="checkbox" disabled className="mt-1 cursor-pointer" />
-              <span className="text-[#64748B]">I will make my own trading decisions</span>
+              <span className="text-muted">I will make my own trading decisions</span>
             </label>
             <label className="flex items-start gap-3">
               <input type="checkbox" disabled className="mt-1 cursor-pointer" />
-              <span className="text-[#64748B]">I understand this is simulated trading, not live market execution</span>
+              <span className="text-muted">I understand this is simulated trading, not live market execution</span>
             </label>
           </div>
         </div>
 
         {/* Support Contact */}
         <div className="text-center">
-          <p className="text-[#64748B] mb-4">
+          <p className="text-muted mb-4">
             Questions about these risks? Contact our support team.
           </p>
           <a

@@ -84,14 +84,14 @@ export default function AdminNotificationsPage() {
 
   const getTypeBadge = (type: string) => {
     const typeMap: Record<string, string> = {
-      SYSTEM: 'bg-gray-100 text-gray-700',
-      ADMIN: 'bg-purple-100 text-purple-700',
-      TRADING: 'bg-blue-100 text-blue-700',
-      PAYMENT: 'bg-green-100 text-green-700',
-      ACCOUNT: 'bg-yellow-100 text-yellow-700',
-      ALERT: 'bg-red-100 text-red-700',
+      SYSTEM: 'bg-surface text-muted',
+      ADMIN: 'bg-tint-purple text-tone-purple',
+      TRADING: 'bg-tint-blue text-tone-blue',
+      PAYMENT: 'bg-tint-green text-tone-green',
+      ACCOUNT: 'bg-tint-yellow text-tone-yellow',
+      ALERT: 'bg-tint-red text-tone-red',
     };
-    return typeMap[type] || 'bg-gray-100 text-gray-700';
+    return typeMap[type] || 'bg-surface text-muted';
   };
 
   return (
@@ -100,20 +100,20 @@ export default function AdminNotificationsPage() {
         <div className="space-y-6">
           <div className="flex justify-between items-start">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Notifications</h1>
-              <p className="text-gray-600 mt-1">View system and platform notifications</p>
+              <h1 className="text-3xl font-bold text-foreground">Notifications</h1>
+              <p className="text-muted mt-1">View system and platform notifications</p>
             </div>
           </div>
 
           {/* Filters */}
-          <div className="bg-white rounded-lg shadow p-6">
+          <div className="bg-card rounded-lg shadow p-6">
             <div className="flex gap-4 items-center">
               <button
                 onClick={() => setFilter('all')}
                 className={`px-4 py-2 rounded-lg ${
                   filter === 'all'
                     ? 'bg-blue-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    : 'bg-surface text-muted hover:bg-raised'
                 }`}
               >
                 All
@@ -123,7 +123,7 @@ export default function AdminNotificationsPage() {
                 className={`px-4 py-2 rounded-lg ${
                   filter === 'unread'
                     ? 'bg-blue-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    : 'bg-surface text-muted hover:bg-raised'
                 }`}
               >
                 Unread
@@ -133,7 +133,7 @@ export default function AdminNotificationsPage() {
                 className={`px-4 py-2 rounded-lg ${
                   filter === 'system'
                     ? 'bg-blue-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    : 'bg-surface text-muted hover:bg-raised'
                 }`}
               >
                 System
@@ -143,7 +143,7 @@ export default function AdminNotificationsPage() {
                 className={`px-4 py-2 rounded-lg ${
                   filter === 'trading'
                     ? 'bg-blue-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    : 'bg-surface text-muted hover:bg-raised'
                 }`}
               >
                 Trading
@@ -151,7 +151,7 @@ export default function AdminNotificationsPage() {
               <div className="flex-1"></div>
               <button
                 onClick={handleMarkAllAsRead}
-                className="px-4 py-2 text-blue-600 hover:text-blue-700"
+                className="px-4 py-2 text-tone-blue hover:text-tone-blue"
               >
                 Mark All as Read
               </button>
@@ -159,11 +159,11 @@ export default function AdminNotificationsPage() {
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-              <p className="text-red-800">{error}</p>
+            <div className="bg-tint-red border border-red-200 rounded-lg p-4">
+              <p className="text-tone-red">{error}</p>
               <button
                 onClick={fetchNotifications}
-                className="mt-2 text-red-700 underline text-sm"
+                className="mt-2 text-tone-red underline text-sm"
               >
                 Retry
               </button>
@@ -171,24 +171,24 @@ export default function AdminNotificationsPage() {
           )}
 
           {/* Notifications List */}
-          <div className="bg-white rounded-lg shadow overflow-hidden">
+          <div className="bg-card rounded-lg shadow overflow-hidden">
             {loading ? (
-              <div className="text-center py-12 text-gray-600">Loading notifications...</div>
+              <div className="text-center py-12 text-muted">Loading notifications...</div>
             ) : notifications.length === 0 ? (
-              <div className="text-center py-12 text-gray-600">
+              <div className="text-center py-12 text-muted">
                 <p>No notifications found</p>
-                <p className="text-sm text-gray-500 mt-2">
+                <p className="text-sm text-muted mt-2">
                   {filter === 'unread'
                     ? 'All notifications have been read'
                     : 'Notifications will appear here'}
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-gray-200">
+              <div className="divide-y divide-line">
                 {notifications.map((notification) => (
                   <div
                     key={notification.id}
-                    className={`p-6 hover:bg-gray-50 ${!notification.isRead ? 'bg-blue-50' : ''}`}
+                    className={`p-6 hover:bg-surface ${!notification.isRead ? 'bg-tint-blue' : ''}`}
                   >
                     <div className="flex items-start">
                       <div className="text-2xl mr-4">{getTypeIcon(notification.type)}</div>
@@ -196,7 +196,7 @@ export default function AdminNotificationsPage() {
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <h3 className="text-lg font-semibold text-gray-900">
+                              <h3 className="text-lg font-semibold text-foreground">
                                 {notification.title}
                               </h3>
                               <span
@@ -210,15 +210,15 @@ export default function AdminNotificationsPage() {
                                 </span>
                               )}
                             </div>
-                            <p className="text-gray-700 mb-2">{notification.message}</p>
-                            <p className="text-xs text-gray-500">
+                            <p className="text-muted mb-2">{notification.message}</p>
+                            <p className="text-xs text-muted">
                               {new Date(notification.createdAt).toLocaleString()}
                             </p>
                           </div>
                           {!notification.isRead && (
                             <button
                               onClick={() => handleMarkAsRead(notification.id)}
-                              className="ml-4 text-sm text-blue-600 hover:text-blue-700"
+                              className="ml-4 text-sm text-tone-blue hover:text-tone-blue"
                             >
                               Mark as Read
                             </button>

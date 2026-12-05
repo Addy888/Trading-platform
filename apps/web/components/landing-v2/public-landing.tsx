@@ -8,6 +8,7 @@ import { useAuth } from '@/lib/auth-context';
 import type { ChallengePlan } from '@/lib/challenge-plans-api';
 import { MarketStudy } from './market-study';
 import { PublicPricing } from './public-pricing';
+import { ThemeToggle } from "@/components/theme-toggle";
 import styles from './public-landing.module.css';
 
 const nav = [['Home','home'],['Challenges','challenges'],['How It Works','how-it-works'],['Trading Rules','rules'],['FAQ','faq']];
@@ -69,7 +70,7 @@ export default function LandingPage({catalog}:{catalog:ChallengePlan[]|null}){
     <div className="announcement"><span className="dot"/> Explore the trading challenge lineup <a href="#challenges">View challenges <ArrowUpRight size={13}/></a></div>
     <header onKeyDown={e=>{if(menu && e.key==='Escape'){setMenu(false);toggle.current?.focus();}}}><div className="wrap bar">
       <Brand/><nav aria-label="Main navigation">{nav.map(([label,id])=><a href={'#'+id} key={id}>{label}</a>)}</nav>
-      <div className="actions"><Link href="/login">Login</Link><Link className="primary" href="/register">Get Started <ArrowUpRight size={16}/></Link><button ref={toggle} aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} aria-controls="mobile-links" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>
+      <div className="actions"><Link href="/login">Login</Link><Link className="primary" href="/register">Get Started <ArrowUpRight size={16}/></Link><ThemeToggle/><button ref={toggle} aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} aria-controls="mobile-links" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>
     </div><div id="mobile-links" className={'mobileMenu '+(menu?'opened':'')} inert={!menu}><nav aria-label="Mobile navigation">{nav.map(([label,id])=><a href={'#'+id} key={id} onClick={()=>setMenu(false)}>{label}</a>)}</nav></div></header>
     <main id="main"><section className="hero">
       <svg className="network" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">

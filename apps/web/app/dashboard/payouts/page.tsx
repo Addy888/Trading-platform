@@ -131,15 +131,15 @@ export default function PayoutsPage() {
 
   const getStatusBadge = (status: string) => {
     const badges: Record<string, { bg: string; text: string }> = {
-      PENDING: { bg: 'bg-yellow-100', text: 'text-yellow-800' },
-      APPROVED: { bg: 'bg-blue-100', text: 'text-blue-800' },
-      PROCESSING: { bg: 'bg-purple-100', text: 'text-purple-800' },
-      COMPLETED: { bg: 'bg-green-100', text: 'text-green-800' },
-      REJECTED: { bg: 'bg-red-100', text: 'text-red-800' },
-      FAILED: { bg: 'bg-gray-100', text: 'text-gray-800' },
+      PENDING: { bg: 'bg-tint-yellow', text: 'text-tone-yellow' },
+      APPROVED: { bg: 'bg-tint-blue', text: 'text-tone-blue' },
+      PROCESSING: { bg: 'bg-tint-purple', text: 'text-tone-purple' },
+      COMPLETED: { bg: 'bg-tint-green', text: 'text-tone-green' },
+      REJECTED: { bg: 'bg-tint-red', text: 'text-tone-red' },
+      FAILED: { bg: 'bg-surface', text: 'text-muted' },
     };
 
-    const badge = badges[status] || { bg: 'bg-gray-100', text: 'text-gray-800' };
+    const badge = badges[status] || { bg: 'bg-surface', text: 'text-muted' };
     return (
       <span className={`px-3 py-1 rounded-full text-xs font-medium ${badge.bg} ${badge.text}`}>
         {status}
@@ -154,7 +154,7 @@ export default function PayoutsPage() {
           <div className="flex items-center justify-center h-64">
             <div className="text-center">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-              <p className="mt-4 text-gray-600">Loading payout information...</p>
+              <p className="mt-4 text-muted">Loading payout information...</p>
             </div>
           </div>
         </UserLayout>
@@ -168,8 +168,8 @@ export default function PayoutsPage() {
         <div className="max-w-6xl">
           <div className="mb-6 flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Payouts</h1>
-              <p className="text-gray-600 mt-1">Request and manage your profit withdrawals</p>
+              <h1 className="text-2xl font-bold text-foreground">Payouts</h1>
+              <p className="text-muted mt-1">Request and manage your profit withdrawals</p>
             </div>
             {accounts.length > 0 && !showRequestForm && (
               <button
@@ -183,22 +183,22 @@ export default function PayoutsPage() {
 
           {/* Alert Messages */}
           {error && (
-            <div className="mb-6 bg-red-50 border border-red-200 rounded-lg p-4">
-              <p className="text-red-800">{error}</p>
+            <div className="mb-6 bg-tint-red border border-red-200 rounded-lg p-4">
+              <p className="text-tone-red">{error}</p>
             </div>
           )}
 
           {success && (
-            <div className="mb-6 bg-green-50 border border-green-200 rounded-lg p-4">
-              <p className="text-green-800">{success}</p>
+            <div className="mb-6 bg-tint-green border border-green-200 rounded-lg p-4">
+              <p className="text-tone-green">{success}</p>
             </div>
           )}
 
           {/* No Accounts Notice */}
           {accounts.length === 0 && (
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
-              <p className="text-yellow-800 font-medium">No Eligible Accounts</p>
-              <p className="text-yellow-700 text-sm mt-2">
+            <div className="bg-tint-yellow border border-yellow-200 rounded-lg p-6 text-center">
+              <p className="text-tone-yellow font-medium">No Eligible Accounts</p>
+              <p className="text-tone-yellow text-sm mt-2">
                 You need to have a PASSED trading account to request payouts.
               </p>
             </div>
@@ -206,12 +206,12 @@ export default function PayoutsPage() {
 
           {/* Request Payout Form */}
           {showRequestForm && accounts.length > 0 && (
-            <div className="bg-white rounded-lg shadow p-6 mb-6">
+            <div className="bg-card rounded-lg shadow p-6 mb-6">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-semibold">Request Payout</h2>
                 <button
                   onClick={() => setShowRequestForm(false)}
-                  className="text-gray-500 hover:text-gray-700"
+                  className="text-muted hover:text-muted"
                 >
                   ✕
                 </button>
@@ -220,14 +220,14 @@ export default function PayoutsPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Account Selection */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Select Trading Account <span className="text-red-500">*</span>
+                  <label className="block text-sm font-medium text-muted mb-1">
+                    Select Trading Account <span className="text-tone-red">*</span>
                   </label>
                   <select
                     value={selectedAccount}
                     onChange={handleAccountChange}
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-line rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="">Select Account</option>
                     {accounts.map((account) => (
@@ -240,12 +240,12 @@ export default function PayoutsPage() {
 
                 {/* Eligibility Status */}
                 {eligibility && eligibility.reasons && (
-                  <div className={`p-4 rounded-lg border ${eligibility.eligible ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
-                    <p className={`font-medium ${eligibility.eligible ? 'text-green-800' : 'text-red-800'}`}>
+                  <div className={`p-4 rounded-lg border ${eligibility.eligible ? 'bg-tint-green border-green-200' : 'bg-tint-red border-red-200'}`}>
+                    <p className={`font-medium ${eligibility.eligible ? 'text-tone-green' : 'text-tone-red'}`}>
                       {eligibility.eligible ? '✓ Eligible for Payout' : '✗ Not Eligible for Payout'}
                     </p>
                     {!eligibility.eligible && (
-                      <ul className="mt-2 text-sm text-red-700 space-y-1">
+                      <ul className="mt-2 text-sm text-tone-red space-y-1">
                         {!eligibility.reasons?.statusEligible && (
                           <li>• Account status must be PASSED or FUNDED (Current: {eligibility.accountStatus})</li>
                         )}
@@ -261,7 +261,7 @@ export default function PayoutsPage() {
                       </ul>
                     )}
                     {eligibility.eligible && (
-                      <div className="mt-2 text-sm text-green-700">
+                      <div className="mt-2 text-sm text-tone-green">
                         <p>Available Profit: ${parseFloat(eligibility.availableProfit).toLocaleString()}</p>
                         <p>Current Balance: ${parseFloat(eligibility.balance).toLocaleString()}</p>
                         <p>Equity: ${parseFloat(eligibility.equity).toLocaleString()}</p>
@@ -274,8 +274,8 @@ export default function PayoutsPage() {
                   <>
                     {/* Amount */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Amount (USD) <span className="text-red-500">*</span>
+                      <label className="block text-sm font-medium text-muted mb-1">
+                        Amount (USD) <span className="text-tone-red">*</span>
                       </label>
                       <input
                         type="number"
@@ -286,25 +286,25 @@ export default function PayoutsPage() {
                         min="0"
                         max={parseFloat(eligibility.availableProfit)}
                         step="0.01"
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 border border-line rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="0.00"
                       />
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-muted mt-1">
                         Maximum: ${parseFloat(eligibility.availableProfit).toLocaleString()}
                       </p>
                     </div>
 
                     {/* Payment Method */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Payment Method <span className="text-red-500">*</span>
+                      <label className="block text-sm font-medium text-muted mb-1">
+                        Payment Method <span className="text-tone-red">*</span>
                       </label>
                       <select
                         name="method"
                         value={formData.method}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 border border-line rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                       >
                         <option value="BANK_TRANSFER">Bank Transfer</option>
                         <option value="CRYPTO">Cryptocurrency</option>
@@ -315,8 +315,8 @@ export default function PayoutsPage() {
 
                     {/* Destination */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Destination <span className="text-red-500">*</span>
+                      <label className="block text-sm font-medium text-muted mb-1">
+                        Destination <span className="text-tone-red">*</span>
                       </label>
                       <textarea
                         name="destination"
@@ -324,17 +324,17 @@ export default function PayoutsPage() {
                         onChange={handleInputChange}
                         required
                         rows={3}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 border border-line rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="Bank account details, crypto wallet address, email, etc."
                       />
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-muted mt-1">
                         Provide complete details for your chosen payment method
                       </p>
                     </div>
 
                     {/* Notes */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                      <label className="block text-sm font-medium text-muted mb-1">
                         Notes (Optional)
                       </label>
                       <textarea
@@ -342,7 +342,7 @@ export default function PayoutsPage() {
                         value={formData.notes}
                         onChange={handleInputChange}
                         rows={2}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 border border-line rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="Any additional information..."
                       />
                     </div>
@@ -352,14 +352,14 @@ export default function PayoutsPage() {
                       <button
                         type="button"
                         onClick={() => setShowRequestForm(false)}
-                        className="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 font-medium"
+                        className="px-6 py-2 border border-line text-muted rounded-md hover:bg-surface font-medium"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={submitting || !eligibility?.eligible}
-                        className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed font-medium"
+                        className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-raised disabled:cursor-not-allowed font-medium"
                       >
                         {submitting ? 'Submitting...' : 'Submit Request'}
                       </button>
@@ -371,13 +371,13 @@ export default function PayoutsPage() {
           )}
 
           {/* Payout History */}
-          <div className="bg-white rounded-lg shadow">
-            <div className="p-6 border-b border-gray-200">
+          <div className="bg-card rounded-lg shadow">
+            <div className="p-6 border-b border-line">
               <h2 className="text-lg font-semibold">Payout History</h2>
             </div>
 
             {payouts.length === 0 ? (
-              <div className="p-8 text-center text-gray-500">
+              <div className="p-8 text-center text-muted">
                 <p>No payout requests yet</p>
                 {accounts.length > 0 && (
                   <p className="text-sm mt-2">Click "Request Payout" to create your first request</p>
@@ -386,39 +386,39 @@ export default function PayoutsPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-gray-50">
+                  <thead className="bg-surface">
                     <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Account</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Method</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Requested</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Processed</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Notes</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase">Account</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase">Amount</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase">Method</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase">Status</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase">Requested</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase">Processed</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase">Notes</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200">
+                  <tbody className="divide-y divide-line">
                     {payouts.map((payout) => (
-                      <tr key={payout.id} className="hover:bg-gray-50">
-                        <td className="px-6 py-4 text-sm text-gray-900">
+                      <tr key={payout.id} className="hover:bg-surface">
+                        <td className="px-6 py-4 text-sm text-foreground">
                           {payout.tradingAccountId.substring(0, 8)}...
                         </td>
-                        <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                        <td className="px-6 py-4 text-sm font-medium text-foreground">
                           ${parseFloat(payout.amount).toLocaleString()} {payout.currency}
                         </td>
-                        <td className="px-6 py-4 text-sm text-gray-600">
+                        <td className="px-6 py-4 text-sm text-muted">
                           {payout.method || '-'}
                         </td>
                         <td className="px-6 py-4">
                           {getStatusBadge(payout.status)}
                         </td>
-                        <td className="px-6 py-4 text-sm text-gray-600">
+                        <td className="px-6 py-4 text-sm text-muted">
                           {new Date(payout.requestedAt).toLocaleDateString()}
                         </td>
-                        <td className="px-6 py-4 text-sm text-gray-600">
+                        <td className="px-6 py-4 text-sm text-muted">
                           {payout.processedAt ? new Date(payout.processedAt).toLocaleDateString() : '-'}
                         </td>
-                        <td className="px-6 py-4 text-sm text-gray-600">
+                        <td className="px-6 py-4 text-sm text-muted">
                           {payout.notes || '-'}
                         </td>
                       </tr>

@@ -183,14 +183,14 @@ export default function TicketDetailPage() {
         <div className="flex items-center gap-4 mb-6">
           <button
             onClick={() => router.back()}
-            className="p-2 hover:bg-slate-800 rounded-lg transition"
+            className="p-2 hover:bg-card rounded-lg transition"
           >
-            <ArrowLeft className="w-5 h-5 text-slate-400" />
+            <ArrowLeft className="w-5 h-5 text-muted" />
           </button>
           <div className="flex-1">
-            <h1 className="text-3xl font-bold text-white mb-1">{ticket?.subject || 'Loading...'}</h1>
+            <h1 className="text-3xl font-bold text-ink mb-1">{ticket?.subject || 'Loading...'}</h1>
             {ticket && (
-              <p className="text-slate-400">
+              <p className="text-muted">
                 ID: {ticket.id.substring(0, 8)} · {ticket.user?.firstName} {ticket.user?.lastName}
               </p>
             )}
@@ -199,15 +199,15 @@ export default function TicketDetailPage() {
 
         {error && (
           <div className="mb-6 p-4 bg-red-500/10 border border-red-500/50 rounded-lg flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-red-500">{error}</p>
+            <AlertCircle className="w-5 h-5 text-tone-red flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-tone-red">{error}</p>
           </div>
         )}
 
         {loading ? (
           <div className="space-y-4">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-24 bg-slate-800 rounded-lg animate-pulse" />
+              <div key={i} className="h-24 bg-card rounded-lg animate-pulse" />
             ))}
           </div>
         ) : ticket ? (
@@ -215,25 +215,25 @@ export default function TicketDetailPage() {
             {/* Main Content */}
             <div className="col-span-2 space-y-6">
               {/* Ticket Info */}
-              <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+              <div className="bg-card border border-line rounded-lg p-6">
                 <div className="grid grid-cols-2 gap-4 mb-4">
                   <div>
-                    <p className="text-xs text-slate-500 uppercase font-semibold mb-1">Status</p>
+                    <p className="text-xs text-muted uppercase font-semibold mb-1">Status</p>
                     <div className="relative">
                       <button
                         onClick={() => setShowStatusMenu(!showStatusMenu)}
-                        className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded text-left text-white flex items-center justify-between hover:border-slate-500 transition"
+                        className="w-full px-3 py-2 bg-raised border border-line rounded text-left text-ink flex items-center justify-between hover:border-line transition"
                       >
                         {ticket.status}
                         <ChevronDown className="w-4 h-4" />
                       </button>
                       {showStatusMenu && (
-                        <div className="absolute top-full mt-1 w-full bg-slate-700 border border-slate-600 rounded shadow-lg z-10">
+                        <div className="absolute top-full mt-1 w-full bg-raised border border-line rounded shadow-lg z-10">
                           {['OPEN', 'IN_PROGRESS', 'WAITING_FOR_USER', 'RESOLVED'].map((s) => (
                             <button
                               key={s}
                               onClick={() => updateStatus(s)}
-                              className="w-full px-3 py-2 text-left hover:bg-slate-600 transition text-white text-sm"
+                              className="w-full px-3 py-2 text-left hover:bg-raised transition text-ink text-sm"
                             >
                               {s}
                             </button>
@@ -243,22 +243,22 @@ export default function TicketDetailPage() {
                     </div>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500 uppercase font-semibold mb-1">Priority</p>
-                    <p className="text-lg font-semibold text-orange-400">{ticket.priority}</p>
+                    <p className="text-xs text-muted uppercase font-semibold mb-1">Priority</p>
+                    <p className="text-lg font-semibold text-tone-orange">{ticket.priority}</p>
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500 uppercase font-semibold mb-2">Description</p>
-                  <p className="text-slate-300">{ticket.description}</p>
+                  <p className="text-xs text-muted uppercase font-semibold mb-2">Description</p>
+                  <p className="text-muted">{ticket.description}</p>
                 </div>
               </div>
 
               {/* Messages */}
-              <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
-                <h3 className="text-lg font-semibold text-white mb-4">Conversation</h3>
+              <div className="bg-card border border-line rounded-lg p-6">
+                <h3 className="text-lg font-semibold text-ink mb-4">Conversation</h3>
                 <div className="space-y-4 mb-6 max-h-96 overflow-y-auto">
                   {ticket.messages.length === 0 ? (
-                    <p className="text-slate-400 text-center py-8">No messages yet</p>
+                    <p className="text-muted text-center py-8">No messages yet</p>
                   ) : (
                     ticket.messages.map((msg) => (
                       <div
@@ -266,18 +266,18 @@ export default function TicketDetailPage() {
                         className={`p-3 rounded-lg ${
                           msg.senderRole === 'MANAGER'
                             ? 'bg-blue-500/20 border border-blue-500/30 ml-8'
-                            : 'bg-slate-700/50 border border-slate-600 mr-8'
+                            : 'bg-raised/50 border border-line mr-8'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-sm font-semibold text-white">
+                          <span className="text-sm font-semibold text-ink">
                             {msg.senderRole === 'MANAGER' ? 'You' : 'Trader'}
                           </span>
-                          <span className="text-xs text-slate-400">
+                          <span className="text-xs text-muted">
                             {new Date(msg.createdAt).toLocaleString()}
                           </span>
                         </div>
-                        <p className="text-slate-200">{msg.message}</p>
+                        <p className="text-muted">{msg.message}</p>
                       </div>
                     ))
                   )}
@@ -295,7 +295,7 @@ export default function TicketDetailPage() {
                       }
                     }}
                     placeholder="Type your response..."
-                    className="flex-1 px-4 py-2 bg-slate-700 border border-slate-600 rounded text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+                    className="flex-1 px-4 py-2 bg-raised border border-line rounded text-ink placeholder-muted focus:outline-none focus:border-blue-500 transition"
                   />
                   <button
                     onClick={sendMessage}
@@ -312,10 +312,10 @@ export default function TicketDetailPage() {
             {/* Sidebar */}
             <div className="space-y-6">
               {/* Internal Notes */}
-              <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+              <div className="bg-card border border-line rounded-lg p-4">
                 <button
                   onClick={() => setShowInternalNotes(!showInternalNotes)}
-                  className="flex items-center gap-2 font-semibold text-white mb-4 hover:text-blue-400 transition w-full"
+                  className="flex items-center gap-2 font-semibold text-ink mb-4 hover:text-tone-blue transition w-full"
                 >
                   <Lock className="w-4 h-4" />
                   Internal Notes
@@ -326,12 +326,12 @@ export default function TicketDetailPage() {
                   <>
                     <div className="space-y-3 mb-4 max-h-48 overflow-y-auto">
                       {ticket.internalNotes.length === 0 ? (
-                        <p className="text-sm text-slate-400">No internal notes</p>
+                        <p className="text-sm text-muted">No internal notes</p>
                       ) : (
                         ticket.internalNotes.map((note) => (
-                          <div key={note.id} className="text-sm bg-slate-700/50 p-2 rounded border border-slate-600">
-                            <p className="text-slate-200">{note.note}</p>
-                            <p className="text-xs text-slate-500 mt-1">
+                          <div key={note.id} className="text-sm bg-raised/50 p-2 rounded border border-line">
+                            <p className="text-muted">{note.note}</p>
+                            <p className="text-xs text-muted mt-1">
                               {new Date(note.createdAt).toLocaleString()}
                             </p>
                           </div>
@@ -346,7 +346,7 @@ export default function TicketDetailPage() {
                         value={internalNote}
                         onChange={(e) => setInternalNote(e.target.value)}
                         placeholder="Add a note..."
-                        className="flex-1 px-2 py-1 text-sm bg-slate-700 border border-slate-600 rounded text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+                        className="flex-1 px-2 py-1 text-sm bg-raised border border-line rounded text-ink placeholder-muted focus:outline-none focus:border-blue-500 transition"
                       />
                       <button
                         onClick={addInternalNote}
@@ -361,8 +361,8 @@ export default function TicketDetailPage() {
               </div>
 
               {/* Quick Actions */}
-              <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 space-y-2">
-                <h4 className="font-semibold text-white text-sm mb-3">Quick Actions</h4>
+              <div className="bg-card border border-line rounded-lg p-4 space-y-2">
+                <h4 className="font-semibold text-ink text-sm mb-3">Quick Actions</h4>
                 <button
                   onClick={() => updateStatus('ESCALATED')}
                   className="w-full px-3 py-2 bg-red-600 hover:bg-red-700 rounded text-white text-sm font-medium transition"

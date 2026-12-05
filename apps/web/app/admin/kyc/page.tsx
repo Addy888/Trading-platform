@@ -89,12 +89,12 @@ export default function KYCPage() {
 
   const getStatusBadge = (status: string) => {
     const statusMap: Record<string, string> = {
-      PENDING: 'bg-yellow-100 text-yellow-700',
-      APPROVED: 'bg-green-100 text-green-700',
-      REJECTED: 'bg-red-100 text-red-700',
-      RESUBMISSION_REQUESTED: 'bg-orange-100 text-orange-700',
+      PENDING: 'bg-tint-yellow text-tone-yellow',
+      APPROVED: 'bg-tint-green text-tone-green',
+      REJECTED: 'bg-tint-red text-tone-red',
+      RESUBMISSION_REQUESTED: 'bg-tint-orange text-tone-orange',
     };
-    return statusMap[status] || 'bg-gray-100 text-gray-700';
+    return statusMap[status] || 'bg-surface text-muted';
   };
 
   return (
@@ -103,20 +103,20 @@ export default function KYCPage() {
         <div className="space-y-6">
           <div className="flex justify-between items-start">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">KYC Management</h1>
-              <p className="text-gray-600 mt-1">Review and manage user identity verification</p>
+              <h1 className="text-3xl font-bold text-foreground">KYC Management</h1>
+              <p className="text-muted mt-1">Review and manage user identity verification</p>
             </div>
           </div>
 
           {/* Filters */}
-          <div className="bg-white rounded-lg shadow p-6">
+          <div className="bg-card rounded-lg shadow p-6">
             <form onSubmit={handleSearch} className="flex gap-4">
               <input
                 type="text"
                 placeholder="Search by user name or email..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="flex-1 px-4 py-2 border border-line rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
               <select
                 value={statusFilter}
@@ -124,7 +124,7 @@ export default function KYCPage() {
                   setStatusFilter(e.target.value);
                   setPage(1);
                 }}
-                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="px-4 py-2 border border-line rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="">All Status</option>
                 <option value="PENDING">Pending</option>
@@ -142,11 +142,11 @@ export default function KYCPage() {
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-              <p className="text-red-800">{error}</p>
+            <div className="bg-tint-red border border-red-200 rounded-lg p-4">
+              <p className="text-tone-red">{error}</p>
               <button
                 onClick={fetchSubmissions}
-                className="mt-2 text-red-700 underline text-sm"
+                className="mt-2 text-tone-red underline text-sm"
               >
                 Retry
               </button>
@@ -154,88 +154,88 @@ export default function KYCPage() {
           )}
 
           {/* KYC Submissions Table */}
-          <div className="bg-white rounded-lg shadow overflow-hidden">
+          <div className="bg-card rounded-lg shadow overflow-hidden">
             {loading ? (
-              <div className="text-center py-12 text-gray-600">Loading KYC submissions...</div>
+              <div className="text-center py-12 text-muted">Loading KYC submissions...</div>
             ) : submissions.length === 0 ? (
-              <div className="text-center py-12 text-gray-600">
+              <div className="text-center py-12 text-muted">
                 <p>No KYC submissions found</p>
-                <p className="text-sm text-gray-500 mt-2">
+                <p className="text-sm text-muted mt-2">
                   KYC submissions from users will appear here
                 </p>
               </div>
             ) : (
               <>
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-gray-200">
-                    <thead className="bg-gray-50">
+                  <table className="min-w-full divide-y divide-line">
+                    <thead className="bg-surface">
                       <tr>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           Submission ID
                         </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           User
                         </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           Document Type
                         </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           Country
                         </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           Status
                         </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           Submitted
                         </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           Actions
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="bg-white divide-y divide-gray-200">
+                    <tbody className="bg-card divide-y divide-line">
                       {submissions.map((submission) => (
-                        <tr key={submission.id} className="hover:bg-gray-50">
+                        <tr key={submission.id} className="hover:bg-surface">
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <div className="text-sm font-mono text-gray-900">
+                            <div className="text-sm font-mono text-foreground">
                               {submission.id.substring(0, 8)}...
                             </div>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             {submission.user ? (
                               <div>
-                                <div className="text-sm font-medium text-gray-900">
+                                <div className="text-sm font-medium text-foreground">
                                   {submission.user.firstName} {submission.user.lastName}
                                 </div>
-                                <div className="text-xs text-gray-500">
+                                <div className="text-xs text-muted">
                                   {submission.user.email}
                                 </div>
                                 {submission.fullName && submission.fullName !== `${submission.user.firstName} ${submission.user.lastName}` && (
-                                  <div className="text-xs text-gray-500 italic">
+                                  <div className="text-xs text-muted italic">
                                     Doc: {submission.fullName}
                                   </div>
                                 )}
                               </div>
                             ) : (
-                              <span className="text-sm text-gray-500">N/A</span>
+                              <span className="text-sm text-muted">N/A</span>
                             )}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <div className="text-sm text-gray-900">
+                            <div className="text-sm text-foreground">
                               {submission.documentType || 'N/A'}
                             </div>
                             {submission.documentNumber && (
-                              <div className="text-xs text-gray-500 font-mono">
+                              <div className="text-xs text-muted font-mono">
                                 {submission.documentNumber}
                               </div>
                             )}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <div className="text-sm text-gray-900">
+                            <div className="text-sm text-foreground">
                               {submission.country || 'N/A'}
                             </div>
                             {submission.city && (
-                              <div className="text-xs text-gray-500">{submission.city}</div>
+                              <div className="text-xs text-muted">{submission.city}</div>
                             )}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
@@ -245,15 +245,15 @@ export default function KYCPage() {
                               {submission.status.replace(/_/g, ' ')}
                             </span>
                             {submission.reviewedBy && (
-                              <div className="text-xs text-gray-500 mt-1">
+                              <div className="text-xs text-muted mt-1">
                                 Reviewed by admin
                               </div>
                             )}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-muted">
                             {submission.submittedAt ? new Date(submission.submittedAt).toLocaleDateString() : '-'}
                             {submission.submittedAt && (
-                              <div className="text-xs text-gray-400">
+                              <div className="text-xs text-muted">
                                 {new Date(submission.submittedAt).toLocaleTimeString()}
                               </div>
                             )}
@@ -261,7 +261,7 @@ export default function KYCPage() {
                           <td className="px-6 py-4 whitespace-nowrap text-sm space-y-1">
                             <Link
                               href={`/admin/kyc/${submission.id}`}
-                              className="block text-blue-600 hover:text-blue-900"
+                              className="block text-tone-blue hover:text-tone-blue"
                             >
                               View Details
                             </Link>
@@ -270,21 +270,21 @@ export default function KYCPage() {
                                 <button
                                   onClick={() => handleAction(submission.id, 'approve')}
                                   disabled={actionLoading === submission.id}
-                                  className="block text-green-600 hover:text-green-900 disabled:opacity-50"
+                                  className="block text-tone-green hover:text-tone-green disabled:opacity-50"
                                 >
                                   {actionLoading === submission.id ? 'Processing...' : 'Approve'}
                                 </button>
                                 <button
                                   onClick={() => handleAction(submission.id, 'reject')}
                                   disabled={actionLoading === submission.id}
-                                  className="block text-red-600 hover:text-red-900 disabled:opacity-50"
+                                  className="block text-tone-red hover:text-tone-red disabled:opacity-50"
                                 >
                                   Reject
                                 </button>
                                 <button
                                   onClick={() => handleAction(submission.id, 'resubmit')}
                                   disabled={actionLoading === submission.id}
-                                  className="block text-orange-600 hover:text-orange-900 disabled:opacity-50"
+                                  className="block text-tone-orange hover:text-tone-orange disabled:opacity-50"
                                 >
                                   Request Resubmission
                                 </button>
@@ -299,26 +299,26 @@ export default function KYCPage() {
 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                  <div className="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
+                  <div className="bg-card px-4 py-3 flex items-center justify-between border-t border-line sm:px-6">
                     <div className="flex-1 flex justify-between sm:hidden">
                       <button
                         onClick={() => setPage(Math.max(1, page - 1))}
                         disabled={page === 1}
-                        className="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50"
+                        className="relative inline-flex items-center px-4 py-2 border border-line text-sm font-medium rounded-md text-muted bg-card hover:bg-surface disabled:opacity-50"
                       >
                         Previous
                       </button>
                       <button
                         onClick={() => setPage(Math.min(totalPages, page + 1))}
                         disabled={page === totalPages}
-                        className="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50"
+                        className="ml-3 relative inline-flex items-center px-4 py-2 border border-line text-sm font-medium rounded-md text-muted bg-card hover:bg-surface disabled:opacity-50"
                       >
                         Next
                       </button>
                     </div>
                     <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
                       <div>
-                        <p className="text-sm text-gray-700">
+                        <p className="text-sm text-muted">
                           Page <span className="font-medium">{page}</span> of{' '}
                           <span className="font-medium">{totalPages}</span>
                         </p>
@@ -328,14 +328,14 @@ export default function KYCPage() {
                           <button
                             onClick={() => setPage(Math.max(1, page - 1))}
                             disabled={page === 1}
-                            className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50"
+                            className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-line bg-card text-sm font-medium text-muted hover:bg-surface disabled:opacity-50"
                           >
                             Previous
                           </button>
                           <button
                             onClick={() => setPage(Math.min(totalPages, page + 1))}
                             disabled={page === totalPages}
-                            className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50"
+                            className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-line bg-card text-sm font-medium text-muted hover:bg-surface disabled:opacity-50"
                           >
                             Next
                           </button>

@@ -40,13 +40,13 @@ export function MarketWatch({
   };
 
   return (
-    <div className="bg-gray-900 text-white p-4 h-full overflow-y-auto">
+    <div className="bg-surface text-ink p-4 h-full overflow-y-auto">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wide">
+        <h3 className="text-sm font-semibold text-muted uppercase tracking-wide">
           Market Watch
         </h3>
         {loading && (
-          <div className="text-xs text-blue-400 flex items-center gap-1">
+          <div className="text-xs text-tone-blue flex items-center gap-1">
             <svg className="animate-spin h-3 w-3" fill="none" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -57,12 +57,12 @@ export function MarketWatch({
       </div>
       
       {dataSource && (
-        <div className="mb-3 px-2 py-1 bg-gray-800 rounded text-xs text-gray-400 text-center">
+        <div className="mb-3 px-2 py-1 bg-card rounded text-xs text-muted text-center">
           Source: {dataSource} · display-only prices
         </div>
       )}
       {unavailableMessage && (
-        <div className="mb-3 px-2 py-2 bg-amber-950/50 rounded text-xs text-amber-200">
+        <div className="mb-3 px-2 py-2 bg-tint-amber rounded text-xs text-tone-amber">
           {unavailableMessage}
         </div>
       )}
@@ -84,13 +84,13 @@ export function MarketWatch({
               className={`w-full text-left p-3 rounded transition-colors border ${
                 isSelected
                   ? 'bg-blue-600 hover:bg-blue-700 border-blue-500'
-                  : 'bg-gray-800 hover:bg-gray-750 border-gray-700'
+                  : 'bg-card hover:bg-gray-750 border-line'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
                 <span className="font-semibold text-sm">{symbol}</span>
                 <span
-                  className="text-[10px] text-gray-400"
+                  className="text-[10px] text-muted"
                   title={quote ? `Provider quote time: ${new Date(timestamp).toISOString()}\nServer fetched: ${quote.fetchedAt || 'unavailable'}\nApp received: ${quote.receivedAt}` : undefined}
                 >
                   {Number.isFinite(timestamp)
@@ -98,22 +98,22 @@ export function MarketWatch({
                     : 'No quote'}
                 </span>
               </div>
-              <div className="mb-1 text-[11px] text-gray-300">
+              <div className="mb-1 text-[11px] text-muted">
                 {instrument?.name || 'Instrument name unavailable'}
               </div>
-              <div className="mb-2 flex flex-wrap gap-x-2 text-[10px] text-gray-500">
+              <div className="mb-2 flex flex-wrap gap-x-2 text-[10px] text-muted">
                 <span>{instrument?.assetType || 'Category unavailable'}</span>
                 {instrument?.exchange && <span>{instrument.exchange}</span>}
                 {instrument?.country && <span>{instrument.country}</span>}
                 {instrument?.currency && <span>Quote {instrument.currency}</span>}
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[10px] uppercase text-gray-400">Last · display-only</span>
-                <div className="font-mono text-white font-semibold text-sm">
+                <span className="text-[10px] uppercase text-muted">Last · display-only</span>
+                <div className="font-mono text-ink font-semibold text-sm">
                   {formatPrice(quote?.price || '', decimals)}
                 </div>
               </div>
-              <div className="mt-1 text-right text-[10px] text-gray-500">
+              <div className="mt-1 text-right text-[10px] text-muted">
                 {Number.isFinite(timestamp)
                   ? !Number.isFinite(ageMs)
                     ? 'Checking provider timestamp'

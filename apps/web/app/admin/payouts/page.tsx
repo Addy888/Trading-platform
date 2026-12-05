@@ -97,14 +97,14 @@ export default function PayoutsPage() {
 
   const getStatusBadge = (status: string) => {
     const statusMap: Record<string, string> = {
-      PENDING: 'bg-yellow-100 text-yellow-700',
-      APPROVED: 'bg-blue-100 text-blue-700',
-      PROCESSING: 'bg-indigo-100 text-indigo-700',
-      COMPLETED: 'bg-green-100 text-green-700',
-      REJECTED: 'bg-red-100 text-red-700',
-      FAILED: 'bg-gray-100 text-gray-700',
+      PENDING: 'bg-tint-yellow text-tone-yellow',
+      APPROVED: 'bg-tint-blue text-tone-blue',
+      PROCESSING: 'bg-tint-indigo text-tone-indigo',
+      COMPLETED: 'bg-tint-green text-tone-green',
+      REJECTED: 'bg-tint-red text-tone-red',
+      FAILED: 'bg-surface text-muted',
     };
-    return statusMap[status] || 'bg-gray-100 text-gray-700';
+    return statusMap[status] || 'bg-surface text-muted';
   };
 
   return (
@@ -113,20 +113,20 @@ export default function PayoutsPage() {
         <div className="space-y-6">
           <div className="flex justify-between items-start">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Payouts</h1>
-              <p className="text-gray-600 mt-1">Manage trader payout requests</p>
+              <h1 className="text-3xl font-bold text-foreground">Payouts</h1>
+              <p className="text-muted mt-1">Manage trader payout requests</p>
             </div>
           </div>
 
           {/* Filters */}
-          <div className="bg-white rounded-lg shadow p-6">
+          <div className="bg-card rounded-lg shadow p-6">
             <form onSubmit={handleSearch} className="flex gap-4">
               <input
                 type="text"
                 placeholder="Search by user email or account number..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="flex-1 px-4 py-2 border border-line rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
               <select
                 value={statusFilter}
@@ -134,7 +134,7 @@ export default function PayoutsPage() {
                   setStatusFilter(e.target.value);
                   setPage(1);
                 }}
-                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="px-4 py-2 border border-line rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="">All Status</option>
                 <option value="PENDING">Pending</option>
@@ -154,11 +154,11 @@ export default function PayoutsPage() {
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-              <p className="text-red-800">{error}</p>
+            <div className="bg-tint-red border border-red-200 rounded-lg p-4">
+              <p className="text-tone-red">{error}</p>
               <button
                 onClick={fetchPayouts}
-                className="mt-2 text-red-700 underline text-sm"
+                className="mt-2 text-tone-red underline text-sm"
               >
                 Retry
               </button>
@@ -166,51 +166,51 @@ export default function PayoutsPage() {
           )}
 
           {/* Payouts Table */}
-          <div className="bg-white rounded-lg shadow overflow-hidden">
+          <div className="bg-card rounded-lg shadow overflow-hidden">
             {loading ? (
-              <div className="text-center py-12 text-gray-600">Loading payouts...</div>
+              <div className="text-center py-12 text-muted">Loading payouts...</div>
             ) : payouts.length === 0 ? (
-              <div className="text-center py-12 text-gray-600">
+              <div className="text-center py-12 text-muted">
                 <p>No payout requests found</p>
-                <p className="text-sm text-gray-500 mt-2">
+                <p className="text-sm text-muted mt-2">
                   Payout requests from traders will appear here
                 </p>
               </div>
             ) : (
               <>
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-gray-200">
-                    <thead className="bg-gray-50">
+                  <table className="min-w-full divide-y divide-line">
+                    <thead className="bg-surface">
                       <tr>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           Payout ID
                         </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           User / Account
                         </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           Amount
                         </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           Status
                         </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           Requested
                         </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                           Actions
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="bg-white divide-y divide-gray-200">
+                    <tbody className="bg-card divide-y divide-line">
                       {payouts.map((payout) => (
-                        <tr key={payout.id} className="hover:bg-gray-50">
+                        <tr key={payout.id} className="hover:bg-surface">
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <div className="text-sm font-mono text-gray-900">
+                            <div className="text-sm font-mono text-foreground">
                               {payout.id.substring(0, 8)}...
                             </div>
                             {payout.reference && (
-                              <div className="text-xs text-gray-500">
+                              <div className="text-xs text-muted">
                                 Ref: {payout.reference}
                               </div>
                             )}
@@ -218,27 +218,27 @@ export default function PayoutsPage() {
                           <td className="px-6 py-4 whitespace-nowrap">
                             {payout.user ? (
                               <div>
-                                <div className="text-sm font-medium text-gray-900">
+                                <div className="text-sm font-medium text-foreground">
                                   {payout.user.firstName} {payout.user.lastName}
                                 </div>
-                                <div className="text-xs text-gray-500">
+                                <div className="text-xs text-muted">
                                   {payout.user.email}
                                 </div>
                                 {payout.tradingAccount && (
-                                  <div className="text-xs font-mono text-gray-500">
+                                  <div className="text-xs font-mono text-muted">
                                     {payout.tradingAccount.accountNumber}
                                   </div>
                                 )}
                               </div>
                             ) : (
-                              <span className="text-sm text-gray-500">N/A</span>
+                              <span className="text-sm text-muted">N/A</span>
                             )}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <div className="text-sm font-medium text-gray-900">
+                            <div className="text-sm font-medium text-foreground">
                               {formatCurrency(payout.amount)}
                             </div>
-                            <div className="text-xs text-gray-500">{payout.currency}</div>
+                            <div className="text-xs text-muted">{payout.currency}</div>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <span
@@ -247,21 +247,21 @@ export default function PayoutsPage() {
                               {payout.status}
                             </span>
                             {payout.reviewer && (
-                              <div className="text-xs text-gray-500 mt-1">
+                              <div className="text-xs text-muted mt-1">
                                 by {payout.reviewer.firstName} {payout.reviewer.lastName}
                               </div>
                             )}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-muted">
                             {new Date(payout.requestedAt).toLocaleDateString()}
-                            <div className="text-xs text-gray-400">
+                            <div className="text-xs text-muted">
                               {new Date(payout.requestedAt).toLocaleTimeString()}
                             </div>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm space-y-1">
                             <Link
                               href={`/admin/payouts/${payout.id}`}
-                              className="block text-blue-600 hover:text-blue-900"
+                              className="block text-tone-blue hover:text-tone-blue"
                             >
                               View Details
                             </Link>
@@ -270,14 +270,14 @@ export default function PayoutsPage() {
                                 <button
                                   onClick={() => handleAction(payout.id, 'approve')}
                                   disabled={actionLoading === payout.id}
-                                  className="block text-green-600 hover:text-green-900 disabled:opacity-50"
+                                  className="block text-tone-green hover:text-tone-green disabled:opacity-50"
                                 >
                                   {actionLoading === payout.id ? 'Processing...' : 'Approve'}
                                 </button>
                                 <button
                                   onClick={() => handleAction(payout.id, 'reject')}
                                   disabled={actionLoading === payout.id}
-                                  className="block text-red-600 hover:text-red-900 disabled:opacity-50"
+                                  className="block text-tone-red hover:text-tone-red disabled:opacity-50"
                                 >
                                   Reject
                                 </button>
@@ -287,7 +287,7 @@ export default function PayoutsPage() {
                               <button
                                 onClick={() => handleAction(payout.id, 'mark-paid')}
                                 disabled={actionLoading === payout.id}
-                                className="block text-indigo-600 hover:text-indigo-900 disabled:opacity-50"
+                                className="block text-tone-indigo hover:text-tone-indigo disabled:opacity-50"
                               >
                                 {actionLoading === payout.id ? 'Processing...' : 'Mark Paid'}
                               </button>
@@ -301,26 +301,26 @@ export default function PayoutsPage() {
 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                  <div className="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
+                  <div className="bg-card px-4 py-3 flex items-center justify-between border-t border-line sm:px-6">
                     <div className="flex-1 flex justify-between sm:hidden">
                       <button
                         onClick={() => setPage(Math.max(1, page - 1))}
                         disabled={page === 1}
-                        className="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50"
+                        className="relative inline-flex items-center px-4 py-2 border border-line text-sm font-medium rounded-md text-muted bg-card hover:bg-surface disabled:opacity-50"
                       >
                         Previous
                       </button>
                       <button
                         onClick={() => setPage(Math.min(totalPages, page + 1))}
                         disabled={page === totalPages}
-                        className="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50"
+                        className="ml-3 relative inline-flex items-center px-4 py-2 border border-line text-sm font-medium rounded-md text-muted bg-card hover:bg-surface disabled:opacity-50"
                       >
                         Next
                       </button>
                     </div>
                     <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
                       <div>
-                        <p className="text-sm text-gray-700">
+                        <p className="text-sm text-muted">
                           Page <span className="font-medium">{page}</span> of{' '}
                           <span className="font-medium">{totalPages}</span>
                         </p>
@@ -330,14 +330,14 @@ export default function PayoutsPage() {
                           <button
                             onClick={() => setPage(Math.max(1, page - 1))}
                             disabled={page === 1}
-                            className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50"
+                            className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-line bg-card text-sm font-medium text-muted hover:bg-surface disabled:opacity-50"
                           >
                             Previous
                           </button>
                           <button
                             onClick={() => setPage(Math.min(totalPages, page + 1))}
                             disabled={page === totalPages}
-                            className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50"
+                            className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-line bg-card text-sm font-medium text-muted hover:bg-surface disabled:opacity-50"
                           >
                             Next
                           </button>

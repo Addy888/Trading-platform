@@ -95,123 +95,123 @@ export function OpenPositionsPanel({ account, onPositionClosed }: OpenPositionsP
 
   if (loading) {
     return (
-      <div className="bg-white rounded-lg shadow p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-4">Open Positions</h2>
-        <div className="text-center py-8 text-gray-600">Loading positions...</div>
+      <div className="bg-card rounded-lg shadow p-6">
+        <h2 className="text-xl font-bold text-foreground mb-4">Open Positions</h2>
+        <div className="text-center py-8 text-muted">Loading positions...</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
+    <div className="bg-card rounded-lg shadow p-6">
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-bold text-gray-900">Open Positions</h2>
-        <span className="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-full">
+        <h2 className="text-xl font-bold text-foreground">Open Positions</h2>
+        <span className="text-sm bg-tint-blue text-tone-blue px-3 py-1 rounded-full">
           {positions.length} {positions.length === 1 ? 'position' : 'positions'}
         </span>
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
-          <p className="text-red-800 text-sm">{error}</p>
+        <div className="bg-tint-red border border-red-200 rounded-lg p-4 mb-4">
+          <p className="text-tone-red text-sm">{error}</p>
         </div>
       )}
 
       {closingError && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
-          <p className="text-red-800 text-sm">{closingError}</p>
+        <div className="bg-tint-red border border-red-200 rounded-lg p-4 mb-4">
+          <p className="text-tone-red text-sm">{closingError}</p>
         </div>
       )}
 
       {positions.length === 0 ? (
-        <div className="text-center py-12 text-gray-600">
+        <div className="text-center py-12 text-muted">
           <p>No open positions</p>
         </div>
       ) : (
         <>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-line">
+              <thead className="bg-surface">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Symbol
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Side
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Volume
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Entry Price
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Current Price
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Unrealized P&L
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Stop Loss
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Take Profit
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Opened At
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Action
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-card divide-y divide-line">
                 {positions.map((position) => {
                   const pnlNum = parseFloat(position.unrealizedPnl || '0');
                   const isBuy = position.side === 'BUY';
                   const isClosing = closingPositionId === position.id;
                   
                   return (
-                    <tr key={position.id} className="hover:bg-gray-50">
+                    <tr key={position.id} className="hover:bg-surface">
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="font-semibold text-gray-900">{position.symbol}</span>
+                        <span className="font-semibold text-foreground">{position.symbol}</span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span
                           className={`px-2 py-1 text-xs rounded font-medium ${
                             position.side === 'BUY'
-                              ? 'bg-green-100 text-green-700'
-                              : 'bg-red-100 text-red-700'
+                              ? 'bg-tint-green text-tone-green'
+                              : 'bg-tint-red text-tone-red'
                           }`}
                         >
                           {position.side}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
                         {position.volume}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-foreground">
                         {formatPrice(position.entryPrice)}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-foreground">
                         {formatPrice(position.currentPrice)}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span
                           className={`text-sm font-semibold ${
-                            pnlNum >= 0 ? 'text-green-600' : 'text-red-600'
+                            pnlNum >= 0 ? 'text-tone-green' : 'text-tone-red'
                           }`}
                         >
                           {formatCurrency(position.unrealizedPnl || '0')}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-foreground">
                         {position.stopLoss ? formatPrice(position.stopLoss) : '-'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-foreground">
                         {position.takeProfit ? formatPrice(position.takeProfit) : '-'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-muted">
                         {new Date(position.openedAt).toLocaleString()}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm">
@@ -224,7 +224,7 @@ export function OpenPositionsPanel({ account, onPositionClosed }: OpenPositionsP
                             {isClosing ? 'Closing...' : 'Sell / Close'}
                           </button>
                         ) : (
-                          <span className="text-xs text-gray-500">-</span>
+                          <span className="text-xs text-muted">-</span>
                         )}
                       </td>
                     </tr>

@@ -1,5 +1,6 @@
 'use client';
 
+import { ThemeToggle } from '@/components/theme-toggle';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -41,22 +42,22 @@ export default function ManagerLayout({ children }: { children: React.ReactNode 
 
   if (loading || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-900">
-        <div className="text-white">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center bg-surface">
+        <div className="text-ink">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white flex">
+    <div className="min-h-screen bg-surface text-ink flex">
       {/* Sidebar */}
       <aside
         className={`${
           sidebarOpen ? 'w-64' : 'w-20'
-        } bg-slate-800 border-r border-slate-700 transition-all duration-300 flex flex-col`}
+        } bg-sidebar border-r border-line transition-all duration-300 flex flex-col`}
       >
         {/* Logo */}
-        <div className="p-6 border-b border-slate-700 flex items-center justify-between">
+        <div className="p-6 border-b border-line flex items-center justify-between">
           {sidebarOpen && (
             <Link href="/manager/dashboard" className="font-bold text-lg">
               AF
@@ -64,7 +65,7 @@ export default function ManagerLayout({ children }: { children: React.ReactNode 
           )}
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="p-1 hover:bg-slate-700 rounded"
+            className="p-1 hover:bg-raised rounded"
           >
             {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -117,18 +118,18 @@ export default function ManagerLayout({ children }: { children: React.ReactNode 
         </nav>
 
         {/* User Profile & Logout */}
-        <div className="p-4 border-t border-slate-700 space-y-4">
+        <div className="p-4 border-t border-line space-y-4">
           {sidebarOpen && (
-            <div className="p-3 bg-slate-700/50 rounded">
-              <p className="text-sm text-slate-300">
+            <div className="p-3 bg-raised/50 rounded">
+              <p className="text-sm text-muted">
                 {user.firstName} {user.lastName}
               </p>
-              <p className="text-xs text-slate-500">{user.email}</p>
+              <p className="text-xs text-muted">{user.email}</p>
             </div>
           )}
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 p-2 hover:bg-slate-700 rounded transition text-slate-300 hover:text-white"
+            className="w-full flex items-center gap-3 p-2 hover:bg-raised rounded transition text-muted hover:text-ink"
           >
             <LogOut className="w-5 h-5 flex-shrink-0" />
             {sidebarOpen && <span>Logout</span>}
@@ -139,11 +140,12 @@ export default function ManagerLayout({ children }: { children: React.ReactNode 
       {/* Main Content */}
       <main className="flex-1 overflow-auto">
         {/* Top Bar */}
-        <div className="bg-slate-800 border-b border-slate-700 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+        <div className="bg-card border-b border-line px-6 py-4 flex items-center justify-between sticky top-0 z-10">
           <h2 className="text-lg font-semibold">Manager Portal</h2>
           <div className="flex items-center gap-4">
+            <ThemeToggle />
             {showPasswordWarning && (
-              <div className="flex items-center gap-2 px-4 py-2 bg-yellow-500/10 border border-yellow-500/50 rounded text-yellow-500 text-sm">
+              <div className="flex items-center gap-2 px-4 py-2 bg-yellow-500/10 border border-yellow-500/50 rounded text-tone-yellow text-sm">
                 <Lock className="w-4 h-4" />
                 <span>Change your password on first login</span>
               </div>
@@ -172,7 +174,7 @@ function NavLink({
   return (
     <Link
       href={href}
-      className="flex items-center gap-3 p-3 rounded hover:bg-slate-700 transition text-slate-300 hover:text-white"
+      className="flex items-center gap-3 p-3 rounded hover:bg-raised transition text-muted hover:text-ink"
       title={expanded ? '' : label}
     >
       {icon}

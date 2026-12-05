@@ -58,21 +58,21 @@ export default function PositionsPage() {
         <div className="space-y-6">
           {/* Header */}
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Open Positions</h1>
-            <p className="text-gray-600 mt-1">Manage your active trading positions</p>
+            <h1 className="text-3xl font-bold text-foreground">Open Positions</h1>
+            <p className="text-muted mt-1">Manage your active trading positions</p>
           </div>
 
           {/* Account Selector */}
-          <div className="bg-white rounded-lg shadow p-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+          <div className="bg-card rounded-lg shadow p-4">
+            <label className="block text-sm font-medium text-muted mb-2">
               Select Trading Account
             </label>
             {accountLoading ? (
-              <div className="text-gray-600">Loading accounts...</div>
+              <div className="text-muted">Loading accounts...</div>
             ) : accounts.length === 0 ? (
-              <div className="text-gray-600">
+              <div className="text-muted">
                 No trading accounts available.{' '}
-                <a href="/dashboard/challenges" className="text-blue-600 hover:text-blue-700">
+                <a href="/dashboard/challenges" className="text-tone-blue hover:text-tone-blue">
                   Create or purchase an account
                 </a>
               </div>
@@ -83,7 +83,7 @@ export default function PositionsPage() {
                   setSelectedAccount(e.target.value);
                   setRefreshKey(0);
                 }}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 {accounts.map((account) => (
                   <option key={account.id} value={account.id}>
@@ -102,43 +102,43 @@ export default function PositionsPage() {
             <>
               {/* Account Summary */}
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-white rounded-lg shadow p-4">
-                  <p className="text-sm text-gray-600">Balance</p>
-                  <p className="text-2xl font-bold text-gray-900 mt-1">
+                <div className="bg-card rounded-lg shadow p-4">
+                  <p className="text-sm text-muted">Balance</p>
+                  <p className="text-2xl font-bold text-foreground mt-1">
                     {new Intl.NumberFormat('en-US', {
                       style: 'currency',
                       currency: 'USD',
                     }).format(parseFloat(selectedAccountData.currentBalance))}
                   </p>
                 </div>
-                <div className="bg-white rounded-lg shadow p-4">
-                  <p className="text-sm text-gray-600">Equity</p>
-                  <p className="text-2xl font-bold text-gray-900 mt-1">
+                <div className="bg-card rounded-lg shadow p-4">
+                  <p className="text-sm text-muted">Equity</p>
+                  <p className="text-2xl font-bold text-foreground mt-1">
                     {new Intl.NumberFormat('en-US', {
                       style: 'currency',
                       currency: 'USD',
                     }).format(parseFloat(selectedAccountData.equity))}
                   </p>
                 </div>
-                <div className="bg-white rounded-lg shadow p-4">
-                  <p className="text-sm text-gray-600">Account Status</p>
+                <div className="bg-card rounded-lg shadow p-4">
+                  <p className="text-sm text-muted">Account Status</p>
                   <p className="text-lg font-bold mt-1">
                     <span
                       className={`px-2 py-1 rounded text-sm ${
                         selectedAccountData.status === 'ACTIVE'
-                          ? 'bg-green-100 text-green-700'
+                          ? 'bg-tint-green text-tone-green'
                           : selectedAccountData.status === 'BREACHED'
-                            ? 'bg-red-100 text-red-700'
-                            : 'bg-gray-100 text-gray-700'
+                            ? 'bg-tint-red text-tone-red'
+                            : 'bg-surface text-muted'
                       }`}
                     >
                       {selectedAccountData.status}
                     </span>
                   </p>
                 </div>
-                <div className="bg-white rounded-lg shadow p-4">
-                  <p className="text-sm text-gray-600">Mode</p>
-                  <p className="text-lg font-bold text-gray-900 mt-1">
+                <div className="bg-card rounded-lg shadow p-4">
+                  <p className="text-sm text-muted">Mode</p>
+                  <p className="text-lg font-bold text-foreground mt-1">
                     {selectedAccountData.executionMode || 'SIMULATED'}
                   </p>
                 </div>

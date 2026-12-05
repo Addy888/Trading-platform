@@ -64,45 +64,45 @@ export default function TradersPage() {
       <div className="p-6">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">My Traders</h1>
-          <p className="text-slate-400">Manage assigned traders and their accounts</p>
+          <h1 className="text-3xl font-bold text-ink mb-2">My Traders</h1>
+          <p className="text-muted">Manage assigned traders and their accounts</p>
         </div>
 
         {/* Error Message */}
         {error && (
           <div className="mb-6 p-4 bg-red-500/10 border border-red-500/50 rounded-lg flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-red-500">{error}</p>
+            <AlertCircle className="w-5 h-5 text-tone-red flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-tone-red">{error}</p>
           </div>
         )}
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+          <div className="bg-card border border-line rounded-lg p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-slate-400 text-sm">Total Traders</p>
-                <p className="text-2xl font-bold text-white">{traders.length}</p>
+                <p className="text-muted text-sm">Total Traders</p>
+                <p className="text-2xl font-bold text-ink">{traders.length}</p>
               </div>
-              <Users className="w-10 h-10 text-blue-500/30" />
+              <Users className="w-10 h-10 text-tone-blue/30" />
             </div>
           </div>
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+          <div className="bg-card border border-line rounded-lg p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-slate-400 text-sm">Active Traders</p>
-                <p className="text-2xl font-bold text-white">-</p>
+                <p className="text-muted text-sm">Active Traders</p>
+                <p className="text-2xl font-bold text-ink">-</p>
               </div>
-              <Users className="w-10 h-10 text-green-500/30" />
+              <Users className="w-10 h-10 text-tone-green/30" />
             </div>
           </div>
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+          <div className="bg-card border border-line rounded-lg p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-slate-400 text-sm">Total P&L</p>
-                <p className="text-2xl font-bold text-white">-</p>
+                <p className="text-muted text-sm">Total P&L</p>
+                <p className="text-2xl font-bold text-ink">-</p>
               </div>
-              <TrendingUp className="w-10 h-10 text-purple-500/30" />
+              <TrendingUp className="w-10 h-10 text-tone-purple/30" />
             </div>
           </div>
         </div>
@@ -111,32 +111,32 @@ export default function TradersPage() {
         {loading ? (
           <div className="space-y-3">
             {[...Array(5)].map((_, i) => (
-              <div key={i} className="h-16 bg-slate-800 rounded-lg animate-pulse" />
+              <div key={i} className="h-16 bg-card rounded-lg animate-pulse" />
             ))}
           </div>
         ) : traders.length === 0 ? (
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-12 text-center">
-            <Users className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-            <p className="text-slate-400 mb-4">No traders assigned to you yet</p>
+          <div className="bg-card border border-line rounded-lg p-12 text-center">
+            <Users className="w-12 h-12 text-muted mx-auto mb-4" />
+            <p className="text-muted mb-4">No traders assigned to you yet</p>
           </div>
         ) : (
-          <div className="bg-slate-800 border border-slate-700 rounded-lg overflow-hidden">
+          <div className="bg-card border border-line rounded-lg overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b border-slate-700 bg-slate-800/50">
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase">Name</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase">Email</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase">Joined</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase">Action</th>
+                  <tr className="border-b border-line bg-card/50">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase">Name</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase">Email</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase">Joined</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase">Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   {traders.map((trader) => (
-                    <tr key={trader.id} className="border-b border-slate-700 hover:bg-slate-700/50 transition">
-                      <td className="px-6 py-4 text-white font-medium">{trader.firstName} {trader.lastName}</td>
-                      <td className="px-6 py-4 text-slate-300">{trader.email}</td>
-                      <td className="px-6 py-4 text-slate-400 text-sm">{new Date(trader.createdAt).toLocaleDateString()}</td>
+                    <tr key={trader.id} className="border-b border-line hover:bg-raised/50 transition">
+                      <td className="px-6 py-4 text-ink font-medium">{trader.firstName} {trader.lastName}</td>
+                      <td className="px-6 py-4 text-muted">{trader.email}</td>
+                      <td className="px-6 py-4 text-muted text-sm">{new Date(trader.createdAt).toLocaleDateString()}</td>
                       <td className="px-6 py-4">
                         <button
                           onClick={() => router.push(`/manager/traders/${trader.id}`)}

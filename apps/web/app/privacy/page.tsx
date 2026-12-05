@@ -1,5 +1,6 @@
 'use client';
 
+import { ThemeToggle } from '@/components/theme-toggle';
 import Link from 'next/link';
 import { ArrowRight, Lock } from 'lucide-react';
 
@@ -48,24 +49,24 @@ export default function PrivacyPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-card">
       {/* Header */}
-      <header className="bg-gradient-to-br from-white to-blue-50 border-b border-blue-200 py-12">
+      <header className="bg-gradient-to-br from-card to-tint-blue border-b border-blue-200 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center text-[#1769E8] hover:text-[#0d47a1] mb-6 transition-colors">
+          <div className="flex items-start justify-between gap-3"><Link href="/" className="inline-flex items-center text-link hover:text-link mb-6 transition-colors">
             <ArrowRight size={18} className="mr-2 rotate-180" />
             Back to Home
-          </Link>
+          </Link><ThemeToggle /></div>
           
           <div className="flex items-start gap-4">
             <div className="bg-[#1769E8] rounded-lg p-3">
-              <Lock className="text-white" size={32} />
+              <Lock className="text-ink" size={32} />
             </div>
             <div>
-              <h1 className="text-4xl sm:text-5xl font-bold text-[#102B50] mb-4">
+              <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
                 Privacy Policy
               </h1>
-              <p className="text-lg text-[#64748B] max-w-2xl">
+              <p className="text-lg text-muted max-w-2xl">
                 Your privacy matters to us. Learn how we collect, use, and protect your personal information.
               </p>
             </div>
@@ -76,38 +77,38 @@ export default function PrivacyPage() {
       {/* Main Content */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Last Updated */}
-        <div className="mb-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-          <p className="text-sm text-[#64748B]">
-            <span className="font-semibold text-[#102B50]">Last Updated:</span> November 2026
+        <div className="mb-8 p-4 bg-tint-blue border border-blue-200 rounded-lg">
+          <p className="text-sm text-muted">
+            <span className="font-semibold text-foreground">Last Updated:</span> November 2026
           </p>
-          <p className="text-sm text-[#64748B] mt-2">
-            <span className="font-semibold text-[#102B50]">Important:</span> This policy contains sections marked for review. Some data protection details are pending technical implementation and company approval.
+          <p className="text-sm text-muted mt-2">
+            <span className="font-semibold text-foreground">Important:</span> This policy contains sections marked for review. Some data protection details are pending technical implementation and company approval.
           </p>
         </div>
 
         {/* Key Points */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-            <h3 className="font-semibold text-[#102B50] mb-2">🔒 Secure</h3>
-            <p className="text-sm text-[#64748B]">
+          <div className="bg-tint-blue border border-blue-200 rounded-lg p-6">
+            <h3 className="font-semibold text-foreground mb-2">🔒 Secure</h3>
+            <p className="text-sm text-muted">
               Your data is protected with encryption and secure storage practices.
             </p>
           </div>
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-            <h3 className="font-semibold text-[#102B50] mb-2">🚫 Not Sold</h3>
-            <p className="text-sm text-[#64748B]">
+          <div className="bg-tint-blue border border-blue-200 rounded-lg p-6">
+            <h3 className="font-semibold text-foreground mb-2">🚫 Not Sold</h3>
+            <p className="text-sm text-muted">
               We never sell your personal information to third parties.
             </p>
           </div>
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-            <h3 className="font-semibold text-[#102B50] mb-2">📋 Transparent</h3>
-            <p className="text-sm text-[#64748B]">
+          <div className="bg-tint-blue border border-blue-200 rounded-lg p-6">
+            <h3 className="font-semibold text-foreground mb-2">📋 Transparent</h3>
+            <p className="text-sm text-muted">
               We clearly communicate how your data is used.
             </p>
           </div>
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-            <h3 className="font-semibold text-[#102B50] mb-2">✋ Control</h3>
-            <p className="text-sm text-[#64748B]">
+          <div className="bg-tint-blue border border-blue-200 rounded-lg p-6">
+            <h3 className="font-semibold text-foreground mb-2">✋ Control</h3>
+            <p className="text-sm text-muted">
               You have rights over your personal information.
             </p>
           </div>
@@ -118,12 +119,12 @@ export default function PrivacyPage() {
           {sections.map((section, index) => (
             <div
               key={index}
-              className="border-l-4 border-[#1769E8] pl-6 py-4 hover:bg-blue-50 rounded-r transition-colors"
+              className="border-l-4 border-[#1769E8] pl-6 py-4 hover:bg-tint-blue rounded-r transition-colors"
             >
-              <h2 className="text-xl font-bold text-[#102B50] mb-3">
+              <h2 className="text-xl font-bold text-foreground mb-3">
                 {section.title}
               </h2>
-              <p className="text-[#64748B] leading-relaxed">
+              <p className="text-muted leading-relaxed">
                 {section.content}
               </p>
             </div>
@@ -131,50 +132,50 @@ export default function PrivacyPage() {
         </div>
 
         {/* Legal Disclaimer */}
-        <div className="mt-12 p-6 bg-gradient-to-br from-blue-50 to-white border border-blue-200 rounded-lg">
-          <h3 className="text-lg font-bold text-[#102B50] mb-3">
+        <div className="mt-12 p-6 bg-gradient-to-br from-tint-blue to-card border border-blue-200 rounded-lg">
+          <h3 className="text-lg font-bold text-foreground mb-3">
             ⚠️ Important Notice
           </h3>
-          <p className="text-sm text-[#64748B] mb-3">
+          <p className="text-sm text-muted mb-3">
             This Privacy Policy is provided for informational purposes. <span className="font-semibold">This document has not been reviewed or approved by qualified legal counsel or a data protection officer.</span>
           </p>
-          <p className="text-sm text-[#64748B]">
+          <p className="text-sm text-muted">
             Before this policy is published as the official Privacy Policy for ASSETS FUNDED, it should be reviewed by qualified legal counsel to ensure compliance with applicable data protection regulations (GDPR, CCPA, etc.).
           </p>
         </div>
 
         {/* Your Rights */}
-        <div className="mt-8 p-6 bg-gradient-to-br from-[#1769E8]/5 to-white border border-[#1769E8]/20 rounded-lg">
-          <h3 className="text-lg font-bold text-[#102B50] mb-4">
+        <div className="mt-8 p-6 bg-gradient-to-br from-[#1769E8]/5 to-card border border-[#1769E8]/20 rounded-lg">
+          <h3 className="text-lg font-bold text-foreground mb-4">
             Your Privacy Rights
           </h3>
           <ul className="space-y-3">
             <li className="flex items-start gap-3">
-              <span className="text-[#1769E8] font-bold mt-1">✓</span>
-              <span className="text-[#64748B]"><span className="font-semibold text-[#102B50]">Right to Access:</span> Request a copy of your personal data</span>
+              <span className="text-link font-bold mt-1">✓</span>
+              <span className="text-muted"><span className="font-semibold text-foreground">Right to Access:</span> Request a copy of your personal data</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="text-[#1769E8] font-bold mt-1">✓</span>
-              <span className="text-[#64748B]"><span className="font-semibold text-[#102B50]">Right to Correction:</span> Request corrections to inaccurate data</span>
+              <span className="text-link font-bold mt-1">✓</span>
+              <span className="text-muted"><span className="font-semibold text-foreground">Right to Correction:</span> Request corrections to inaccurate data</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="text-[#1769E8] font-bold mt-1">✓</span>
-              <span className="text-[#64748B]"><span className="font-semibold text-[#102B50]">Right to Deletion:</span> Request deletion of your data (subject to legal obligations)</span>
+              <span className="text-link font-bold mt-1">✓</span>
+              <span className="text-muted"><span className="font-semibold text-foreground">Right to Deletion:</span> Request deletion of your data (subject to legal obligations)</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="text-[#1769E8] font-bold mt-1">✓</span>
-              <span className="text-[#64748B]"><span className="font-semibold text-[#102B50]">Right to Portability:</span> Export your data in a standard format</span>
+              <span className="text-link font-bold mt-1">✓</span>
+              <span className="text-muted"><span className="font-semibold text-foreground">Right to Portability:</span> Export your data in a standard format</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="text-[#1769E8] font-bold mt-1">✓</span>
-              <span className="text-[#64748B]"><span className="font-semibold text-[#102B50]">Right to Opt-Out:</span> Decline non-essential communications</span>
+              <span className="text-link font-bold mt-1">✓</span>
+              <span className="text-muted"><span className="font-semibold text-foreground">Right to Opt-Out:</span> Decline non-essential communications</span>
             </li>
           </ul>
         </div>
 
         {/* Support Contact */}
         <div className="mt-8 text-center">
-          <p className="text-[#64748B] mb-4">
+          <p className="text-muted mb-4">
             Have privacy concerns or questions? Contact our support team.
           </p>
           <a

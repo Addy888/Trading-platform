@@ -55,7 +55,7 @@ export default function AccountDetailsPage() {
       <ProtectedRoute requireRole="USER">
         <UserLayout>
           <div className="flex items-center justify-center h-96">
-            <div className="text-gray-600">Loading account details...</div>
+            <div className="text-muted">Loading account details...</div>
           </div>
         </UserLayout>
       </ProtectedRoute>
@@ -66,8 +66,8 @@ export default function AccountDetailsPage() {
     return (
       <ProtectedRoute requireRole="USER">
         <UserLayout>
-          <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-            <p className="text-red-700">{error || 'Account not found'}</p>
+          <div className="bg-tint-red border border-red-200 rounded-lg p-6">
+            <p className="text-tone-red">{error || 'Account not found'}</p>
             <button
               onClick={() => router.push('/dashboard/accounts')}
               className="mt-4 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
@@ -85,11 +85,11 @@ export default function AccountDetailsPage() {
       <UserLayout>
         <div className="space-y-6">
           {/* Header */}
-          <div className="bg-white rounded-lg shadow p-6">
+          <div className="bg-card rounded-lg shadow p-6">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Account Details</h1>
-                <p className="text-gray-600 mt-1">Account: {account.accountNumber}</p>
+                <h1 className="text-2xl font-bold text-foreground">Account Details</h1>
+                <p className="text-muted mt-1">Account: {account.accountNumber}</p>
               </div>
               <div className="flex gap-3">
                 {account.status === 'ACTIVE' && (
@@ -102,7 +102,7 @@ export default function AccountDetailsPage() {
                 )}
                 <button
                   onClick={() => router.push('/dashboard/accounts')}
-                  className="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700"
+                  className="px-6 py-2 bg-raised text-ink rounded-lg hover:bg-raised"
                 >
                   Back
                 </button>
@@ -111,40 +111,40 @@ export default function AccountDetailsPage() {
           </div>
 
           {/* Account Status */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-4">Account Status</h2>
+          <div className="bg-card rounded-lg shadow p-6">
+            <h2 className="text-lg font-bold text-foreground mb-4">Account Status</h2>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               <div>
-                <div className="text-sm text-gray-600 mb-1">Status</div>
+                <div className="text-sm text-muted mb-1">Status</div>
                 <span
                   className={`inline-block px-3 py-1 rounded text-sm font-semibold ${
                     account.status === 'ACTIVE'
-                      ? 'bg-green-100 text-green-800'
+                      ? 'bg-tint-green text-tone-green'
                       : account.status === 'PASSED'
-                      ? 'bg-blue-100 text-blue-800'
+                      ? 'bg-tint-blue text-tone-blue'
                       : account.status === 'BREACHED'
-                      ? 'bg-red-100 text-red-800'
-                      : 'bg-yellow-100 text-yellow-800'
+                      ? 'bg-tint-red text-tone-red'
+                      : 'bg-tint-yellow text-tone-yellow'
                   }`}
                 >
                   {account.status}
                 </span>
               </div>
               <div>
-                <div className="text-sm text-gray-600 mb-1">Challenge Plan</div>
-                <div className="text-lg font-semibold text-gray-900">
+                <div className="text-sm text-muted mb-1">Challenge Plan</div>
+                <div className="text-lg font-semibold text-foreground">
                   {account.challengePlan?.name || 'N/A'}
                 </div>
               </div>
               <div>
-                <div className="text-sm text-gray-600 mb-1">Created</div>
-                <div className="text-lg font-semibold text-gray-900">
+                <div className="text-sm text-muted mb-1">Created</div>
+                <div className="text-lg font-semibold text-foreground">
                   {new Date(account.createdAt).toLocaleDateString()}
                 </div>
               </div>
               <div>
-                <div className="text-sm text-gray-600 mb-1">Started</div>
-                <div className="text-lg font-semibold text-gray-900">
+                <div className="text-sm text-muted mb-1">Started</div>
+                <div className="text-lg font-semibold text-foreground">
                   {account.startedAt ? new Date(account.startedAt).toLocaleDateString() : 'N/A'}
                 </div>
               </div>
@@ -153,32 +153,32 @@ export default function AccountDetailsPage() {
 
           {/* Financial Overview */}
           {performance && (
-            <div className="bg-white rounded-lg shadow p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">Financial Overview</h2>
+            <div className="bg-card rounded-lg shadow p-6">
+              <h2 className="text-lg font-bold text-foreground mb-4">Financial Overview</h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div>
-                  <div className="text-sm text-gray-600 mb-1">Initial Balance</div>
-                  <div className="text-2xl font-bold text-gray-900">
+                  <div className="text-sm text-muted mb-1">Initial Balance</div>
+                  <div className="text-2xl font-bold text-foreground">
                     ${parseFloat(performance.initialBalance).toLocaleString()}
                   </div>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-600 mb-1">Current Balance</div>
-                  <div className="text-2xl font-bold text-gray-900">
+                  <div className="text-sm text-muted mb-1">Current Balance</div>
+                  <div className="text-2xl font-bold text-foreground">
                     ${parseFloat(performance.currentBalance).toLocaleString()}
                   </div>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-600 mb-1">Equity</div>
-                  <div className="text-2xl font-bold text-gray-900">
+                  <div className="text-sm text-muted mb-1">Equity</div>
+                  <div className="text-2xl font-bold text-foreground">
                     ${parseFloat(performance.equity).toLocaleString()}
                   </div>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-600 mb-1">Return</div>
+                  <div className="text-sm text-muted mb-1">Return</div>
                   <div
                     className={`text-2xl font-bold ${
-                      parseFloat(performance.returnPercentage) >= 0 ? 'text-green-600' : 'text-red-600'
+                      parseFloat(performance.returnPercentage) >= 0 ? 'text-tone-green' : 'text-tone-red'
                     }`}
                   >
                     {parseFloat(performance.returnPercentage) >= 0 ? '+' : ''}
@@ -189,22 +189,22 @@ export default function AccountDetailsPage() {
 
               <div className="mt-6 pt-6 border-t grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div>
-                  <div className="text-sm text-gray-600 mb-1">Total Trades</div>
-                  <div className="text-xl font-semibold text-gray-900">{performance.totalTrades}</div>
+                  <div className="text-sm text-muted mb-1">Total Trades</div>
+                  <div className="text-xl font-semibold text-foreground">{performance.totalTrades}</div>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-600 mb-1">Open Trades</div>
-                  <div className="text-xl font-semibold text-blue-600">{performance.openTrades}</div>
+                  <div className="text-sm text-muted mb-1">Open Trades</div>
+                  <div className="text-xl font-semibold text-tone-blue">{performance.openTrades}</div>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-600 mb-1">Closed Trades</div>
-                  <div className="text-xl font-semibold text-gray-600">{performance.closedTrades}</div>
+                  <div className="text-sm text-muted mb-1">Closed Trades</div>
+                  <div className="text-xl font-semibold text-muted">{performance.closedTrades}</div>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-600 mb-1">Total P&L</div>
+                  <div className="text-sm text-muted mb-1">Total P&L</div>
                   <div
                     className={`text-xl font-semibold ${
-                      parseFloat(performance.totalPnl) >= 0 ? 'text-green-600' : 'text-red-600'
+                      parseFloat(performance.totalPnl) >= 0 ? 'text-tone-green' : 'text-tone-red'
                     }`}
                   >
                     ${parseFloat(performance.totalPnl).toFixed(2)}
@@ -216,28 +216,28 @@ export default function AccountDetailsPage() {
 
           {/* Challenge Progress */}
           {progress && (
-            <div className="bg-white rounded-lg shadow p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">Challenge Progress</h2>
+            <div className="bg-card rounded-lg shadow p-6">
+              <h2 className="text-lg font-bold text-foreground mb-4">Challenge Progress</h2>
               
               {/* Overall Progress */}
-              <div className="mb-6 p-4 bg-gray-50 rounded-lg">
+              <div className="mb-6 p-4 bg-surface rounded-lg">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-semibold text-gray-700">Overall Progress</span>
-                  <span className="text-sm font-semibold text-blue-600">{progress.overallProgress}</span>
+                  <span className="text-sm font-semibold text-muted">Overall Progress</span>
+                  <span className="text-sm font-semibold text-tone-blue">{progress.overallProgress}</span>
                 </div>
-                <div className="text-xs text-gray-600">Status: {progress.accountResult}</div>
+                <div className="text-xs text-muted">Status: {progress.accountResult}</div>
               </div>
 
               {/* Profit Target */}
               {progress.rules.profitTarget && (
                 <div className="mb-4">
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="font-semibold text-gray-900">Profit Target</h3>
+                    <h3 className="font-semibold text-foreground">Profit Target</h3>
                     <span
                       className={`px-2 py-1 rounded text-xs font-semibold ${
                         progress.rules.profitTarget.completed
-                          ? 'bg-green-100 text-green-800'
-                          : 'bg-yellow-100 text-yellow-800'
+                          ? 'bg-tint-green text-tone-green'
+                          : 'bg-tint-yellow text-tone-yellow'
                       }`}
                     >
                       {progress.rules.profitTarget.completed ? 'Completed' : 'In Progress'}
@@ -245,26 +245,26 @@ export default function AccountDetailsPage() {
                   </div>
                   <div className="grid grid-cols-3 gap-4 text-sm">
                     <div>
-                      <div className="text-gray-600">Required</div>
+                      <div className="text-muted">Required</div>
                       <div className="font-semibold">${progress.rules.profitTarget.requiredProfit}</div>
                     </div>
                     <div>
-                      <div className="text-gray-600">Current</div>
-                      <div className="font-semibold text-blue-600">${progress.rules.profitTarget.currentProfit}</div>
+                      <div className="text-muted">Current</div>
+                      <div className="font-semibold text-tone-blue">${progress.rules.profitTarget.currentProfit}</div>
                     </div>
                     <div>
-                      <div className="text-gray-600">Remaining</div>
+                      <div className="text-muted">Remaining</div>
                       <div className="font-semibold">${progress.rules.profitTarget.remainingProfit}</div>
                     </div>
                   </div>
                   <div className="mt-2">
-                    <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="w-full bg-raised rounded-full h-2">
                       <div
                         className="bg-blue-600 h-2 rounded-full"
                         style={{ width: `${progress.rules.profitTarget.progressPercentage}%` }}
                       />
                     </div>
-                    <div className="text-xs text-gray-600 mt-1">
+                    <div className="text-xs text-muted mt-1">
                       {progress.rules.profitTarget.progressPercentage}% Complete
                     </div>
                   </div>
@@ -275,12 +275,12 @@ export default function AccountDetailsPage() {
               {progress.rules.maxDrawdown && (
                 <div className="mb-4">
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="font-semibold text-gray-900">Maximum Drawdown</h3>
+                    <h3 className="font-semibold text-foreground">Maximum Drawdown</h3>
                     <span
                       className={`px-2 py-1 rounded text-xs font-semibold ${
                         progress.rules.maxDrawdown.breached
-                          ? 'bg-red-100 text-red-800'
-                          : 'bg-green-100 text-green-800'
+                          ? 'bg-tint-red text-tone-red'
+                          : 'bg-tint-green text-tone-green'
                       }`}
                     >
                       {progress.rules.maxDrawdown.breached ? 'Breached' : 'Within Limit'}
@@ -288,20 +288,20 @@ export default function AccountDetailsPage() {
                   </div>
                   <div className="grid grid-cols-3 gap-4 text-sm">
                     <div>
-                      <div className="text-gray-600">Maximum</div>
+                      <div className="text-muted">Maximum</div>
                       <div className="font-semibold">${progress.rules.maxDrawdown.maximumAllowedLoss}</div>
                     </div>
                     <div>
-                      <div className="text-gray-600">Current</div>
-                      <div className="font-semibold text-red-600">${progress.rules.maxDrawdown.currentDrawdown}</div>
+                      <div className="text-muted">Current</div>
+                      <div className="font-semibold text-tone-red">${progress.rules.maxDrawdown.currentDrawdown}</div>
                     </div>
                     <div>
-                      <div className="text-gray-600">Remaining</div>
+                      <div className="text-muted">Remaining</div>
                       <div className="font-semibold">${progress.rules.maxDrawdown.remainingLossAllowance}</div>
                     </div>
                   </div>
                   <div className="mt-2">
-                    <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="w-full bg-raised rounded-full h-2">
                       <div
                         className={`h-2 rounded-full ${
                           parseFloat(progress.rules.maxDrawdown.usagePercentage) > 80
@@ -313,7 +313,7 @@ export default function AccountDetailsPage() {
                         style={{ width: `${progress.rules.maxDrawdown.usagePercentage}%` }}
                       />
                     </div>
-                    <div className="text-xs text-gray-600 mt-1">
+                    <div className="text-xs text-muted mt-1">
                       {progress.rules.maxDrawdown.usagePercentage}% Used
                     </div>
                   </div>
@@ -324,12 +324,12 @@ export default function AccountDetailsPage() {
               {progress.rules.dailyLoss && (
                 <div className="mb-4">
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="font-semibold text-gray-900">Daily Loss Limit</h3>
+                    <h3 className="font-semibold text-foreground">Daily Loss Limit</h3>
                     <span
                       className={`px-2 py-1 rounded text-xs font-semibold ${
                         progress.rules.dailyLoss.breached
-                          ? 'bg-red-100 text-red-800'
-                          : 'bg-green-100 text-green-800'
+                          ? 'bg-tint-red text-tone-red'
+                          : 'bg-tint-green text-tone-green'
                       }`}
                     >
                       {progress.rules.dailyLoss.breached ? 'Breached' : 'Within Limit'}
@@ -337,15 +337,15 @@ export default function AccountDetailsPage() {
                   </div>
                   <div className="grid grid-cols-3 gap-4 text-sm">
                     <div>
-                      <div className="text-gray-600">Limit</div>
+                      <div className="text-muted">Limit</div>
                       <div className="font-semibold">${progress.rules.dailyLoss.dailyLossLimit}</div>
                     </div>
                     <div>
-                      <div className="text-gray-600">Current</div>
-                      <div className="font-semibold text-red-600">${progress.rules.dailyLoss.currentDailyLoss}</div>
+                      <div className="text-muted">Current</div>
+                      <div className="font-semibold text-tone-red">${progress.rules.dailyLoss.currentDailyLoss}</div>
                     </div>
                     <div>
-                      <div className="text-gray-600">Remaining</div>
+                      <div className="text-muted">Remaining</div>
                       <div className="font-semibold">${progress.rules.dailyLoss.remainingDailyLoss}</div>
                     </div>
                   </div>
@@ -356,12 +356,12 @@ export default function AccountDetailsPage() {
               {progress.rules.minimumTradingDays && (
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="font-semibold text-gray-900">Minimum Trading Days</h3>
+                    <h3 className="font-semibold text-foreground">Minimum Trading Days</h3>
                     <span
                       className={`px-2 py-1 rounded text-xs font-semibold ${
                         progress.rules.minimumTradingDays.completed
-                          ? 'bg-green-100 text-green-800'
-                          : 'bg-yellow-100 text-yellow-800'
+                          ? 'bg-tint-green text-tone-green'
+                          : 'bg-tint-yellow text-tone-yellow'
                       }`}
                     >
                       {progress.rules.minimumTradingDays.completed ? 'Completed' : 'In Progress'}
@@ -369,28 +369,28 @@ export default function AccountDetailsPage() {
                   </div>
                   <div className="grid grid-cols-3 gap-4 text-sm">
                     <div>
-                      <div className="text-gray-600">Required</div>
+                      <div className="text-muted">Required</div>
                       <div className="font-semibold">{progress.rules.minimumTradingDays.requiredTradingDays} days</div>
                     </div>
                     <div>
-                      <div className="text-gray-600">Completed</div>
-                      <div className="font-semibold text-blue-600">
+                      <div className="text-muted">Completed</div>
+                      <div className="font-semibold text-tone-blue">
                         {progress.rules.minimumTradingDays.completedTradingDays} days
                       </div>
                     </div>
                     <div>
-                      <div className="text-gray-600">Remaining</div>
+                      <div className="text-muted">Remaining</div>
                       <div className="font-semibold">{progress.rules.minimumTradingDays.remainingTradingDays} days</div>
                     </div>
                   </div>
                   <div className="mt-2">
-                    <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="w-full bg-raised rounded-full h-2">
                       <div
                         className="bg-blue-600 h-2 rounded-full"
                         style={{ width: `${progress.rules.minimumTradingDays.progressPercentage}%` }}
                       />
                     </div>
-                    <div className="text-xs text-gray-600 mt-1">
+                    <div className="text-xs text-muted mt-1">
                       {progress.rules.minimumTradingDays.progressPercentage}% Complete
                     </div>
                   </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useTheme } from '@/lib/theme-context';
 import { useEffect, useRef } from 'react';
 import { 
   createChart, 
@@ -10,6 +11,21 @@ import {
   CrosshairMode,
   CandlestickSeries as CandlestickSeriesType,
 } from 'lightweight-charts';
+
+function chartColors(container: HTMLElement) {
+  // Canvas needs resolved colors, not CSS variable references.
+  const styles = getComputedStyle(container);
+  const token = (name: string) => styles.getPropertyValue(name).trim();
+  const line = { color: token('--line') };
+  const crosshair = { color: token('--muted'), labelBackgroundColor: token('--primary-dark') };
+  return {
+    layout: { background: { color: token('--card') }, textColor: token('--muted') },
+    grid: { vertLines: line, horzLines: line },
+    crosshair: { mode: CrosshairMode.Normal, vertLine: crosshair, horzLine: crosshair },
+    rightPriceScale: { borderColor: line.color },
+    timeScale: { borderColor: line.color },
+  };
+}
 
 interface CandlestickChartProps {
   data: Array<{ time: number; open: number; high: number; low: number; close: number }>;
@@ -56,6 +72,7 @@ export function CandlestickChart({
   hasMoreHistory = true,
   onGoToLatest
 }: CandlestickChartProps) {
+  const { theme } = useTheme();
   const chartContainerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const candleSeriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);
@@ -84,26 +101,13 @@ export function CandlestickChart({
     let chart: IChartApi;
     let series: ISeriesApi<'Candlestick'>;
     try {
+      const colors = chartColors(container);
       chart = createChart(container, {
         width: container.clientWidth,
         height: Math.max(container.clientHeight, 320),
-        layout: {
-          background: { color: '#1a1a1a' },
-          textColor: '#d1d4dc',
-          attributionLogo: true,
-        },
-        grid: {
-          vertLines: { color: '#2a2a2a' },
-          horzLines: { color: '#2a2a2a' },
-        },
-        crosshair: {
-          mode: CrosshairMode.Normal,
-        },
-        rightPriceScale: {
-          borderColor: '#2a2a2a',
-        },
+        ...colors,
         timeScale: {
-          borderColor: '#2a2a2a',
+          ...colors.timeScale,
           timeVisible: true,
           secondsVisible: false,
         },
@@ -153,6 +157,12 @@ export function CandlestickChart({
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (chartContainerRef.current) {
+      chartRef.current?.applyOptions(chartColors(chartContainerRef.current));
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (candleSeriesRef.current && data.length > 0) {
@@ -286,17 +296,17 @@ export function CandlestickChart({
 
   return (
     <div className="relative w-full h-full min-h-[320px]">
-      <div className="absolute top-2 left-2 z-10 max-w-[calc(100%-1rem)] flex flex-wrap items-center gap-x-2 gap-y-1 bg-gray-900 bg-opacity-90 px-3 py-2 rounded">
-        <span className="text-white font-semibold text-sm">{symbol}</span>
-        <span className="text-gray-400 ml-2 text-xs">{timeframe}</span>
+      <div className="absolute top-2 left-2 z-10 max-w-[calc(100%-1rem)] flex flex-wrap items-center gap-x-2 gap-y-1 bg-surface/90 px-3 py-2 rounded">
+        <span className="text-ink font-semibold text-sm">{symbol}</span>
+        <span className="text-muted ml-2 text-xs">{timeframe}</span>
         {hasLatestPrice && (
-          <span className="text-white ml-2 text-xs font-mono" title="Twelve Data last/display price; not an executable bid or ask.">
+          <span className="text-ink ml-2 text-xs font-mono" title="Twelve Data last/display price; not an executable bid or ask.">
             Last · display-only {latestPrice?.toFixed(5)}
           </span>
         )}
         {lastUpdatedAt && Number.isFinite(Date.parse(lastUpdatedAt)) && (
           <span
-            className="text-gray-400 ml-2 text-xs"
+            className="text-muted ml-2 text-xs"
             title={`Provider quote timestamp: ${new Date(lastUpdatedAt).toISOString()}`}
           >
             Quote time: {new Date(lastUpdatedAt).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}
@@ -304,22 +314,22 @@ export function CandlestickChart({
         )}
         {serverFetchedAt && Number.isFinite(Date.parse(serverFetchedAt)) && (
           <span
-            className="text-gray-400 ml-2 text-xs"
+            className="text-muted ml-2 text-xs"
             title={`Server provider request completed: ${new Date(serverFetchedAt).toISOString()}`}
           >
             Server fetch: {new Date(serverFetchedAt).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}
           </span>
         )}
         {quoteReceivedAt && Number.isFinite(Date.parse(quoteReceivedAt)) && (
-          <span className="text-gray-500 ml-2 text-xs" title={`Received by this web app: ${new Date(quoteReceivedAt).toISOString()}`}>
+          <span className="text-muted ml-2 text-xs" title={`Received by this web app: ${new Date(quoteReceivedAt).toISOString()}`}>
             App received: {new Date(quoteReceivedAt).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}
           </span>
         )}
         {data.length > 0 && (
-          <span className="text-gray-500 ml-2 text-xs">• {data.length} candles</span>
+          <span className="text-muted ml-2 text-xs">• {data.length} candles</span>
         )}
         <span
-          className={`ml-2 text-xs ${connectionState === 'CONNECTED' ? 'text-green-400' : connectionState === 'STALE' ? 'text-yellow-300' : connectionState === 'CONNECTING' ? 'text-blue-300' : 'text-red-300'}`}
+          className={`ml-2 text-xs ${connectionState === 'CONNECTED' ? 'text-tone-green' : connectionState === 'STALE' ? 'text-tone-yellow' : connectionState === 'CONNECTING' ? 'text-tone-blue' : 'text-tone-red'}`}
           title={connectionState === 'STALE' ? 'The provider quote timestamp is older than the freshness threshold. Its subscription delay entitlement is not known.' : undefined}
         >
           {dataSource || 'Twelve Data'} · {connectionState === 'CONNECTED' ? 'quote available · polling' : connectionState === 'STALE' ? 'stale quote' : connectionState === 'CONNECTING' ? 'requesting quote' : connectionState === 'ERROR' ? 'quote request error' : 'no quote'}
@@ -342,8 +352,8 @@ export function CandlestickChart({
           </button>
           
           {isLoadingHistory && (
-            <div className="px-3 py-1.5 bg-gray-800 bg-opacity-90 text-gray-300 text-xs rounded shadow-lg flex items-center gap-2">
-              <svg className="animate-spin h-3 w-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <div className="px-3 py-1.5 bg-card/90 text-muted text-xs rounded shadow-lg flex items-center gap-2">
+              <svg className="animate-spin h-3 w-3 text-muted" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
@@ -352,7 +362,7 @@ export function CandlestickChart({
           )}
           
           {!hasMoreHistory && data.length > 100 && (
-            <div className="px-3 py-1.5 bg-gray-800 bg-opacity-90 text-gray-500 text-xs rounded shadow-lg">
+            <div className="px-3 py-1.5 bg-card/90 text-muted text-xs rounded shadow-lg">
               All history loaded
             </div>
           )}
@@ -360,12 +370,12 @@ export function CandlestickChart({
       )}
       
       {(data.length === 0 || renderError) && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-950 bg-opacity-50 z-20">
-          <div className="text-center p-6 bg-gray-900 rounded-lg border border-gray-800">
-            <p className="text-gray-400 text-sm font-semibold mb-1">
+        <div className="absolute inset-0 flex items-center justify-center bg-background/60 z-20">
+          <div className="text-center p-6 bg-surface rounded-lg border border-line">
+            <p className="text-muted text-sm font-semibold mb-1">
             {renderError ? 'Chart Error' : loading ? 'Loading Twelve Data candles…' : 'No Chart Data Available'}
             </p>
-            <p className="text-gray-500 text-xs max-w-lg">
+            <p className="text-muted text-xs max-w-lg">
             {renderError || (loading ? 'Requesting genuine historical market data.' : error || 'Waiting for genuine Twelve Data candle data.')}
             </p>
             {!loading && onRetry && (

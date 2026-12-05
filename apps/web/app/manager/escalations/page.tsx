@@ -11,12 +11,12 @@ export default function EscalationsPage() {
   return (
     <ManagerLayout>
       <div className="p-6">
-        <h1 className="text-3xl font-bold text-white mb-2">Escalations</h1>
-        <p className="text-slate-400 mb-8">Critical issues and escalated tickets</p>
+        <h1 className="text-3xl font-bold text-ink mb-2">Escalations</h1>
+        <p className="text-muted mb-8">Critical issues and escalated tickets</p>
 
-        <div className="bg-slate-800 border border-slate-700 rounded-lg p-12 text-center">
-          <AlertTriangle className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-          <p className="text-slate-400">Coming soon</p>
+        <div className="bg-card border border-line rounded-lg p-12 text-center">
+          <AlertTriangle className="w-12 h-12 text-muted mx-auto mb-4" />
+          <p className="text-muted">Coming soon</p>
         </div>
       </div>
     </ManagerLayout>

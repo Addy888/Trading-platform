@@ -34,27 +34,27 @@ export default function TradingAccountsPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'ACTIVE':
-        return 'bg-green-100 text-green-800';
+        return 'bg-tint-green text-tone-green';
       case 'PASSED':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-tint-blue text-tone-blue';
       case 'PENDING':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-tint-yellow text-tone-yellow';
       case 'BREACHED':
       case 'SUSPENDED':
       case 'CLOSED':
-        return 'bg-red-100 text-red-800';
+        return 'bg-tint-red text-tone-red';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-surface text-muted';
     }
   };
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-100">
-        <div className="bg-white shadow">
+      <div className="min-h-screen bg-surface">
+        <div className="bg-card shadow">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <h1 className="text-3xl font-bold text-gray-900">Trading Accounts</h1>
-            <p className="mt-2 text-gray-600">
+            <h1 className="text-3xl font-bold text-foreground">Trading Accounts</h1>
+            <p className="mt-2 text-muted">
               View and manage your trading accounts
             </p>
           </div>
@@ -62,18 +62,18 @@ export default function TradingAccountsPage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-              <p className="text-red-800">{error}</p>
+            <div className="bg-tint-red border border-red-200 rounded-lg p-4 mb-6">
+              <p className="text-tone-red">{error}</p>
             </div>
           )}
 
           {loading ? (
-            <div className="text-center py-12 text-gray-600">Loading accounts...</div>
+            <div className="text-center py-12 text-muted">Loading accounts...</div>
           ) : accounts.length === 0 ? (
-            <div className="bg-white rounded-lg shadow p-12 text-center">
+            <div className="bg-card rounded-lg shadow p-12 text-center">
               <div className="text-6xl mb-4">💼</div>
-              <p className="text-gray-900 font-bold text-lg mb-2">No trading accounts yet</p>
-              <p className="text-gray-500 text-sm max-w-md mx-auto mb-6">
+              <p className="text-foreground font-bold text-lg mb-2">No trading accounts yet</p>
+              <p className="text-muted text-sm max-w-md mx-auto mb-6">
                 Create a direct simulated trading account funded from your wallet balance, or take an evaluation challenge.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -85,7 +85,7 @@ export default function TradingAccountsPage() {
                 </button>
                 <button
                   onClick={() => router.push('/dashboard/wallet')}
-                  className="bg-gray-100 text-gray-800 px-6 py-2.5 rounded-lg hover:bg-gray-200 text-sm font-semibold border border-gray-300"
+                  className="bg-surface text-muted px-6 py-2.5 rounded-lg hover:bg-raised text-sm font-semibold border border-line"
                 >
                   Deposit Funds to Wallet
                 </button>
@@ -96,7 +96,7 @@ export default function TradingAccountsPage() {
               {accounts.map((account) => (
                 <div
                   key={account.id}
-                  className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer"
+                  className="bg-card rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer"
                   onClick={() => router.push(`/dashboard/accounts/${account.id}`)}
                 >
                   <div className="bg-gradient-to-r from-blue-600 to-blue-800 p-6 text-white">
@@ -118,22 +118,22 @@ export default function TradingAccountsPage() {
                   <div className="p-6">
                     <div className="space-y-3">
                       <div>
-                        <div className="text-sm text-gray-600">Challenge</div>
-                        <div className="font-semibold text-gray-900">
+                        <div className="text-sm text-muted">Challenge</div>
+                        <div className="font-semibold text-foreground">
                           {account.challengePlan?.name || 'N/A'}
                         </div>
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <div className="text-sm text-gray-600">Initial Balance</div>
-                          <div className="font-semibold text-gray-900">
+                          <div className="text-sm text-muted">Initial Balance</div>
+                          <div className="font-semibold text-foreground">
                             ${parseFloat(account.initialBalance).toLocaleString()}
                           </div>
                         </div>
                         <div>
-                          <div className="text-sm text-gray-600">Equity</div>
-                          <div className="font-semibold text-gray-900">
+                          <div className="text-sm text-muted">Equity</div>
+                          <div className="font-semibold text-foreground">
                             ${parseFloat(account.equity).toLocaleString()}
                           </div>
                         </div>
@@ -141,7 +141,7 @@ export default function TradingAccountsPage() {
 
                       {account.startedAt && (
                         <div className="pt-3 border-t">
-                          <div className="text-xs text-gray-500">
+                          <div className="text-xs text-muted">
                             Started: {new Date(account.startedAt).toLocaleDateString()}
                           </div>
                         </div>

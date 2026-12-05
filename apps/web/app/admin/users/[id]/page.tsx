@@ -79,17 +79,17 @@ export default function AdminUserDetailPage() {
             <div>
               <button
                 onClick={() => router.push('/admin/users')}
-                className="text-blue-600 hover:text-blue-800 mb-2 text-sm"
+                className="text-tone-blue hover:text-tone-blue mb-2 text-sm"
               >
                 ← Back to Users
               </button>
-              <h1 className="text-3xl font-bold text-gray-900">User Details</h1>
+              <h1 className="text-3xl font-bold text-foreground">User Details</h1>
             </div>
             {userDetail && (
               <button
                 onClick={handleStatusChange}
                 disabled={actionLoading}
-                className={`px-4 py-2 rounded-lg text-white transition ${
+                className={`px-4 py-2 rounded-lg text-ink transition ${
                   userDetail.user.isActive
                     ? 'bg-red-600 hover:bg-red-700'
                     : 'bg-green-600 hover:bg-green-700'
@@ -105,51 +105,51 @@ export default function AdminUserDetailPage() {
           </div>
 
           {loading && (
-            <div className="text-center py-12 text-gray-600">Loading user details...</div>
+            <div className="text-center py-12 text-muted">Loading user details...</div>
           )}
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-              <p className="text-red-800">{error}</p>
+            <div className="bg-tint-red border border-red-200 rounded-lg p-4">
+              <p className="text-tone-red">{error}</p>
             </div>
           )}
 
           {!loading && !error && userDetail && (
             <>
               {/* User Information */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">User Information</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">User Information</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm text-gray-600">Email</label>
-                    <div className="font-semibold text-gray-900">{userDetail.user.email}</div>
+                    <label className="text-sm text-muted">Email</label>
+                    <div className="font-semibold text-foreground">{userDetail.user.email}</div>
                   </div>
                   <div>
-                    <label className="text-sm text-gray-600">Full Name</label>
-                    <div className="font-semibold text-gray-900">
+                    <label className="text-sm text-muted">Full Name</label>
+                    <div className="font-semibold text-foreground">
                       {userDetail.user.firstName} {userDetail.user.lastName}
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm text-gray-600">Phone</label>
-                    <div className="font-semibold text-gray-900">
+                    <label className="text-sm text-muted">Phone</label>
+                    <div className="font-semibold text-foreground">
                       {userDetail.user.phone || 'N/A'}
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm text-gray-600">Country</label>
-                    <div className="font-semibold text-gray-900">
+                    <label className="text-sm text-muted">Country</label>
+                    <div className="font-semibold text-foreground">
                       {userDetail.user.country || 'N/A'}
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm text-gray-600">Role</label>
+                    <label className="text-sm text-muted">Role</label>
                     <div>
                       <span
                         className={`px-2 py-1 text-xs rounded-full ${
                           userDetail.user.role === 'ADMIN'
-                            ? 'bg-purple-100 text-purple-700'
-                            : 'bg-blue-100 text-blue-700'
+                            ? 'bg-tint-purple text-tone-purple'
+                            : 'bg-tint-blue text-tone-blue'
                         }`}
                       >
                         {userDetail.user.role}
@@ -157,13 +157,13 @@ export default function AdminUserDetailPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm text-gray-600">Status</label>
+                    <label className="text-sm text-muted">Status</label>
                     <div>
                       <span
                         className={`px-2 py-1 text-xs rounded-full ${
                           userDetail.user.isActive
-                            ? 'bg-green-100 text-green-700'
-                            : 'bg-red-100 text-red-700'
+                            ? 'bg-tint-green text-tone-green'
+                            : 'bg-tint-red text-tone-red'
                         }`}
                       >
                         {userDetail.user.isActive ? 'Active' : 'Inactive'}
@@ -171,13 +171,13 @@ export default function AdminUserDetailPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm text-gray-600">Email Verified</label>
+                    <label className="text-sm text-muted">Email Verified</label>
                     <div>
                       <span
                         className={`px-2 py-1 text-xs rounded-full ${
                           userDetail.user.isEmailVerified
-                            ? 'bg-green-100 text-green-700'
-                            : 'bg-yellow-100 text-yellow-700'
+                            ? 'bg-tint-green text-tone-green'
+                            : 'bg-tint-yellow text-tone-yellow'
                         }`}
                       >
                         {userDetail.user.isEmailVerified ? 'Verified' : 'Not Verified'}
@@ -185,8 +185,8 @@ export default function AdminUserDetailPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm text-gray-600">Joined</label>
-                    <div className="font-semibold text-gray-900">
+                    <label className="text-sm text-muted">Joined</label>
+                    <div className="font-semibold text-foreground">
                       {new Date(userDetail.user.createdAt).toLocaleDateString()}
                     </div>
                   </div>
@@ -196,41 +196,41 @@ export default function AdminUserDetailPage() {
               {/* Statistics */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Order Statistics */}
-                <div className="bg-white rounded-lg shadow p-6">
-                  <h2 className="text-xl font-bold text-gray-900 mb-4">Order Statistics</h2>
+                <div className="bg-card rounded-lg shadow p-6">
+                  <h2 className="text-xl font-bold text-foreground mb-4">Order Statistics</h2>
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Total Orders</span>
-                      <span className="text-xl font-bold text-gray-900">
+                      <span className="text-muted">Total Orders</span>
+                      <span className="text-xl font-bold text-foreground">
                         {userDetail.statistics.orders.total}
                       </span>
                     </div>
                     {Object.entries(userDetail.statistics.orders.byStatus).map(([status, count]) => (
                       <div key={status} className="flex justify-between items-center border-t pt-2">
-                        <span className="text-gray-600">{status}</span>
-                        <span className="font-semibold text-gray-900">{count}</span>
+                        <span className="text-muted">{status}</span>
+                        <span className="font-semibold text-foreground">{count}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Trading Account Statistics */}
-                <div className="bg-white rounded-lg shadow p-6">
-                  <h2 className="text-xl font-bold text-gray-900 mb-4">
+                <div className="bg-card rounded-lg shadow p-6">
+                  <h2 className="text-xl font-bold text-foreground mb-4">
                     Trading Account Statistics
                   </h2>
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Total Accounts</span>
-                      <span className="text-xl font-bold text-gray-900">
+                      <span className="text-muted">Total Accounts</span>
+                      <span className="text-xl font-bold text-foreground">
                         {userDetail.statistics.tradingAccounts.total}
                       </span>
                     </div>
                     {Object.entries(userDetail.statistics.tradingAccounts.byStatus).map(
                       ([status, count]) => (
                         <div key={status} className="flex justify-between items-center border-t pt-2">
-                          <span className="text-gray-600">{status}</span>
-                          <span className="font-semibold text-gray-900">{count}</span>
+                          <span className="text-muted">{status}</span>
+                          <span className="font-semibold text-foreground">{count}</span>
                         </div>
                       )
                     )}
@@ -239,50 +239,50 @@ export default function AdminUserDetailPage() {
               </div>
 
               {/* Recent Orders */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Recent Orders</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">Recent Orders</h2>
                 {userDetail.recentActivity.orders.length > 0 ? (
                   <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-gray-200">
-                      <thead className="bg-gray-50">
+                    <table className="min-w-full divide-y divide-line">
+                      <thead className="bg-surface">
                         <tr>
-                          <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          <th className="px-4 py-2 text-left text-xs font-medium text-muted uppercase">
                             Challenge
                           </th>
-                          <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          <th className="px-4 py-2 text-left text-xs font-medium text-muted uppercase">
                             Amount
                           </th>
-                          <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          <th className="px-4 py-2 text-left text-xs font-medium text-muted uppercase">
                             Status
                           </th>
-                          <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          <th className="px-4 py-2 text-left text-xs font-medium text-muted uppercase">
                             Date
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="bg-white divide-y divide-gray-200">
+                      <tbody className="bg-card divide-y divide-line">
                         {userDetail.recentActivity.orders.map((order) => (
                           <tr key={order.id}>
-                            <td className="px-4 py-2 text-sm text-gray-900">
+                            <td className="px-4 py-2 text-sm text-foreground">
                               {order.challengePlan?.name || 'N/A'}
                             </td>
-                            <td className="px-4 py-2 text-sm text-gray-900">
+                            <td className="px-4 py-2 text-sm text-foreground">
                               {formatCurrency(order.amount)} {order.currency}
                             </td>
                             <td className="px-4 py-2">
                               <span
                                 className={`px-2 py-1 text-xs rounded-full ${
                                   order.status === 'PAID'
-                                    ? 'bg-green-100 text-green-700'
+                                    ? 'bg-tint-green text-tone-green'
                                     : order.status === 'PENDING'
-                                    ? 'bg-yellow-100 text-yellow-700'
-                                    : 'bg-red-100 text-red-700'
+                                    ? 'bg-tint-yellow text-tone-yellow'
+                                    : 'bg-tint-red text-tone-red'
                                 }`}
                               >
                                 {order.status}
                               </span>
                             </td>
-                            <td className="px-4 py-2 text-sm text-gray-500">
+                            <td className="px-4 py-2 text-sm text-muted">
                               {new Date(order.createdAt).toLocaleDateString()}
                             </td>
                           </tr>
@@ -291,69 +291,69 @@ export default function AdminUserDetailPage() {
                     </table>
                   </div>
                 ) : (
-                  <p className="text-gray-500 text-center py-4">No orders yet</p>
+                  <p className="text-muted text-center py-4">No orders yet</p>
                 )}
               </div>
 
               {/* Recent Trading Accounts */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Recent Trading Accounts</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">Recent Trading Accounts</h2>
                 {userDetail.recentActivity.tradingAccounts.length > 0 ? (
                   <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-gray-200">
-                      <thead className="bg-gray-50">
+                    <table className="min-w-full divide-y divide-line">
+                      <thead className="bg-surface">
                         <tr>
-                          <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          <th className="px-4 py-2 text-left text-xs font-medium text-muted uppercase">
                             Account Number
                           </th>
-                          <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          <th className="px-4 py-2 text-left text-xs font-medium text-muted uppercase">
                             Challenge
                           </th>
-                          <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          <th className="px-4 py-2 text-left text-xs font-medium text-muted uppercase">
                             Balance
                           </th>
-                          <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          <th className="px-4 py-2 text-left text-xs font-medium text-muted uppercase">
                             Status
                           </th>
-                          <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          <th className="px-4 py-2 text-left text-xs font-medium text-muted uppercase">
                             Trades
                           </th>
-                          <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          <th className="px-4 py-2 text-left text-xs font-medium text-muted uppercase">
                             Created
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="bg-white divide-y divide-gray-200">
+                      <tbody className="bg-card divide-y divide-line">
                         {userDetail.recentActivity.tradingAccounts.map((account) => (
                           <tr key={account.id}>
-                            <td className="px-4 py-2 text-sm font-mono text-gray-900">
+                            <td className="px-4 py-2 text-sm font-mono text-foreground">
                               {account.accountNumber}
                             </td>
-                            <td className="px-4 py-2 text-sm text-gray-900">
+                            <td className="px-4 py-2 text-sm text-foreground">
                               {account.challengePlan?.name || 'N/A'}
                             </td>
-                            <td className="px-4 py-2 text-sm text-gray-900">
+                            <td className="px-4 py-2 text-sm text-foreground">
                               {formatCurrency(account.currentBalance)}
                             </td>
                             <td className="px-4 py-2">
                               <span
                                 className={`px-2 py-1 text-xs rounded-full ${
                                   account.status === 'ACTIVE'
-                                    ? 'bg-green-100 text-green-700'
+                                    ? 'bg-tint-green text-tone-green'
                                     : account.status === 'PASSED'
-                                    ? 'bg-blue-100 text-blue-700'
+                                    ? 'bg-tint-blue text-tone-blue'
                                     : account.status === 'BREACHED'
-                                    ? 'bg-red-100 text-red-700'
-                                    : 'bg-gray-100 text-gray-700'
+                                    ? 'bg-tint-red text-tone-red'
+                                    : 'bg-surface text-muted'
                                 }`}
                               >
                                 {account.status}
                               </span>
                             </td>
-                            <td className="px-4 py-2 text-sm text-gray-500">
+                            <td className="px-4 py-2 text-sm text-muted">
                               {account._count?.trades ?? 0}
                             </td>
-                            <td className="px-4 py-2 text-sm text-gray-500">
+                            <td className="px-4 py-2 text-sm text-muted">
                               {new Date(account.createdAt).toLocaleDateString()}
                             </td>
                           </tr>
@@ -362,32 +362,32 @@ export default function AdminUserDetailPage() {
                     </table>
                   </div>
                 ) : (
-                  <p className="text-gray-500 text-center py-4">No trading accounts yet</p>
+                  <p className="text-muted text-center py-4">No trading accounts yet</p>
                 )}
               </div>
 
               {/* Recent Audit Logs */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Recent Audit Logs</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">Recent Audit Logs</h2>
                 {userDetail.recentActivity.auditLogs.length > 0 ? (
                   <div className="space-y-2">
                     {userDetail.recentActivity.auditLogs.map((log) => (
-                      <div key={log.id} className="border border-gray-200 rounded p-3">
+                      <div key={log.id} className="border border-line rounded p-3">
                         <div className="flex justify-between items-start">
                           <div>
-                            <div className="font-semibold text-gray-900">{log.action}</div>
-                            <div className="text-sm text-gray-600">
+                            <div className="font-semibold text-foreground">{log.action}</div>
+                            <div className="text-sm text-muted">
                               {log.entityType && log.entityId
                                 ? `${log.entityType}: ${log.entityId}`
                                 : 'N/A'}
                             </div>
                           </div>
-                          <div className="text-xs text-gray-500">
+                          <div className="text-xs text-muted">
                             {new Date(log.createdAt).toLocaleString()}
                           </div>
                         </div>
                         {log.metadata && (
-                          <div className="mt-2 text-xs text-gray-600 bg-gray-50 p-2 rounded">
+                          <div className="mt-2 text-xs text-muted bg-surface p-2 rounded">
                             <pre className="whitespace-pre-wrap">
                               {JSON.stringify(log.metadata, null, 2)}
                             </pre>
@@ -397,7 +397,7 @@ export default function AdminUserDetailPage() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-gray-500 text-center py-4">No audit logs yet</p>
+                  <p className="text-muted text-center py-4">No audit logs yet</p>
                 )}
               </div>
             </>

@@ -49,27 +49,27 @@ export default function ProfileSettingsPage() {
     <ProtectedRoute requireRole="USER">
       <UserLayout>
         <div className="max-w-4xl">
-          <h1 className="text-2xl font-bold text-gray-900 mb-6">Settings</h1>
+          <h1 className="text-2xl font-bold text-foreground mb-6">Settings</h1>
 
           {/* Settings Navigation */}
-          <div className="bg-white rounded-lg shadow mb-6">
-            <div className="border-b border-gray-200">
+          <div className="bg-card rounded-lg shadow mb-6">
+            <div className="border-b border-line">
               <nav className="flex -mb-px">
                 <Link
                   href="/dashboard/settings/profile"
-                  className="border-b-2 border-blue-500 py-4 px-6 text-sm font-medium text-blue-600"
+                  className="border-b-2 border-blue-500 py-4 px-6 text-sm font-medium text-tone-blue"
                 >
                   Profile
                 </Link>
                 <Link
                   href="/dashboard/settings/security"
-                  className="border-b-2 border-transparent py-4 px-6 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                  className="border-b-2 border-transparent py-4 px-6 text-sm font-medium text-muted hover:text-muted hover:border-line"
                 >
                   Security
                 </Link>
                 <Link
                   href="/dashboard/settings/notifications"
-                  className="border-b-2 border-transparent py-4 px-6 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                  className="border-b-2 border-transparent py-4 px-6 text-sm font-medium text-muted hover:text-muted hover:border-line"
                 >
                   Notifications
                 </Link>
@@ -78,28 +78,28 @@ export default function ProfileSettingsPage() {
           </div>
 
           {/* Profile Form */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Profile Information</h2>
-            <p className="text-sm text-gray-600 mb-6">
+          <div className="bg-card rounded-lg shadow p-6">
+            <h2 className="text-lg font-semibold text-foreground mb-4">Profile Information</h2>
+            <p className="text-sm text-muted mb-6">
               Update your personal information. Email address cannot be changed.
             </p>
 
             {error && (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-                <p className="text-red-800">{error}</p>
+              <div className="bg-tint-red border border-red-200 rounded-lg p-4 mb-6">
+                <p className="text-tone-red">{error}</p>
               </div>
             )}
 
             {success && (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
-                <p className="text-green-800">{success}</p>
+              <div className="bg-tint-green border border-green-200 rounded-lg p-4 mb-6">
+                <p className="text-tone-green">{success}</p>
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="firstName" className="block text-sm font-medium text-muted mb-2">
                     First Name *
                   </label>
                   <input
@@ -109,12 +109,12 @@ export default function ProfileSettingsPage() {
                     required
                     value={formData.firstName}
                     onChange={handleChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="lastName" className="block text-sm font-medium text-muted mb-2">
                     Last Name *
                   </label>
                   <input
@@ -124,13 +124,13 @@ export default function ProfileSettingsPage() {
                     required
                     value={formData.lastName}
                     onChange={handleChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="email" className="block text-sm font-medium text-muted mb-2">
                   Email Address
                 </label>
                 <input
@@ -138,13 +138,13 @@ export default function ProfileSettingsPage() {
                   id="email"
                   value={user?.email}
                   disabled
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-500 cursor-not-allowed"
+                  className="w-full px-4 py-2 border border-line rounded-lg bg-surface text-muted cursor-not-allowed"
                 />
-                <p className="text-sm text-gray-500 mt-1">Email cannot be changed</p>
+                <p className="text-sm text-muted mt-1">Email cannot be changed</p>
               </div>
 
               <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="phone" className="block text-sm font-medium text-muted mb-2">
                   Phone Number
                 </label>
                 <input
@@ -153,12 +153,12 @@ export default function ProfileSettingsPage() {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
               <div>
-                <label htmlFor="country" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="country" className="block text-sm font-medium text-muted mb-2">
                   Country
                 </label>
                 <input
@@ -167,7 +167,7 @@ export default function ProfileSettingsPage() {
                   name="country"
                   value={formData.country}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -184,38 +184,38 @@ export default function ProfileSettingsPage() {
           </div>
 
           {/* Account Information */}
-          <div className="mt-6 bg-gray-50 border border-gray-200 rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Account Information</h3>
+          <div className="mt-6 bg-surface border border-line rounded-lg p-6">
+            <h3 className="text-lg font-semibold text-foreground mb-4">Account Information</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div>
-                <span className="text-gray-600">User ID:</span>
-                <span className="ml-2 font-mono text-gray-900">{user?.id}</span>
+                <span className="text-muted">User ID:</span>
+                <span className="ml-2 font-mono text-foreground">{user?.id}</span>
               </div>
               <div>
-                <span className="text-gray-600">Role:</span>
-                <span className="ml-2 font-medium text-gray-900">{user?.role}</span>
+                <span className="text-muted">Role:</span>
+                <span className="ml-2 font-medium text-foreground">{user?.role}</span>
               </div>
               <div>
-                <span className="text-gray-600">Account Status:</span>
-                <span className={`ml-2 font-medium ${user?.isActive ? 'text-green-600' : 'text-red-600'}`}>
+                <span className="text-muted">Account Status:</span>
+                <span className={`ml-2 font-medium ${user?.isActive ? 'text-tone-green' : 'text-tone-red'}`}>
                   {user?.isActive ? 'Active' : 'Inactive'}
                 </span>
               </div>
               <div>
-                <span className="text-gray-600">Email Verified:</span>
-                <span className={`ml-2 font-medium ${user?.isEmailVerified ? 'text-green-600' : 'text-yellow-600'}`}>
+                <span className="text-muted">Email Verified:</span>
+                <span className={`ml-2 font-medium ${user?.isEmailVerified ? 'text-tone-green' : 'text-tone-yellow'}`}>
                   {user?.isEmailVerified ? 'Yes' : 'No'}
                 </span>
               </div>
               <div>
-                <span className="text-gray-600">Member Since:</span>
-                <span className="ml-2 font-medium text-gray-900">
+                <span className="text-muted">Member Since:</span>
+                <span className="ml-2 font-medium text-foreground">
                   {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A'}
                 </span>
               </div>
               <div>
-                <span className="text-gray-600">Last Updated:</span>
-                <span className="ml-2 font-medium text-gray-900">
+                <span className="text-muted">Last Updated:</span>
+                <span className="ml-2 font-medium text-foreground">
                   {user?.updatedAt ? new Date(user.updatedAt).toLocaleDateString() : 'N/A'}
                 </span>
               </div>

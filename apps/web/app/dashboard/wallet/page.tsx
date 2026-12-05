@@ -205,17 +205,17 @@ function WalletContent() {
   const getLedgerBadge = (type: string) => {
     switch (type) {
       case 'DEPOSIT':
-        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Deposit</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-tint-green text-tone-green">Deposit</span>;
       case 'TRANSFER_TO_TRADING':
-        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Transfer to Trading</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-tint-blue text-tone-blue">Transfer to Trading</span>;
       case 'TRANSFER_FROM_TRADING':
         return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-teal-800">Transfer from Trading</span>;
       case 'ADMIN_ADJUSTMENT':
-        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">Admin Adjustment</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-tint-purple text-tone-purple">Admin Adjustment</span>;
       case 'ORDER_PURCHASE':
-        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Plan Purchase</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-tint-amber text-tone-amber">Plan Purchase</span>;
       default:
-        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">{type}</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface text-muted">{type}</span>;
     }
   };
 
@@ -223,17 +223,17 @@ function WalletContent() {
     switch (status) {
       case 'SUCCESS':
       case 'COMPLETED':
-        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Success</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-tint-green text-tone-green">Success</span>;
       case 'PENDING':
-        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">Pending</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-tint-yellow text-tone-yellow">Pending</span>;
       case 'FAILED':
-        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Failed</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-tint-red text-tone-red">Failed</span>;
       case 'CANCELLED':
-        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">Cancelled</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface text-muted">Cancelled</span>;
       case 'REFUNDED':
-        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">Refunded</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-tint-purple text-tone-purple">Refunded</span>;
       default:
-        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">{status}</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface text-muted">{status}</span>;
     }
   };
 
@@ -244,8 +244,8 @@ function WalletContent() {
           {/* Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Platform Wallet</h1>
-              <p className="text-gray-500 mt-1">Manage deposits, wallet balance, and trading account funding</p>
+              <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Platform Wallet</h1>
+              <p className="text-muted mt-1">Manage deposits, wallet balance, and trading account funding</p>
             </div>
             <div className="flex gap-3">
               <button
@@ -265,10 +265,10 @@ function WalletContent() {
             <div
               className={`p-4 rounded-xl flex items-center justify-between shadow-lg border-2 ${
                 notification.type === 'success'
-                  ? 'bg-emerald-900/30 text-emerald-200 border-emerald-700/50'
+                  ? 'bg-tint-emerald text-tone-emerald border-emerald-700/50'
                   : notification.type === 'warning'
-                  ? 'bg-yellow-900/30 text-yellow-200 border-yellow-700/50'
-                  : 'bg-red-900/30 text-red-200 border-red-700/50'
+                  ? 'bg-tint-yellow text-tone-yellow border-yellow-700/50'
+                  : 'bg-tint-red text-tone-red border-red-700/50'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -292,30 +292,30 @@ function WalletContent() {
             <div className="bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 text-white p-6 rounded-2xl shadow-lg relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl transform translate-x-8 -translate-y-8" />
               <div className="relative z-10">
-                <div className="flex justify-between items-center text-blue-200 text-sm font-medium">
+                <div className="flex justify-between items-center text-blue-100 text-sm font-medium">
                   <span>Available Wallet Balance</span>
-                  <span className="px-2 py-0.5 rounded bg-blue-800/60 text-xs text-blue-200 font-mono">
+                  <span className="px-2 py-0.5 rounded bg-blue-800/60 text-xs text-blue-100 font-mono">
                     {wallet?.currency || 'USD'}
                   </span>
                 </div>
                 <div className="text-4xl font-black mt-3 tracking-tight">
                   {loading ? '...' : formatCurrency(wallet?.balance || '0.00')}
                 </div>
-                <p className="text-blue-300 text-xs mt-3 flex items-center gap-1.5">
+                <p className="text-blue-100 text-xs mt-3 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Verified Platform Balance
                 </p>
               </div>
             </div>
 
             {/* Trading Accounts Summary */}
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+            <div className="bg-card p-6 rounded-2xl shadow-sm border border-line flex flex-col justify-between">
               <div>
-                <span className="text-xs uppercase font-bold tracking-wider text-gray-400">Linked Trading Accounts</span>
-                <div className="text-3xl font-extrabold text-gray-900 mt-2">
+                <span className="text-xs uppercase font-bold tracking-wider text-muted">Linked Trading Accounts</span>
+                <div className="text-3xl font-extrabold text-foreground mt-2">
                   {accounts.filter((a) => a.status === 'ACTIVE').length}{' '}
-                  <span className="text-sm font-normal text-gray-500">Active</span>
+                  <span className="text-sm font-normal text-muted">Active</span>
                 </div>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-muted mt-1">
                   Total Platform Equity: {formatCurrency(accounts.reduce((acc, a) => acc + parseFloat(a.equity || '0'), 0))}
                 </p>
               </div>
@@ -324,47 +324,47 @@ function WalletContent() {
                   setTransferType('TO_TRADING');
                   setShowTransferModal(true);
                 }}
-                className="text-xs text-indigo-600 font-semibold hover:text-indigo-800 flex items-center gap-1 mt-4"
+                className="text-xs text-tone-indigo font-semibold hover:text-tone-indigo flex items-center gap-1 mt-4"
               >
                 Transfer funds to account &rarr;
               </button>
             </div>
 
             {/* Security & Isolation Card */}
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+            <div className="bg-card p-6 rounded-2xl shadow-sm border border-line flex flex-col justify-between">
               <div>
-                <span className="text-xs uppercase font-bold tracking-wider text-gray-400">Fund Isolation & Safety</span>
-                <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+                <span className="text-xs uppercase font-bold tracking-wider text-muted">Fund Isolation & Safety</span>
+                <p className="text-xs text-muted mt-2 leading-relaxed">
                   Platform deposits are held in your isolated user wallet. Deposits fund trading accounts explicitly through
                   authorized atomic transfers to protect challenge risk parameters and trading isolation.
                 </p>
               </div>
-              <div className="text-xs text-emerald-600 font-medium flex items-center gap-1.5 mt-2">
+              <div className="text-xs text-tone-emerald font-medium flex items-center gap-1.5 mt-2">
                 <span>🛡️</span> Decimal-Safe Atomic Ledger Enforced
               </div>
             </div>
           </div>
 
           {/* Deposit Funds Section */}
-          <div className="bg-gradient-to-br from-slate-900 to-slate-950 rounded-2xl shadow-xl border border-slate-800 p-6 sm:p-8">
+          <div className="bg-gradient-to-br from-surface to-surface rounded-2xl shadow-xl border border-line p-6 sm:p-8">
             <div className="max-w-3xl mx-auto">
               <div className="flex items-start justify-between mb-6">
                 <div>
-                  <h2 className="text-2xl font-bold text-white">Deposit Funds to Wallet</h2>
-                  <p className="text-sm text-slate-400 mt-1">
+                  <h2 className="text-2xl font-bold text-ink">Deposit Funds to Wallet</h2>
+                  <p className="text-sm text-muted mt-1">
                     Choose an amount to deposit. Funds are credited instantly to your platform wallet after payment confirmation.
                   </p>
                 </div>
                 <div className="text-right">
-                  <div className="text-xs text-slate-500 uppercase tracking-wide">Current Balance</div>
-                  <div className="text-2xl font-bold text-emerald-400 mt-1">
+                  <div className="text-xs text-muted uppercase tracking-wide">Current Balance</div>
+                  <div className="text-2xl font-bold text-tone-emerald mt-1">
                     {loading ? '...' : formatCurrency(wallet?.balance || '0.00')}
                   </div>
                 </div>
               </div>
 
               {depositError && (
-                <div className="mb-6 p-4 bg-red-900/30 border border-red-700/50 text-red-300 text-sm rounded-xl flex items-start gap-3">
+                <div className="mb-6 p-4 bg-tint-red border border-red-700/50 text-tone-red text-sm rounded-xl flex items-start gap-3">
                   <span className="text-lg">⚠️</span>
                   <div className="flex-1">
                     <div className="font-semibold mb-1">Deposit Error</div>
@@ -372,7 +372,7 @@ function WalletContent() {
                   </div>
                   <button 
                     onClick={() => setDepositError('')}
-                    className="text-red-400 hover:text-red-200 font-bold"
+                    className="text-tone-red hover:text-tone-red font-bold"
                   >
                     ✕
                   </button>
@@ -382,7 +382,7 @@ function WalletContent() {
               <form onSubmit={handleDeposit} className="space-y-6">
                 {/* Preset Amount Buttons */}
                 <div>
-                  <label className="block text-sm font-bold text-slate-200 mb-3">
+                  <label className="block text-sm font-bold text-muted mb-3">
                     Select Amount (USD)
                   </label>
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
@@ -395,7 +395,7 @@ function WalletContent() {
                         className={`py-3 px-4 rounded-xl text-sm font-bold border-2 transition-all ${
                           depositAmount === amt
                             ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-500/30 scale-105'
-                            : 'bg-slate-800/50 text-slate-300 border-slate-700 hover:bg-slate-700/50 hover:border-indigo-500/50'
+                            : 'bg-card/50 text-muted border-line hover:bg-raised/50 hover:border-indigo-500/50'
                         } disabled:opacity-50 disabled:cursor-not-allowed`}
                       >
                         ${parseInt(amt)}
@@ -406,12 +406,12 @@ function WalletContent() {
 
                 {/* Custom Amount Input */}
                 <div>
-                  <label className="block text-sm font-bold text-slate-200 mb-2">
+                  <label className="block text-sm font-bold text-muted mb-2">
                     Custom Amount
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <span className="text-slate-400 font-bold text-lg">$</span>
+                      <span className="text-muted font-bold text-lg">$</span>
                     </div>
                     <input
                       type="number"
@@ -422,11 +422,11 @@ function WalletContent() {
                       onChange={(e) => setDepositAmount(e.target.value)}
                       placeholder="0.00"
                       disabled={depositLoading}
-                      className="pl-10 pr-4 block w-full rounded-xl border-2 border-slate-700 bg-slate-800/50 text-white text-xl font-bold py-3.5 placeholder:text-slate-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="pl-10 pr-4 block w-full rounded-xl border-2 border-line bg-card/50 text-ink text-xl font-bold py-3.5 placeholder:text-muted focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                       required
                     />
                   </div>
-                  <p className="text-xs text-slate-500 mt-2">
+                  <p className="text-xs text-muted mt-2">
                     Min: $5.00 · Max: $50,000.00
                   </p>
                 </div>
@@ -434,14 +434,14 @@ function WalletContent() {
                 {/* Currency and Provider Selection */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-bold text-slate-200 mb-2">
+                    <label className="block text-sm font-bold text-muted mb-2">
                       Currency
                     </label>
                     <select
                       value={depositCurrency}
                       onChange={(e) => setDepositCurrency(e.target.value)}
                       disabled={depositLoading}
-                      className="block w-full rounded-xl border-2 border-slate-700 bg-slate-800/50 text-white py-3 px-4 text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="block w-full rounded-xl border-2 border-line bg-card/50 text-ink py-3 px-4 text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <option value="USD">🇺🇸 USD - US Dollar</option>
                       <option value="EUR">🇪🇺 EUR - Euro</option>
@@ -450,14 +450,14 @@ function WalletContent() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-bold text-slate-200 mb-2">
+                    <label className="block text-sm font-bold text-muted mb-2">
                       Payment Method
                     </label>
                     <select
                       value={depositProvider}
                       onChange={(e) => setDepositProvider(e.target.value)}
                       disabled={depositLoading}
-                      className="block w-full rounded-xl border-2 border-slate-700 bg-slate-800/50 text-white py-3 px-4 text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="block w-full rounded-xl border-2 border-line bg-card/50 text-ink py-3 px-4 text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <option value="SIMULATION">💳 Test Simulation (Instant)</option>
                       <option value="STRIPE">💎 Stripe (Credit/Debit Card)</option>
@@ -467,12 +467,12 @@ function WalletContent() {
 
                 {/* Provider Information */}
                 {depositProvider === 'SIMULATION' && (
-                  <div className="p-4 bg-blue-900/20 border border-blue-700/30 rounded-xl">
+                  <div className="p-4 bg-tint-blue border border-blue-700/30 rounded-xl">
                     <div className="flex items-start gap-3">
                       <span className="text-2xl">ℹ️</span>
-                      <div className="text-sm text-blue-200">
+                      <div className="text-sm text-tone-blue">
                         <div className="font-semibold mb-1">Test Simulation Mode</div>
-                        <div className="text-blue-300">
+                        <div className="text-tone-blue">
                           Instant deposit for testing. Funds are added immediately with HMAC-verified simulation transactions.
                         </div>
                       </div>
@@ -481,12 +481,12 @@ function WalletContent() {
                 )}
 
                 {depositProvider === 'STRIPE' && !stripeConfigured && (
-                  <div className="p-4 bg-yellow-900/20 border border-yellow-700/30 rounded-xl">
+                  <div className="p-4 bg-tint-yellow border border-yellow-700/30 rounded-xl">
                     <div className="flex items-start gap-3">
                       <span className="text-2xl">⚠️</span>
-                      <div className="text-sm text-yellow-200">
+                      <div className="text-sm text-tone-yellow">
                         <div className="font-semibold mb-1">Stripe Not Configured</div>
-                        <div className="text-yellow-300">
+                        <div className="text-tone-yellow">
                           Stripe payment gateway is not configured on the server. Please use Test Simulation mode or contact your administrator to configure Stripe API keys.
                         </div>
                       </div>
@@ -495,7 +495,7 @@ function WalletContent() {
                 )}
 
                 {/* Submit Button */}
-                <div className="pt-4 border-t border-slate-800">
+                <div className="pt-4 border-t border-line">
                   <button
                     type="submit"
                     disabled={depositLoading || (depositProvider === 'STRIPE' && !stripeConfigured)}
@@ -514,7 +514,7 @@ function WalletContent() {
                       </>
                     )}
                   </button>
-                  <div className="flex items-center gap-2 mt-3 text-xs text-slate-500">
+                  <div className="flex items-center gap-2 mt-3 text-xs text-muted">
                     <span>🔒</span>
                     <span>Secure 256-bit encrypted transactions. Funds credited after webhook confirmation.</span>
                   </div>
@@ -524,15 +524,15 @@ function WalletContent() {
           </div>
 
           {/* Ledger History & Transactions */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="border-b border-gray-100 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div className="bg-card rounded-2xl shadow-sm border border-line overflow-hidden">
+            <div className="border-b border-line px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div className="flex space-x-4">
                 <button
                   onClick={() => setActiveTab('transactions')}
                   className={`pb-2 text-sm font-bold border-b-2 transition-colors ${
                     activeTab === 'transactions'
-                      ? 'border-indigo-600 text-indigo-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700'
+                      ? 'border-indigo-600 text-tone-indigo'
+                      : 'border-transparent text-muted hover:text-muted'
                   }`}
                 >
                   Ledger History ({ledgers.length})
@@ -541,8 +541,8 @@ function WalletContent() {
                   onClick={() => setActiveTab('deposits')}
                   className={`pb-2 text-sm font-bold border-b-2 transition-colors ${
                     activeTab === 'deposits'
-                      ? 'border-indigo-600 text-indigo-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700'
+                      ? 'border-indigo-600 text-tone-indigo'
+                      : 'border-transparent text-muted hover:text-muted'
                   }`}
                 >
                   Deposit Orders ({payments.length})
@@ -550,7 +550,7 @@ function WalletContent() {
               </div>
               <button
                 onClick={loadWalletData}
-                className="text-xs text-gray-500 hover:text-gray-900 font-medium flex items-center gap-1"
+                className="text-xs text-muted hover:text-foreground font-medium flex items-center gap-1"
               >
                 <span>🔄</span> Refresh
               </button>
@@ -558,8 +558,8 @@ function WalletContent() {
 
             {activeTab === 'transactions' ? (
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200 text-left text-sm">
-                  <thead className="bg-gray-50 text-gray-500 font-semibold uppercase tracking-wider text-xs">
+                <table className="min-w-full divide-y divide-line text-left text-sm">
+                  <thead className="bg-surface text-muted font-semibold uppercase tracking-wider text-xs">
                     <tr>
                       <th className="px-6 py-3">Date</th>
                       <th className="px-6 py-3">Type</th>
@@ -569,32 +569,32 @@ function WalletContent() {
                       <th className="px-6 py-3">Description</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-line">
                     {ledgers.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="px-6 py-8 text-center text-gray-400">
+                        <td colSpan={6} className="px-6 py-8 text-center text-muted">
                           No transactions recorded yet. Make a deposit to fund your platform wallet.
                         </td>
                       </tr>
                     ) : (
                       ledgers.map((entry) => (
-                        <tr key={entry.id} className="hover:bg-gray-50 transition-colors">
-                          <td className="px-6 py-4 whitespace-nowrap text-xs text-gray-500">
+                        <tr key={entry.id} className="hover:bg-surface transition-colors">
+                          <td className="px-6 py-4 whitespace-nowrap text-xs text-muted">
                             {new Date(entry.createdAt).toLocaleString()}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">{getLedgerBadge(entry.type)}</td>
                           <td className="px-6 py-4 whitespace-nowrap font-bold">
-                            <span className={entry.direction === 'CREDIT' ? 'text-emerald-600' : 'text-rose-600'}>
+                            <span className={entry.direction === 'CREDIT' ? 'text-tone-emerald' : 'text-tone-rose'}>
                               {entry.direction === 'CREDIT' ? '+' : '-'}${entry.amount}
                             </span>
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-xs text-gray-600 font-mono">
+                          <td className="px-6 py-4 whitespace-nowrap text-xs text-muted font-mono">
                             ${entry.balanceBefore} &rarr; ${entry.balanceAfter}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-xs text-gray-500 font-mono">
+                          <td className="px-6 py-4 whitespace-nowrap text-xs text-muted font-mono">
                             {entry.providerReference || entry.referenceId || 'N/A'}
                           </td>
-                          <td className="px-6 py-4 text-xs text-gray-600 max-w-xs truncate">
+                          <td className="px-6 py-4 text-xs text-muted max-w-xs truncate">
                             {entry.description || '-'}
                           </td>
                         </tr>
@@ -605,8 +605,8 @@ function WalletContent() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200 text-left text-sm">
-                  <thead className="bg-gray-50 text-gray-500 font-semibold uppercase tracking-wider text-xs">
+                <table className="min-w-full divide-y divide-line text-left text-sm">
+                  <thead className="bg-surface text-muted font-semibold uppercase tracking-wider text-xs">
                     <tr>
                       <th className="px-6 py-3">Date</th>
                       <th className="px-6 py-3">Reference</th>
@@ -615,26 +615,26 @@ function WalletContent() {
                       <th className="px-6 py-3">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-line">
                     {payments.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="px-6 py-8 text-center text-gray-400">
+                        <td colSpan={5} className="px-6 py-8 text-center text-muted">
                           No deposit orders initiated yet.
                         </td>
                       </tr>
                     ) : (
                       payments.map((p) => (
-                        <tr key={p.id} className="hover:bg-gray-50 transition-colors">
-                          <td className="px-6 py-4 whitespace-nowrap text-xs text-gray-500">
+                        <tr key={p.id} className="hover:bg-surface transition-colors">
+                          <td className="px-6 py-4 whitespace-nowrap text-xs text-muted">
                             {new Date(p.createdAt).toLocaleString()}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-xs font-mono text-gray-800">
+                          <td className="px-6 py-4 whitespace-nowrap text-xs font-mono text-muted">
                             {p.reference || p.providerReference || p.id.substring(0, 8)}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-xs font-medium text-gray-700">
+                          <td className="px-6 py-4 whitespace-nowrap text-xs font-medium text-muted">
                             {p.provider}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap font-bold text-gray-900">
+                          <td className="px-6 py-4 whitespace-nowrap font-bold text-foreground">
                             ${p.amount} {p.currency}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">{getPaymentStatusBadge(p.status)}</td>
@@ -650,32 +650,32 @@ function WalletContent() {
           {/* Transfer Modal */}
           {showTransferModal && (
             <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+              <div className="bg-card rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
                 <button
                   onClick={() => setShowTransferModal(false)}
-                  className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold"
+                  className="absolute top-4 right-4 text-muted hover:text-muted font-bold"
                 >
                   ✕
                 </button>
-                <h3 className="text-lg font-bold text-gray-900">Transfer Funds</h3>
-                <p className="text-xs text-gray-500 mt-1">
+                <h3 className="text-lg font-bold text-foreground">Transfer Funds</h3>
+                <p className="text-xs text-muted mt-1">
                   Authorize atomic transfer between your user platform wallet and trading account.
                 </p>
 
                 {transferError && (
-                  <div className="mt-4 p-3 bg-red-50 text-red-700 text-xs rounded-lg border border-red-200">
+                  <div className="mt-4 p-3 bg-tint-red text-tone-red text-xs rounded-lg border border-red-200">
                     {transferError}
                   </div>
                 )}
                 {transferSuccess && (
-                  <div className="mt-4 p-3 bg-green-50 text-green-700 text-xs rounded-lg border border-green-200">
+                  <div className="mt-4 p-3 bg-tint-green text-tone-green text-xs rounded-lg border border-green-200">
                     {transferSuccess}
                   </div>
                 )}
 
                 <form onSubmit={handleTransfer} className="mt-5 space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase">Transfer Direction</label>
+                    <label className="block text-xs font-bold text-muted uppercase">Transfer Direction</label>
                     <div className="grid grid-cols-2 gap-2 mt-1">
                       <button
                         type="button"
@@ -683,7 +683,7 @@ function WalletContent() {
                         className={`py-2 px-3 rounded-lg text-xs font-bold border ${
                           transferType === 'TO_TRADING'
                             ? 'bg-indigo-600 text-white border-indigo-600'
-                            : 'bg-gray-50 text-gray-700 border-gray-200'
+                            : 'bg-surface text-muted border-line'
                         }`}
                       >
                         Wallet &rarr; Trading Account
@@ -694,7 +694,7 @@ function WalletContent() {
                         className={`py-2 px-3 rounded-lg text-xs font-bold border ${
                           transferType === 'FROM_TRADING'
                             ? 'bg-indigo-600 text-white border-indigo-600'
-                            : 'bg-gray-50 text-gray-700 border-gray-200'
+                            : 'bg-surface text-muted border-line'
                         }`}
                       >
                         Trading Account &rarr; Wallet
@@ -703,11 +703,11 @@ function WalletContent() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase">Target Trading Account</label>
+                    <label className="block text-xs font-bold text-muted uppercase">Target Trading Account</label>
                     <select
                       value={selectedAccountId}
                       onChange={(e) => setSelectedAccountId(e.target.value)}
-                      className="mt-1 block w-full rounded-lg border-gray-300 py-2 px-3 text-sm border focus:ring-indigo-500 focus:border-indigo-500"
+                      className="mt-1 block w-full rounded-lg border-line py-2 px-3 text-sm border focus:ring-indigo-500 focus:border-indigo-500"
                       required
                     >
                       {accounts.length === 0 ? (
@@ -724,8 +724,8 @@ function WalletContent() {
 
                   <div>
                     <div className="flex justify-between items-center text-xs">
-                      <label className="font-bold text-gray-700 uppercase">Amount ($)</label>
-                      <span className="text-gray-500">
+                      <label className="font-bold text-muted uppercase">Amount ($)</label>
+                      <span className="text-muted">
                         {transferType === 'TO_TRADING'
                           ? `Available Wallet: $${wallet?.balance || '0.00'}`
                           : `Selected Account: $${
@@ -738,7 +738,7 @@ function WalletContent() {
                       value={transferAmount}
                       onChange={(e) => setTransferAmount(e.target.value)}
                       placeholder="0.00"
-                      className="mt-1 block w-full rounded-lg border-gray-300 py-2 px-3 text-base font-bold border focus:ring-indigo-500 focus:border-indigo-500"
+                      className="mt-1 block w-full rounded-lg border-line py-2 px-3 text-base font-bold border focus:ring-indigo-500 focus:border-indigo-500"
                       required
                     />
                   </div>
@@ -764,7 +764,7 @@ function WalletContent() {
 
 export default function WalletPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-gray-50 flex items-center justify-center text-gray-500">Loading wallet...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-surface flex items-center justify-center text-muted">Loading wallet...</div>}>
       <WalletContent />
     </Suspense>
   );

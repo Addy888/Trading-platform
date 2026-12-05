@@ -111,13 +111,13 @@ export default function ChallengePlansPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'ACTIVE':
-        return 'bg-green-100 text-green-800';
+        return 'bg-tint-green text-tone-green';
       case 'INACTIVE':
-        return 'bg-red-100 text-red-800';
+        return 'bg-tint-red text-tone-red';
       case 'DRAFT':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-tint-yellow text-tone-yellow';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-surface text-muted';
     }
   };
 
@@ -126,7 +126,7 @@ export default function ChallengePlansPage() {
       <AdminLayout>
         <div>
           <div className="flex justify-between items-center mb-6">
-            <h1 className="text-2xl font-bold text-gray-900">Challenge Plans</h1>
+            <h1 className="text-2xl font-bold text-foreground">Challenge Plans</h1>
             <button
               onClick={handleCreate}
               className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
@@ -136,19 +136,19 @@ export default function ChallengePlansPage() {
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-              <p className="text-red-800">{error}</p>
-              <button onClick={() => setError('')} className="text-red-600 text-sm underline mt-2">
+            <div className="bg-tint-red border border-red-200 rounded-lg p-4 mb-6">
+              <p className="text-tone-red">{error}</p>
+              <button onClick={() => setError('')} className="text-tone-red text-sm underline mt-2">
                 Dismiss
               </button>
             </div>
           )}
 
           {loading ? (
-            <div className="text-center py-12 text-gray-600">Loading...</div>
+            <div className="text-center py-12 text-muted">Loading...</div>
           ) : plans.length === 0 ? (
-            <div className="bg-white rounded-lg shadow p-12 text-center">
-              <p className="text-gray-600 mb-4">No challenge plans yet</p>
+            <div className="bg-card rounded-lg shadow p-12 text-center">
+              <p className="text-muted mb-4">No challenge plans yet</p>
               <button
                 onClick={handleCreate}
                 className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
@@ -159,39 +159,39 @@ export default function ChallengePlansPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {plans.map((plan) => (
-                <div key={plan.id} className="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div key={plan.id} className="bg-card rounded-lg shadow-lg overflow-hidden">
                   <div className="p-6">
                     <div className="flex justify-between items-start mb-4">
-                      <h3 className="text-lg font-semibold text-gray-900">{plan.name}</h3>
+                      <h3 className="text-lg font-semibold text-foreground">{plan.name}</h3>
                       <span className={`px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(plan.status)}`}>
                         {plan.status}
                       </span>
                     </div>
 
                     {plan.description && (
-                      <p className="text-sm text-gray-600 mb-4">{plan.description}</p>
+                      <p className="text-sm text-muted mb-4">{plan.description}</p>
                     )}
 
                     <div className="space-y-2 mb-4">
                       <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Account Size:</span>
-                        <span className="font-semibold text-gray-900">
+                        <span className="text-muted">Account Size:</span>
+                        <span className="font-semibold text-foreground">
                           {plan.currency} {parseFloat(plan.accountSize).toLocaleString()}
                         </span>
                       </div>
                       <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Price:</span>
-                        <span className="font-semibold text-green-600">
+                        <span className="text-muted">Price:</span>
+                        <span className="font-semibold text-tone-green">
                           {plan.currency} {parseFloat(plan.price).toLocaleString()}
                         </span>
                       </div>
                     </div>
 
                     <div className="border-t pt-4 mb-4">
-                      <div className="text-xs font-medium text-gray-700 mb-2">Rule Set: {plan.ruleSet.name}</div>
+                      <div className="text-xs font-medium text-muted mb-2">Rule Set: {plan.ruleSet.name}</div>
                       <div className="space-y-1">
                         {plan.ruleSet.ruleSetRules.map((rsr) => (
-                          <div key={rsr.id} className="text-xs text-gray-600 flex items-center">
+                          <div key={rsr.id} className="text-xs text-muted flex items-center">
                             <span className="mr-1">•</span>
                             <span>{rsr.rule.name}: {rsr.rule.value}{rsr.rule.isPercentage ? '%' : ''}</span>
                           </div>
@@ -202,7 +202,7 @@ export default function ChallengePlansPage() {
                     <div className="flex justify-between items-center space-x-2 pt-4 border-t">
                       <button
                         onClick={() => handleEdit(plan)}
-                        className="text-sm text-blue-600 hover:text-blue-900"
+                        className="text-sm text-tone-blue hover:text-tone-blue"
                       >
                         Edit
                       </button>
@@ -211,7 +211,7 @@ export default function ChallengePlansPage() {
                         {plan.status !== 'ACTIVE' && (
                           <button
                             onClick={() => handleUpdateStatus(plan, 'ACTIVE')}
-                            className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded hover:bg-green-200"
+                            className="text-xs px-2 py-1 bg-tint-green text-tone-green rounded hover:bg-tint-green"
                           >
                             Activate
                           </button>
@@ -219,7 +219,7 @@ export default function ChallengePlansPage() {
                         {plan.status !== 'INACTIVE' && (
                           <button
                             onClick={() => handleUpdateStatus(plan, 'INACTIVE')}
-                            className="text-xs px-2 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200"
+                            className="text-xs px-2 py-1 bg-tint-red text-tone-red rounded hover:bg-tint-red"
                           >
                             Deactivate
                           </button>
@@ -227,7 +227,7 @@ export default function ChallengePlansPage() {
                         {plan.status !== 'DRAFT' && (
                           <button
                             onClick={() => handleUpdateStatus(plan, 'DRAFT')}
-                            className="text-xs px-2 py-1 bg-yellow-100 text-yellow-700 rounded hover:bg-yellow-200"
+                            className="text-xs px-2 py-1 bg-tint-yellow text-tone-yellow rounded hover:bg-tint-yellow"
                           >
                             Draft
                           </button>
@@ -241,39 +241,39 @@ export default function ChallengePlansPage() {
           )}
 
           {showModal && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 overflow-y-auto">
-              <div className="bg-white rounded-lg p-6 w-full max-w-md my-8">
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 overflow-y-auto">
+              <div className="bg-card rounded-lg p-6 w-full max-w-md my-8">
                 <h2 className="text-xl font-bold mb-4">
                   {editingPlan ? 'Edit Challenge Plan' : 'Create Challenge Plan'}
                 </h2>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Name
                     </label>
                     <input
                       type="text"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                      className="w-full px-3 py-2 border border-line rounded-lg"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Description
                     </label>
                     <textarea
                       value={formData.description}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                      className="w-full px-3 py-2 border border-line rounded-lg"
                       rows={3}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Account Size
                     </label>
                     <input
@@ -281,13 +281,13 @@ export default function ChallengePlansPage() {
                       step="0.01"
                       value={formData.accountSize}
                       onChange={(e) => setFormData({ ...formData, accountSize: parseFloat(e.target.value) })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                      className="w-full px-3 py-2 border border-line rounded-lg"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Price
                     </label>
                     <input
@@ -295,32 +295,32 @@ export default function ChallengePlansPage() {
                       step="0.01"
                       value={formData.price}
                       onChange={(e) => setFormData({ ...formData, price: parseFloat(e.target.value) })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                      className="w-full px-3 py-2 border border-line rounded-lg"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Currency
                     </label>
                     <input
                       type="text"
                       value={formData.currency}
                       onChange={(e) => setFormData({ ...formData, currency: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                      className="w-full px-3 py-2 border border-line rounded-lg"
                       placeholder="USD"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Rule Set
                     </label>
                     <select
                       value={formData.ruleSetId}
                       onChange={(e) => setFormData({ ...formData, ruleSetId: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                      className="w-full px-3 py-2 border border-line rounded-lg"
                       required
                     >
                       <option value="">-- Select a rule set --</option>
@@ -336,7 +336,7 @@ export default function ChallengePlansPage() {
                     <button
                       type="button"
                       onClick={() => setShowModal(false)}
-                      className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+                      className="px-4 py-2 border border-line rounded-lg hover:bg-surface"
                     >
                       Cancel
                     </button>

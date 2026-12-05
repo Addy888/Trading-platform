@@ -87,59 +87,59 @@ export default function ManagerSettingsPage() {
       <div className="p-6 max-w-2xl">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Settings</h1>
-          <p className="text-slate-400">Manage your account settings and preferences</p>
+          <h1 className="text-3xl font-bold text-ink mb-2">Settings</h1>
+          <p className="text-muted">Manage your account settings and preferences</p>
         </div>
 
         {/* Profile Section */}
-        <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 mb-6">
-          <h2 className="text-xl font-semibold text-white mb-4">Profile Information</h2>
+        <div className="bg-card border border-line rounded-lg p-6 mb-6">
+          <h2 className="text-xl font-semibold text-ink mb-4">Profile Information</h2>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm text-slate-400 mb-1">Email</label>
-              <p className="text-white font-medium">{user.email}</p>
+              <label className="block text-sm text-muted mb-1">Email</label>
+              <p className="text-ink font-medium">{user.email}</p>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm text-slate-400 mb-1">First Name</label>
-                <p className="text-white font-medium">{user.firstName}</p>
+                <label className="block text-sm text-muted mb-1">First Name</label>
+                <p className="text-ink font-medium">{user.firstName}</p>
               </div>
               <div>
-                <label className="block text-sm text-slate-400 mb-1">Last Name</label>
-                <p className="text-white font-medium">{user.lastName}</p>
+                <label className="block text-sm text-muted mb-1">Last Name</label>
+                <p className="text-ink font-medium">{user.lastName}</p>
               </div>
             </div>
             {user.phone && (
               <div>
-                <label className="block text-sm text-slate-400 mb-1">Phone</label>
-                <p className="text-white font-medium">{user.phone}</p>
+                <label className="block text-sm text-muted mb-1">Phone</label>
+                <p className="text-ink font-medium">{user.phone}</p>
               </div>
             )}
           </div>
         </div>
 
         {/* Change Password Section */}
-        <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
-          <h2 className="text-xl font-semibold text-white mb-4">Change Password</h2>
+        <div className="bg-card border border-line rounded-lg p-6">
+          <h2 className="text-xl font-semibold text-ink mb-4">Change Password</h2>
 
           {error && (
             <div className="mb-4 p-3 bg-red-500/10 border border-red-500/50 rounded flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-              <p className="text-sm text-red-500">{error}</p>
+              <AlertCircle className="w-5 h-5 text-tone-red flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-tone-red">{error}</p>
             </div>
           )}
 
           {success && (
             <div className="mb-4 p-3 bg-green-500/10 border border-green-500/50 rounded flex items-start gap-3">
-              <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-              <p className="text-sm text-green-500">{success}</p>
+              <CheckCircle className="w-5 h-5 text-tone-green flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-tone-green">{success}</p>
             </div>
           )}
 
           <form onSubmit={handlePasswordChange} className="space-y-4">
             {/* Current Password */}
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">
+              <label className="block text-sm font-medium text-muted mb-2">
                 Current Password
               </label>
               <input
@@ -147,14 +147,14 @@ export default function ManagerSettingsPage() {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Enter your current password"
-                className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-blue-500"
                 required
               />
             </div>
 
             {/* New Password */}
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">
+              <label className="block text-sm font-medium text-muted mb-2">
                 New Password
               </label>
               <input
@@ -162,17 +162,17 @@ export default function ManagerSettingsPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Enter new password"
-                className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-blue-500"
                 required
               />
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-muted mt-1">
                 Password must be at least 8 characters
               </p>
             </div>
 
             {/* Confirm Password */}
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">
+              <label className="block text-sm font-medium text-muted mb-2">
                 Confirm Password
               </label>
               <input
@@ -180,7 +180,7 @@ export default function ManagerSettingsPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm new password"
-                className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-blue-500"
                 required
               />
             </div>

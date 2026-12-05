@@ -20,10 +20,10 @@ export function NotificationItem({ notification, onClick }: NotificationItemProp
   };
 
   const priorityStyles = {
-    LOW: 'text-gray-500',
-    NORMAL: 'text-blue-500',
-    HIGH: 'text-orange-500',
-    CRITICAL: 'text-red-500',
+    LOW: 'text-muted',
+    NORMAL: 'text-tone-blue',
+    HIGH: 'text-tone-orange',
+    CRITICAL: 'text-tone-red',
   };
 
   const priorityIcons = {
@@ -36,8 +36,8 @@ export function NotificationItem({ notification, onClick }: NotificationItemProp
   return (
     <div
       onClick={handleClick}
-      className={`px-4 py-3 hover:bg-gray-50 cursor-pointer transition-colors ${
-        !notification.isRead ? 'bg-blue-50' : ''
+      className={`px-4 py-3 hover:bg-surface cursor-pointer transition-colors ${
+        !notification.isRead ? 'bg-tint-blue' : ''
       }`}
     >
       <div className="flex items-start space-x-3">
@@ -51,17 +51,17 @@ export function NotificationItem({ notification, onClick }: NotificationItemProp
         {/* Content */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between">
-            <p className={`text-sm font-medium text-gray-900 ${!notification.isRead ? 'font-semibold' : ''}`}>
+            <p className={`text-sm font-medium text-foreground ${!notification.isRead ? 'font-semibold' : ''}`}>
               {notification.title}
             </p>
             {!notification.isRead && (
               <span className="flex-shrink-0 w-2 h-2 bg-blue-600 rounded-full"></span>
             )}
           </div>
-          <p className="mt-1 text-sm text-gray-600 line-clamp-2">
+          <p className="mt-1 text-sm text-muted line-clamp-2">
             {notification.message}
           </p>
-          <p className="mt-1 text-xs text-gray-400">
+          <p className="mt-1 text-xs text-muted">
             {formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true })}
           </p>
         </div>

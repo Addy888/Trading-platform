@@ -51,13 +51,13 @@ export default function AnalyticsPage() {
         <div className="space-y-6">
           <div className="flex justify-between items-start">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Analytics</h1>
-              <p className="text-gray-600 mt-1">Platform performance and insights</p>
+              <h1 className="text-3xl font-bold text-foreground">Analytics</h1>
+              <p className="text-muted mt-1">Platform performance and insights</p>
             </div>
             <select
               value={timeRange}
               onChange={(e) => setTimeRange(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="px-4 py-2 border border-line rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
               <option value="1d">Today</option>
               <option value="7d">Last 7 Days</option>
@@ -68,11 +68,11 @@ export default function AnalyticsPage() {
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-              <p className="text-red-800">{error}</p>
+            <div className="bg-tint-red border border-red-200 rounded-lg p-4">
+              <p className="text-tone-red">{error}</p>
               <button
                 onClick={fetchAnalytics}
-                className="mt-2 text-red-700 underline text-sm"
+                className="mt-2 text-tone-red underline text-sm"
               >
                 Retry
               </button>
@@ -80,42 +80,42 @@ export default function AnalyticsPage() {
           )}
 
           {loading ? (
-            <div className="text-center py-12 text-gray-600">Loading analytics...</div>
+            <div className="text-center py-12 text-muted">Loading analytics...</div>
           ) : analytics ? (
             <>
               {/* User Metrics */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">User Metrics</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">User Metrics</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Total Users</div>
-                    <div className="text-2xl font-bold text-gray-900">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Total Users</div>
+                    <div className="text-2xl font-bold text-foreground">
                       {analytics.users?.total || 0}
                     </div>
                     {analytics.users?.growth !== undefined && (
                       <div
-                        className={`text-xs mt-1 ${analytics.users.growth >= 0 ? 'text-green-600' : 'text-red-600'}`}
+                        className={`text-xs mt-1 ${analytics.users.growth >= 0 ? 'text-tone-green' : 'text-tone-red'}`}
                       >
                         {analytics.users.growth >= 0 ? '↑' : '↓'}{' '}
                         {Math.abs(analytics.users.growth)} from previous period
                       </div>
                     )}
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Active Users</div>
-                    <div className="text-2xl font-bold text-green-600">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Active Users</div>
+                    <div className="text-2xl font-bold text-tone-green">
                       {analytics.users?.active || 0}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">New Registrations</div>
-                    <div className="text-2xl font-bold text-blue-600">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">New Registrations</div>
+                    <div className="text-2xl font-bold text-tone-blue">
                       {analytics.users?.newRegistrations || 0}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">User Retention</div>
-                    <div className="text-2xl font-bold text-purple-600">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">User Retention</div>
+                    <div className="text-2xl font-bold text-tone-purple">
                       {analytics.users?.retention ? formatPercentage(analytics.users.retention) : 'N/A'}
                     </div>
                   </div>
@@ -123,38 +123,38 @@ export default function AnalyticsPage() {
               </div>
 
               {/* Revenue Metrics */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Revenue Metrics</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">Revenue Metrics</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                    <div className="text-sm text-green-700 font-medium mb-1">Total Revenue</div>
-                    <div className="text-2xl font-bold text-gray-900">
+                  <div className="bg-tint-green border border-green-200 rounded-lg p-4">
+                    <div className="text-sm text-tone-green font-medium mb-1">Total Revenue</div>
+                    <div className="text-2xl font-bold text-foreground">
                       {formatCurrency(analytics.revenue?.total || 0)}
                     </div>
                     {analytics.revenue?.growth !== undefined && (
                       <div
-                        className={`text-xs mt-1 ${analytics.revenue.growth >= 0 ? 'text-green-600' : 'text-red-600'}`}
+                        className={`text-xs mt-1 ${analytics.revenue.growth >= 0 ? 'text-tone-green' : 'text-tone-red'}`}
                       >
                         {analytics.revenue.growth >= 0 ? '↑' : '↓'}{' '}
                         {formatPercentage(Math.abs(analytics.revenue.growth))}
                       </div>
                     )}
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Average Order Value</div>
-                    <div className="text-2xl font-bold text-gray-900">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Average Order Value</div>
+                    <div className="text-2xl font-bold text-foreground">
                       {formatCurrency(analytics.revenue?.averageOrderValue || 0)}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Paid Orders</div>
-                    <div className="text-2xl font-bold text-gray-900">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Paid Orders</div>
+                    <div className="text-2xl font-bold text-foreground">
                       {analytics.revenue?.paidOrders || 0}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Pending Revenue</div>
-                    <div className="text-2xl font-bold text-yellow-600">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Pending Revenue</div>
+                    <div className="text-2xl font-bold text-tone-yellow">
                       {formatCurrency(analytics.revenue?.pending || 0)}
                     </div>
                   </div>
@@ -162,36 +162,36 @@ export default function AnalyticsPage() {
               </div>
 
               {/* Trading Account Metrics */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Trading Account Metrics</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">Trading Account Metrics</h2>
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Total Accounts</div>
-                    <div className="text-2xl font-bold text-gray-900">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Total Accounts</div>
+                    <div className="text-2xl font-bold text-foreground">
                       {analytics.accounts?.total || 0}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Active</div>
-                    <div className="text-2xl font-bold text-green-600">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Active</div>
+                    <div className="text-2xl font-bold text-tone-green">
                       {analytics.accounts?.active || 0}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Passed</div>
-                    <div className="text-2xl font-bold text-blue-600">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Passed</div>
+                    <div className="text-2xl font-bold text-tone-blue">
                       {analytics.accounts?.passed || 0}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Breached</div>
-                    <div className="text-2xl font-bold text-red-600">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Breached</div>
+                    <div className="text-2xl font-bold text-tone-red">
                       {analytics.accounts?.breached || 0}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Pass Rate</div>
-                    <div className="text-2xl font-bold text-purple-600">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Pass Rate</div>
+                    <div className="text-2xl font-bold text-tone-purple">
                       {analytics.accounts?.passRate ? formatPercentage(analytics.accounts.passRate) : 'N/A'}
                     </div>
                   </div>
@@ -199,55 +199,55 @@ export default function AnalyticsPage() {
               </div>
 
               {/* Trading Activity */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Trading Activity</h2>
+              <div className="bg-card rounded-lg shadow p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4">Trading Activity</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Total Trades</div>
-                    <div className="text-2xl font-bold text-gray-900">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Total Trades</div>
+                    <div className="text-2xl font-bold text-foreground">
                       {analytics.trading?.totalTrades || 0}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Open Positions</div>
-                    <div className="text-2xl font-bold text-blue-600">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Open Positions</div>
+                    <div className="text-2xl font-bold text-tone-blue">
                       {analytics.trading?.openPositions || 0}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Closed Trades</div>
-                    <div className="text-2xl font-bold text-gray-600">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Closed Trades</div>
+                    <div className="text-2xl font-bold text-muted">
                       {analytics.trading?.closedTrades || 0}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Winning Rate</div>
-                    <div className="text-2xl font-bold text-green-600">
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Winning Rate</div>
+                    <div className="text-2xl font-bold text-tone-green">
                       {analytics.trading?.winRate ? formatPercentage(analytics.trading.winRate) : 'N/A'}
                     </div>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                    <div className="text-sm text-green-700 font-medium mb-1">Realized P&L</div>
+                  <div className="bg-tint-green border border-green-200 rounded-lg p-4">
+                    <div className="text-sm text-tone-green font-medium mb-1">Realized P&L</div>
                     <div
-                      className={`text-2xl font-bold ${parseFloat(analytics.trading?.realizedPnl || '0') >= 0 ? 'text-green-600' : 'text-red-600'}`}
+                      className={`text-2xl font-bold ${parseFloat(analytics.trading?.realizedPnl || '0') >= 0 ? 'text-tone-green' : 'text-tone-red'}`}
                     >
                       {formatCurrency(analytics.trading?.realizedPnl || 0)}
                     </div>
                   </div>
-                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                    <div className="text-sm text-blue-700 font-medium mb-1">Unrealized P&L</div>
+                  <div className="bg-tint-blue border border-blue-200 rounded-lg p-4">
+                    <div className="text-sm text-tone-blue font-medium mb-1">Unrealized P&L</div>
                     <div
-                      className={`text-2xl font-bold ${parseFloat(analytics.trading?.unrealizedPnl || '0') >= 0 ? 'text-green-600' : 'text-red-600'}`}
+                      className={`text-2xl font-bold ${parseFloat(analytics.trading?.unrealizedPnl || '0') >= 0 ? 'text-tone-green' : 'text-tone-red'}`}
                     >
                       {formatCurrency(analytics.trading?.unrealizedPnl || 0)}
                     </div>
                   </div>
-                  <div className="border border-gray-200 rounded-lg p-4">
-                    <div className="text-sm text-gray-600 mb-1">Total P&L</div>
+                  <div className="border border-line rounded-lg p-4">
+                    <div className="text-sm text-muted mb-1">Total P&L</div>
                     <div
-                      className={`text-2xl font-bold ${parseFloat(analytics.trading?.totalPnl || '0') >= 0 ? 'text-green-600' : 'text-red-600'}`}
+                      className={`text-2xl font-bold ${parseFloat(analytics.trading?.totalPnl || '0') >= 0 ? 'text-tone-green' : 'text-tone-red'}`}
                     >
                       {formatCurrency(analytics.trading?.totalPnl || 0)}
                     </div>
@@ -257,30 +257,30 @@ export default function AnalyticsPage() {
 
               {/* Payout Metrics */}
               {analytics.payouts && (
-                <div className="bg-white rounded-lg shadow p-6">
-                  <h2 className="text-xl font-bold text-gray-900 mb-4">Payout Metrics</h2>
+                <div className="bg-card rounded-lg shadow p-6">
+                  <h2 className="text-xl font-bold text-foreground mb-4">Payout Metrics</h2>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="border border-gray-200 rounded-lg p-4">
-                      <div className="text-sm text-gray-600 mb-1">Total Payouts</div>
-                      <div className="text-2xl font-bold text-gray-900">
+                    <div className="border border-line rounded-lg p-4">
+                      <div className="text-sm text-muted mb-1">Total Payouts</div>
+                      <div className="text-2xl font-bold text-foreground">
                         {analytics.payouts.total || 0}
                       </div>
                     </div>
-                    <div className="border border-gray-200 rounded-lg p-4">
-                      <div className="text-sm text-gray-600 mb-1">Pending</div>
-                      <div className="text-2xl font-bold text-yellow-600">
+                    <div className="border border-line rounded-lg p-4">
+                      <div className="text-sm text-muted mb-1">Pending</div>
+                      <div className="text-2xl font-bold text-tone-yellow">
                         {analytics.payouts.pending || 0}
                       </div>
                     </div>
-                    <div className="border border-gray-200 rounded-lg p-4">
-                      <div className="text-sm text-gray-600 mb-1">Completed</div>
-                      <div className="text-2xl font-bold text-green-600">
+                    <div className="border border-line rounded-lg p-4">
+                      <div className="text-sm text-muted mb-1">Completed</div>
+                      <div className="text-2xl font-bold text-tone-green">
                         {analytics.payouts.completed || 0}
                       </div>
                     </div>
-                    <div className="border border-gray-200 rounded-lg p-4">
-                      <div className="text-sm text-gray-600 mb-1">Total Amount</div>
-                      <div className="text-2xl font-bold text-gray-900">
+                    <div className="border border-line rounded-lg p-4">
+                      <div className="text-sm text-muted mb-1">Total Amount</div>
+                      <div className="text-2xl font-bold text-foreground">
                         {formatCurrency(analytics.payouts.totalAmount || 0)}
                       </div>
                     </div>
@@ -290,20 +290,20 @@ export default function AnalyticsPage() {
 
               {/* Popular Challenge Plans */}
               {analytics.popularPlans && analytics.popularPlans.length > 0 && (
-                <div className="bg-white rounded-lg shadow p-6">
-                  <h2 className="text-xl font-bold text-gray-900 mb-4">Popular Challenge Plans</h2>
+                <div className="bg-card rounded-lg shadow p-6">
+                  <h2 className="text-xl font-bold text-foreground mb-4">Popular Challenge Plans</h2>
                   <div className="space-y-3">
                     {analytics.popularPlans.map((plan: any, index: number) => (
-                      <div key={plan.id || index} className="flex items-center justify-between border border-gray-200 rounded-lg p-4">
+                      <div key={plan.id || index} className="flex items-center justify-between border border-line rounded-lg p-4">
                         <div>
-                          <div className="font-semibold text-gray-900">{plan.name}</div>
-                          <div className="text-sm text-gray-600">
+                          <div className="font-semibold text-foreground">{plan.name}</div>
+                          <div className="text-sm text-muted">
                             {formatCurrency(plan.startingBalance)} Starting Balance
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="text-2xl font-bold text-gray-900">{plan.orderCount || 0}</div>
-                          <div className="text-xs text-gray-500">Orders</div>
+                          <div className="text-2xl font-bold text-foreground">{plan.orderCount || 0}</div>
+                          <div className="text-xs text-muted">Orders</div>
                         </div>
                       </div>
                     ))}
@@ -312,7 +312,7 @@ export default function AnalyticsPage() {
               )}
             </>
           ) : (
-            <div className="text-center py-12 text-gray-600">
+            <div className="text-center py-12 text-muted">
               <p>No analytics data available</p>
             </div>
           )}

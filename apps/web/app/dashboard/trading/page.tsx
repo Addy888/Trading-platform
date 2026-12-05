@@ -173,15 +173,15 @@ export default function TradingDashboardPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'ACTIVE':
-        return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+        return 'bg-emerald-500/20 text-tone-emerald border-emerald-500/30';
       case 'PASSED':
-        return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
+        return 'bg-blue-500/20 text-tone-blue border-blue-500/30';
       case 'BREACHED':
-        return 'bg-rose-500/20 text-rose-400 border-rose-500/30';
+        return 'bg-rose-500/20 text-tone-rose border-rose-500/30';
       case 'SUSPENDED':
-        return 'bg-amber-500/20 text-amber-400 border-amber-500/30';
+        return 'bg-amber-500/20 text-tone-amber border-amber-500/30';
       default:
-        return 'bg-slate-700 text-slate-300 border-slate-600';
+        return 'bg-raised text-muted border-line';
     }
   };
 
@@ -190,16 +190,16 @@ export default function TradingDashboardPage() {
       <UserLayout>
         <div className="space-y-6">
           {/* Header Bar */}
-          <div className="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
+          <div className="bg-background/80 border border-line/80 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <h1 className="text-2xl font-black text-white tracking-tight">Trading Accounts</h1>
-                  <span className="px-2 py-0.5 text-[11px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded uppercase tracking-wider">
+                  <h1 className="text-2xl font-black text-ink tracking-tight">Trading Accounts</h1>
+                  <span className="px-2 py-0.5 text-[11px] font-semibold bg-emerald-500/20 text-tone-emerald border border-emerald-500/30 rounded uppercase tracking-wider">
                     SIMULATED
                   </span>
                 </div>
-                <p className="text-sm text-slate-400">
+                <p className="text-sm text-muted">
                   Select an account to launch the Terminal, or create and fund direct trading accounts from your wallet balance.
                 </p>
               </div>
@@ -207,12 +207,12 @@ export default function TradingDashboardPage() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/dashboard/wallet"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 hover:border-indigo-500/50 text-slate-200 text-xs font-semibold hover:bg-slate-800 transition-all shadow-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-line/80 hover:border-indigo-500/50 text-muted text-xs font-semibold hover:bg-card transition-all shadow-sm"
                 >
                   <span>💳</span>
                   <span>Deposit Funds</span>
                   {wallet && (
-                    <span className="ml-1 px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 font-bold border border-indigo-800/60 text-[11px]">
+                    <span className="ml-1 px-1.5 py-0.5 rounded bg-tint-indigo text-tone-indigo font-bold border border-indigo-800/60 text-[11px]">
                       {formatCurrency(wallet.balance)}
                     </span>
                   )}
@@ -238,16 +238,16 @@ export default function TradingDashboardPage() {
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="bg-slate-950/60 border border-slate-800/60 rounded-2xl p-6 animate-pulse space-y-4">
-                  <div className="h-5 bg-slate-800 rounded w-1/2" />
-                  <div className="h-8 bg-slate-800 rounded w-3/4" />
-                  <div className="h-10 bg-slate-800 rounded" />
+                <div key={i} className="bg-background/60 border border-line/60 rounded-2xl p-6 animate-pulse space-y-4">
+                  <div className="h-5 bg-card rounded w-1/2" />
+                  <div className="h-8 bg-card rounded w-3/4" />
+                  <div className="h-10 bg-card rounded" />
                 </div>
               ))}
             </div>
           ) : error ? (
-            <div className="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 text-rose-200 space-y-3">
-              <div className="flex items-center gap-2 text-rose-400 font-semibold">
+            <div className="bg-tint-rose border border-rose-800/60 rounded-2xl p-6 text-tone-rose space-y-3">
+              <div className="flex items-center gap-2 text-tone-rose font-semibold">
                 <span>⚠️</span>
                 <span>Error loading trading accounts</span>
               </div>
@@ -261,14 +261,14 @@ export default function TradingDashboardPage() {
             </div>
           ) : accounts.length === 0 ? (
             /* Clear, Actionable Fintech Empty State */
-            <div className="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-8 sm:p-12 text-center shadow-xl">
-              <div className="w-16 h-16 rounded-2xl bg-indigo-600/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-3xl mx-auto mb-4">
+            <div className="bg-background/80 border border-line/80 rounded-2xl p-8 sm:p-12 text-center shadow-xl">
+              <div className="w-16 h-16 rounded-2xl bg-indigo-600/10 border border-indigo-500/20 text-tone-indigo flex items-center justify-center text-3xl mx-auto mb-4">
                 📈
               </div>
-              <h2 className="text-xl font-bold text-white mb-2">
+              <h2 className="text-xl font-bold text-ink mb-2">
                 No Trading Accounts Yet
               </h2>
-              <p className="text-sm text-slate-400 max-w-lg mx-auto mb-6">
+              <p className="text-sm text-muted max-w-lg mx-auto mb-6">
                 You can create a direct simulated trading account instantly and fund it from your wallet balance, or take an evaluation challenge.
               </p>
 
@@ -286,15 +286,15 @@ export default function TradingDashboardPage() {
                 </button>
                 <Link
                   href="/dashboard/wallet"
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-600 text-slate-200 font-semibold text-sm transition-all"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-surface border border-line hover:border-line text-muted font-semibold text-sm transition-all"
                 >
                   Deposit Funds to Wallet
                 </Link>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-slate-800/80 text-xs text-slate-500">
+              <div className="mt-8 pt-6 border-t border-line/80 text-xs text-muted">
                 Want evaluation prop rules instead?{' '}
-                <Link href="/dashboard/challenges" className="text-indigo-400 hover:underline">
+                <Link href="/dashboard/challenges" className="text-tone-indigo hover:underline">
                   Browse Challenges →
                 </Link>
               </div>
@@ -312,21 +312,21 @@ export default function TradingDashboardPage() {
                 return (
                   <div
                     key={account.id}
-                    className="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-6 shadow-xl hover:border-slate-700 transition-all group flex flex-col justify-between"
+                    className="bg-background/80 border border-line/80 rounded-2xl p-6 shadow-xl hover:border-line transition-all group flex flex-col justify-between"
                   >
                     <div>
                       {/* Top Header of Card */}
                       <div className="flex items-start justify-between gap-2 mb-4">
                         <div>
-                          <div className="font-mono font-bold text-base text-white tracking-wide">
+                          <div className="font-mono font-bold text-base text-ink tracking-wide">
                             {account.accountNumber}
                           </div>
-                          <div className="text-xs text-slate-400 mt-0.5">
+                          <div className="text-xs text-muted mt-0.5">
                             {account.isTestAccount ? 'Simulated Test Account' : account.challengePlan?.name || 'Direct Wallet-Funded'}
                           </div>
                         </div>
                         {account.isTestAccount && (
-                          <span className="px-2 py-1 rounded-lg bg-amber-950/60 border border-amber-700/60 text-amber-300 text-[10px] font-bold tracking-wide">
+                          <span className="px-2 py-1 rounded-lg bg-tint-amber border border-amber-700/60 text-tone-amber text-[10px] font-bold tracking-wide">
                             TEST FUNDS
                           </span>
                         )}
@@ -339,33 +339,33 @@ export default function TradingDashboardPage() {
                           >
                             {account.status}
                           </span>
-                          <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">
+                          <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-surface text-muted border border-line">
                             {account.executionMode || 'SIMULATED'}
                           </span>
                         </div>
                       </div>
 
                       {/* Financial Metrics */}
-                      <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-900/80 border border-slate-800/80 mb-4">
+                      <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-surface/80 border border-line/80 mb-4">
                         <div>
-                          <div className="text-[11px] text-slate-400 font-medium">Balance</div>
-                          <div className="text-base font-bold text-white tracking-tight">
+                          <div className="text-[11px] text-muted font-medium">Balance</div>
+                          <div className="text-base font-bold text-ink tracking-tight">
                             {formatCurrency(currentBal)}
                           </div>
                         </div>
                         <div>
-                          <div className="text-[11px] text-slate-400 font-medium">Equity</div>
-                          <div className="text-base font-bold text-white tracking-tight">
+                          <div className="text-[11px] text-muted font-medium">Equity</div>
+                          <div className="text-base font-bold text-ink tracking-tight">
                             {formatCurrency(currentEquity)}
                           </div>
                         </div>
                       </div>
 
                       <div className="flex items-center justify-between text-xs px-1 mb-5">
-                        <span className="text-slate-400">Unrealized P&amp;L</span>
+                        <span className="text-muted">Unrealized P&amp;L</span>
                         <span
                           className={`font-mono font-semibold ${
-                            pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                            pnl >= 0 ? 'text-tone-emerald' : 'text-tone-rose'
                           }`}
                         >
                           {pnl >= 0 ? '+' : ''}
@@ -376,7 +376,7 @@ export default function TradingDashboardPage() {
                     </div>
 
                     {/* Actions */}
-                    <div className="space-y-2 pt-2 border-t border-slate-800/80">
+                    <div className="space-y-2 pt-2 border-t border-line/80">
                       {account.status === 'ACTIVE' ? (
                         <div className="flex items-center gap-2">
                           <Link
@@ -393,21 +393,21 @@ export default function TradingDashboardPage() {
                               setShowFundModal(true);
                             }}
                             title="Transfer funds from wallet to this trading account"
-                            className="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-indigo-400 border border-slate-800 hover:border-indigo-500/50 text-xs transition-colors"
+                            className="p-2.5 rounded-xl bg-surface hover:bg-card text-tone-indigo border border-line hover:border-indigo-500/50 text-xs transition-colors"
                           >
                             💳 Fund
                           </button>
                         </div>
                       ) : account.status === 'BREACHED' ? (
-                        <div className="text-center py-2 px-3 bg-rose-950/40 border border-rose-800/40 text-rose-300 rounded-xl text-xs font-medium">
+                        <div className="text-center py-2 px-3 bg-tint-rose border border-rose-800/40 text-tone-rose rounded-xl text-xs font-medium">
                           Account Breached — Trading Locked
                         </div>
                       ) : account.status === 'PASSED' ? (
-                        <div className="text-center py-2 px-3 bg-blue-950/40 border border-blue-800/40 text-blue-300 rounded-xl text-xs font-medium">
+                        <div className="text-center py-2 px-3 bg-tint-blue border border-blue-800/40 text-tone-blue rounded-xl text-xs font-medium">
                           Evaluation Passed
                         </div>
                       ) : (
-                        <div className="text-center py-2 px-3 bg-slate-900 border border-slate-800 text-slate-400 rounded-xl text-xs">
+                        <div className="text-center py-2 px-3 bg-surface border border-line text-muted rounded-xl text-xs">
                           Status: {account.status}
                         </div>
                       )}
@@ -420,44 +420,44 @@ export default function TradingDashboardPage() {
 
           {/* Modal: Create Trading Account */}
           {showCreateModal && (
-            <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95">
+            <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-surface border border-line rounded-2xl max-w-md w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <span className="text-xl">➕</span>
-                    <h3 className="text-lg font-bold text-white">Create Trading Account</h3>
+                    <h3 className="text-lg font-bold text-ink">Create Trading Account</h3>
                   </div>
                   <button
                     onClick={() => setShowCreateModal(false)}
-                    className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800"
+                    className="text-muted hover:text-ink p-1 rounded-lg hover:bg-card"
                   >
                     ✕
                   </button>
                 </div>
 
-                <p className="text-xs text-slate-400 mb-4">
+                <p className="text-xs text-muted mb-4">
                   {useTestFunding
                     ? 'Create a simulated account with virtual test funds. This is not a deposit, payment, or withdrawable money.'
                     : 'Create a direct simulated trading account governed by standard risk rules. You can optionally fund it directly from your wallet balance right now, or fund it later.'}
                 </p>
 
                 {wallet && !useTestFunding && (
-                  <div className="bg-slate-950 border border-slate-800 rounded-xl p-3 mb-4 flex items-center justify-between">
-                    <span className="text-xs text-slate-400">Available Wallet Balance</span>
-                    <span className="text-sm font-bold text-emerald-400 font-mono">
+                  <div className="bg-background border border-line rounded-xl p-3 mb-4 flex items-center justify-between">
+                    <span className="text-xs text-muted">Available Wallet Balance</span>
+                    <span className="text-sm font-bold text-tone-emerald font-mono">
                       {formatCurrency(wallet.balance)}
                     </span>
                   </div>
                 )}
 
                 {actionError && (
-                  <div className="p-3 mb-4 rounded-xl bg-rose-950/50 border border-rose-800 text-rose-200 text-xs">
+                  <div className="p-3 mb-4 rounded-xl bg-tint-rose border border-rose-800 text-tone-rose text-xs">
                     {actionError}
                   </div>
                 )}
 
                 {actionSuccess && (
-                  <div className="p-3 mb-4 rounded-xl bg-emerald-950/50 border border-emerald-800 text-emerald-200 text-xs">
+                  <div className="p-3 mb-4 rounded-xl bg-tint-emerald border border-emerald-800 text-tone-emerald text-xs">
                     {actionSuccess}
                   </div>
                 )}
@@ -465,7 +465,7 @@ export default function TradingDashboardPage() {
                 <form onSubmit={handleCreateAccount} className="space-y-4">
                   {testFundingEnabled && (
                     <fieldset className="space-y-2">
-                      <legend className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      <legend className="block text-xs font-semibold text-muted mb-1.5">
                         Account funding mode
                       </legend>
                       <button
@@ -474,8 +474,8 @@ export default function TradingDashboardPage() {
                         onClick={() => setUseTestFunding(false)}
                         className={`w-full rounded-xl border p-3 text-left text-xs transition-colors ${
                           !useTestFunding
-                            ? 'border-indigo-500 bg-indigo-950/30 text-white'
-                            : 'border-slate-800 bg-slate-950 text-slate-300'
+                            ? 'border-indigo-500 bg-tint-indigo text-ink'
+                            : 'border-line bg-background text-muted'
                         }`}
                       >
                         Wallet-funded account · normal simulated trading
@@ -486,8 +486,8 @@ export default function TradingDashboardPage() {
                         onClick={() => setUseTestFunding(true)}
                         className={`w-full rounded-xl border p-3 text-left transition-colors ${
                           useTestFunding
-                            ? 'border-amber-500 bg-amber-950/30 text-amber-100'
-                            : 'border-slate-800 bg-slate-950 text-slate-300'
+                            ? 'border-amber-500 bg-tint-amber text-tone-amber'
+                            : 'border-line bg-background text-muted'
                         }`}
                       >
                         <span className="block text-xs font-bold">TEST MODE / SIMULATED FUNDS</span>
@@ -497,20 +497,20 @@ export default function TradingDashboardPage() {
                   )}
 
                   {useTestFunding ? (
-                    <div className="rounded-xl border border-amber-800/70 bg-amber-950/30 p-3">
-                      <div className="text-sm font-bold text-amber-200">Simulated Test Account</div>
-                      <div className="mt-1 font-mono text-lg text-white">${testFundingBalance} USD</div>
-                      <p className="mt-2 text-[11px] leading-relaxed text-amber-100/80">
+                    <div className="rounded-xl border border-amber-800/70 bg-tint-amber p-3">
+                      <div className="text-sm font-bold text-tone-amber">Simulated Test Account</div>
+                      <div className="mt-1 font-mono text-lg text-ink">${testFundingBalance} USD</div>
+                      <p className="mt-2 text-[11px] leading-relaxed text-tone-amber/80">
                         Virtual funds for development/testing only. No wallet debit, payment, real deposit, or withdrawal is created. Standard simulated-account risk rules still apply.
                       </p>
                     </div>
                   ) : (
                     <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-semibold text-muted mb-1.5">
                       Initial Funding Amount (Optional, USD)
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3 top-2.5 text-slate-500 font-mono">$</span>
+                      <span className="absolute left-3 top-2.5 text-muted font-mono">$</span>
                       <input
                         type="number"
                         step="0.01"
@@ -518,10 +518,10 @@ export default function TradingDashboardPage() {
                         placeholder="0.00 (leave blank for empty account)"
                         value={initialFunding}
                         onChange={(e) => setInitialFunding(e.target.value)}
-                        className="w-full pl-8 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm focus:outline-none focus:border-indigo-500 font-mono"
+                        className="w-full pl-8 pr-4 py-2.5 bg-background border border-line rounded-xl text-ink text-sm focus:outline-none focus:border-indigo-500 font-mono"
                       />
                     </div>
-                    <span className="text-[11px] text-slate-500 mt-1 block">
+                    <span className="text-[11px] text-muted mt-1 block">
                       Amount will be debited from your wallet balance atomically.
                     </span>
                     </div>
@@ -531,7 +531,7 @@ export default function TradingDashboardPage() {
                     <button
                       type="button"
                       onClick={() => setShowCreateModal(false)}
-                      className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800"
+                      className="px-4 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-card"
                     >
                       Cancel
                     </button>
@@ -550,64 +550,64 @@ export default function TradingDashboardPage() {
 
           {/* Modal: Fund Trading Account */}
           {showFundModal && selectedAccountForFund && (
-            <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95">
+            <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-surface border border-line rounded-2xl max-w-md w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <span className="text-xl">💳</span>
-                    <h3 className="text-lg font-bold text-white">Fund Trading Account</h3>
+                    <h3 className="text-lg font-bold text-ink">Fund Trading Account</h3>
                   </div>
                   <button
                     onClick={() => {
                       setShowFundModal(false);
                       setSelectedAccountForFund(null);
                     }}
-                    className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800"
+                    className="text-muted hover:text-ink p-1 rounded-lg hover:bg-card"
                   >
                     ✕
                   </button>
                 </div>
 
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 mb-4 space-y-2 text-xs">
+                <div className="bg-background border border-line rounded-xl p-3.5 mb-4 space-y-2 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-400">Target Account</span>
-                    <span className="font-mono font-bold text-white">
+                    <span className="text-muted">Target Account</span>
+                    <span className="font-mono font-bold text-ink">
                       {selectedAccountForFund.accountNumber}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-400">Current Balance</span>
-                    <span className="font-mono text-white">
+                    <span className="text-muted">Current Balance</span>
+                    <span className="font-mono text-ink">
                       {formatCurrency(selectedAccountForFund.currentBalance)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between pt-1 border-t border-slate-800">
-                    <span className="text-slate-400">Available in Wallet</span>
-                    <span className="font-mono font-bold text-emerald-400">
+                  <div className="flex items-center justify-between pt-1 border-t border-line">
+                    <span className="text-muted">Available in Wallet</span>
+                    <span className="font-mono font-bold text-tone-emerald">
                       {formatCurrency(wallet?.balance || '0.00')}
                     </span>
                   </div>
                 </div>
 
                 {actionError && (
-                  <div className="p-3 mb-4 rounded-xl bg-rose-950/50 border border-rose-800 text-rose-200 text-xs">
+                  <div className="p-3 mb-4 rounded-xl bg-tint-rose border border-rose-800 text-tone-rose text-xs">
                     {actionError}
                   </div>
                 )}
 
                 {actionSuccess && (
-                  <div className="p-3 mb-4 rounded-xl bg-emerald-950/50 border border-emerald-800 text-emerald-200 text-xs">
+                  <div className="p-3 mb-4 rounded-xl bg-tint-emerald border border-emerald-800 text-tone-emerald text-xs">
                     {actionSuccess}
                   </div>
                 )}
 
                 <form onSubmit={handleFundAccount} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-semibold text-muted mb-1.5">
                       Transfer Amount (USD)
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3 top-2.5 text-slate-500 font-mono">$</span>
+                      <span className="absolute left-3 top-2.5 text-muted font-mono">$</span>
                       <input
                         type="number"
                         step="0.01"
@@ -616,7 +616,7 @@ export default function TradingDashboardPage() {
                         placeholder="100.00"
                         value={fundAmount}
                         onChange={(e) => setFundAmount(e.target.value)}
-                        className="w-full pl-8 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm focus:outline-none focus:border-indigo-500 font-mono"
+                        className="w-full pl-8 pr-4 py-2.5 bg-background border border-line rounded-xl text-ink text-sm focus:outline-none focus:border-indigo-500 font-mono"
                       />
                     </div>
                   </div>
@@ -628,7 +628,7 @@ export default function TradingDashboardPage() {
                         setShowFundModal(false);
                         setSelectedAccountForFund(null);
                       }}
-                      className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800"
+                      className="px-4 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-card"
                     >
                       Cancel
                     </button>

@@ -47,7 +47,7 @@ export function ConnectionStatus({ state }: ConnectionStatusProps) {
   return (
     <div className="flex items-center space-x-2 text-sm">
       <div className={`w-2 h-2 rounded-full ${config.color} animate-pulse`} />
-      <span className="text-gray-600 dark:text-gray-300">{config.text}</span>
+      <span className="text-muted">{config.text}</span>
     </div>
   );
 }

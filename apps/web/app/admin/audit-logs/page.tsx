@@ -66,16 +66,16 @@ export default function AdminAuditLogsPage() {
         <div className="space-y-6">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Audit Logs</h1>
-              <p className="text-gray-600 mt-1">Complete audit trail of all admin actions</p>
+              <h1 className="text-3xl font-bold text-foreground">Audit Logs</h1>
+              <p className="text-muted mt-1">Complete audit trail of all admin actions</p>
             </div>
           </div>
 
           {/* Filters */}
-          <div className="bg-white rounded-lg shadow p-4">
+          <div className="bg-card rounded-lg shadow p-4">
             <form onSubmit={handleSearch} className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Search
                 </label>
                 <input
@@ -83,11 +83,11 @@ export default function AdminAuditLogsPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Action, entity type, entity ID..."
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Action Type
                 </label>
                 <select
@@ -96,7 +96,7 @@ export default function AdminAuditLogsPage() {
                     setActionFilter(e.target.value);
                     setPage(1);
                   }}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="">All Actions</option>
                   <option value="USER_STATUS_CHANGED">User Status Changed</option>
@@ -126,70 +126,70 @@ export default function AdminAuditLogsPage() {
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-              <p className="text-red-800">{error}</p>
+            <div className="bg-tint-red border border-red-200 rounded-lg p-4">
+              <p className="text-tone-red">{error}</p>
             </div>
           )}
 
           {/* Results Summary */}
-          <div className="text-sm text-gray-600">
+          <div className="text-sm text-muted">
             Showing {logs.length} of {total} audit logs
           </div>
 
           {/* Audit Logs */}
-          <div className="bg-white rounded-lg shadow overflow-hidden">
+          <div className="bg-card rounded-lg shadow overflow-hidden">
             {loading ? (
-              <div className="text-center py-12 text-gray-600">Loading audit logs...</div>
+              <div className="text-center py-12 text-muted">Loading audit logs...</div>
             ) : logs.length === 0 ? (
-              <div className="text-center py-12 text-gray-600">No audit logs found</div>
+              <div className="text-center py-12 text-muted">No audit logs found</div>
             ) : (
-              <div className="divide-y divide-gray-200">
+              <div className="divide-y divide-line">
                 {logs.map((log) => (
-                  <div key={log.id} className="p-4 hover:bg-gray-50">
+                  <div key={log.id} className="p-4 hover:bg-surface">
                     <div className="flex justify-between items-start">
                       <div className="flex-1">
                         <div className="flex items-start gap-4">
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="px-2 py-1 text-xs rounded bg-blue-100 text-blue-700 font-mono">
+                              <span className="px-2 py-1 text-xs rounded bg-tint-blue text-tone-blue font-mono">
                                 {log.action}
                               </span>
                               {log.entityType && (
-                                <span className="text-xs text-gray-500">
+                                <span className="text-xs text-muted">
                                   {log.entityType}
                                 </span>
                               )}
                             </div>
-                            <div className="text-sm text-gray-900">
+                            <div className="text-sm text-foreground">
                               {log.actor ? (
                                 <>
                                   <span className="font-semibold">
                                     {log.actor.firstName} {log.actor.lastName}
                                   </span>
                                   {' '}
-                                  <span className="text-gray-600">({log.actor.email})</span>
+                                  <span className="text-muted">({log.actor.email})</span>
                                   {' '}
                                   <span
                                     className={`px-1.5 py-0.5 text-xs rounded ${
                                       log.actor.role === 'ADMIN'
-                                        ? 'bg-purple-100 text-purple-700'
-                                        : 'bg-blue-100 text-blue-700'
+                                        ? 'bg-tint-purple text-tone-purple'
+                                        : 'bg-tint-blue text-tone-blue'
                                     }`}
                                   >
                                     {log.actor.role}
                                   </span>
                                 </>
                               ) : (
-                                <span className="text-gray-500 italic">System</span>
+                                <span className="text-muted italic">System</span>
                               )}
                             </div>
                             {log.entityId && (
-                              <div className="text-xs text-gray-500 mt-1">
+                              <div className="text-xs text-muted mt-1">
                                 Entity ID: <span className="font-mono">{log.entityId}</span>
                               </div>
                             )}
                           </div>
-                          <div className="text-xs text-gray-500 text-right">
+                          <div className="text-xs text-muted text-right">
                             {new Date(log.createdAt).toLocaleString()}
                           </div>
                         </div>
@@ -199,13 +199,13 @@ export default function AdminAuditLogsPage() {
                           <div className="mt-2">
                             <button
                               onClick={() => toggleLogDetails(log.id)}
-                              className="text-xs text-blue-600 hover:text-blue-800"
+                              className="text-xs text-tone-blue hover:text-tone-blue"
                             >
                               {expandedLog === log.id ? '▼ Hide Details' : '▶ Show Details'}
                             </button>
                             {expandedLog === log.id && (
-                              <div className="mt-2 bg-gray-50 rounded p-3 border border-gray-200">
-                                <div className="text-xs font-mono text-gray-700 whitespace-pre-wrap">
+                              <div className="mt-2 bg-surface rounded p-3 border border-line">
+                                <div className="text-xs font-mono text-muted whitespace-pre-wrap">
                                   {JSON.stringify(log.metadata, null, 2)}
                                 </div>
                               </div>
@@ -226,17 +226,17 @@ export default function AdminAuditLogsPage() {
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 border border-line rounded-lg text-muted hover:bg-surface disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Previous
               </button>
-              <span className="text-sm text-gray-600">
+              <span className="text-sm text-muted">
                 Page {page} of {totalPages}
               </span>
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 border border-line rounded-lg text-muted hover:bg-surface disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Next
               </button>
@@ -244,8 +244,8 @@ export default function AdminAuditLogsPage() {
           )}
 
           {/* Note */}
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-            <p className="text-sm text-yellow-800">
+          <div className="bg-tint-yellow border border-yellow-200 rounded-lg p-4">
+            <p className="text-sm text-tone-yellow">
               <strong>Note:</strong> Audit logs are immutable and cannot be edited or deleted. They
               provide a complete audit trail for compliance and security purposes.
             </p>

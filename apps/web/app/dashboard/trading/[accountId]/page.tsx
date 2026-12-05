@@ -11,6 +11,7 @@ import { tradingAccountsApi, type TradingAccount } from '@/lib/trading-accounts-
 import { marketApi, MarketDataError, type MarketInstrument } from '@/lib/market-api';
 import { MarketWatch } from '@/components/trading/market-watch';
 import { OrderPanel } from '@/components/trading/order-panel';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { CandlestickChart } from '@/components/trading/candlestick-chart';
 import { PositionsTable } from '@/components/trading/positions-table';
 import { TradesTable } from '@/components/trading/trades-table';
@@ -1120,8 +1121,8 @@ export default function TradingTerminalPage() {
   if (loading) {
     return (
       <ProtectedRoute requireRole="USER">
-        <div className="min-h-screen bg-gray-950 flex items-center justify-center">
-          <div className="text-white text-lg">Loading trading terminal...</div>
+        <div className="min-h-screen bg-background flex items-center justify-center">
+          <div className="text-ink text-lg">Loading trading terminal...</div>
         </div>
       </ProtectedRoute>
     );
@@ -1130,13 +1131,13 @@ export default function TradingTerminalPage() {
   if (error || !account) {
     return (
       <ProtectedRoute requireRole="USER">
-        <div className="min-h-screen bg-gray-950 flex items-center justify-center p-4">
-          <div className="bg-red-900 bg-opacity-30 border border-red-700 rounded-lg p-6 max-w-md text-center">
-            <h2 className="text-red-300 text-xl font-bold mb-4">Access Denied</h2>
-            <p className="text-red-300 mb-4">
+        <div className="min-h-screen bg-background flex items-center justify-center p-4">
+          <div className="bg-tint-red border border-red-700 rounded-lg p-6 max-w-md text-center">
+            <h2 className="text-tone-red text-xl font-bold mb-4">Access Denied</h2>
+            <p className="text-tone-red mb-4">
               {error || 'Account not found or you do not have permission to access this account.'}
             </p>
-            <p className="text-red-200 text-sm mb-6">
+            <p className="text-tone-red text-sm mb-6">
               Each trading account can only be accessed by its owner. Please select your own account from the list.
             </p>
             <button
@@ -1198,37 +1199,37 @@ export default function TradingTerminalPage() {
 
   return (
     <ProtectedRoute requireRole="USER">
-      <div className="h-screen flex flex-col bg-gray-950 text-white">
+      <div className="h-screen flex flex-col bg-background text-ink">
         {/* Top Bar */}
-        <div className="bg-gray-900 border-b border-gray-800 px-4 py-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-6">
+        <div className="bg-surface border-b border-line px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-6">
               <div>
-                <div className="text-xs text-gray-400">Account</div>
+                <div className="text-xs text-muted">Account</div>
                 <div className="font-semibold">{account.accountNumber}</div>
               </div>
               <div>
-                <div className="text-xs text-gray-400">Balance{isSimulatedMode ? ' · simulated' : ''}</div>
+                <div className="text-xs text-muted">Balance{isSimulatedMode ? ' · simulated' : ''}</div>
                 <div className="font-semibold">${parseFloat(account.currentBalance).toFixed(2)}</div>
               </div>
               <div>
-                <div className="text-xs text-gray-400">Equity{isSimulatedMode ? ' · simulated' : ''}</div>
+                <div className="text-xs text-muted">Equity{isSimulatedMode ? ' · simulated' : ''}</div>
                 <div className="font-semibold">${parseFloat(account.equity).toFixed(2)}</div>
               </div>
               <div title={marginError || undefined}>
-                <div className="text-xs text-gray-400">Free Margin</div>
-                <div className={`font-semibold ${marginInfo ? 'text-green-400' : 'text-amber-300'}`}>
+                <div className="text-xs text-muted">Free Margin</div>
+                <div className={`font-semibold ${marginInfo ? 'text-tone-green' : 'text-tone-amber'}`}>
                   {marginInfo ? `$${parseFloat(marginInfo.freeMargin).toFixed(2)}` : 'Unavailable'}
                 </div>
               </div>
               <div title={marginError || undefined}>
-                <div className="text-xs text-gray-400">Used Margin</div>
-                <div className={`font-semibold ${marginInfo ? 'text-yellow-400' : 'text-amber-300'}`}>
+                <div className="text-xs text-muted">Used Margin</div>
+                <div className={`font-semibold ${marginInfo ? 'text-tone-yellow' : 'text-tone-amber'}`}>
                   {marginInfo ? `$${parseFloat(marginInfo.usedMargin).toFixed(2)}` : 'Unavailable'}
                 </div>
               </div>
               <div>
-                <div className="text-xs text-gray-400">Status</div>
+                <div className="text-xs text-muted">Status</div>
                 <span
                   className={`px-2 py-1 rounded text-xs font-semibold ${
                     account.status === 'ACTIVE'
@@ -1242,18 +1243,19 @@ export default function TradingTerminalPage() {
                 </span>
               </div>
               <div>
-                <div className="text-xs text-gray-400">Mode</div>
-                <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 uppercase tracking-wider font-mono">
+                <div className="text-xs text-muted">Mode</div>
+                <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-tone-emerald border border-emerald-500/30 uppercase tracking-wider font-mono">
                   {account.executionMode || 'SIMULATED'}
                 </span>
               </div>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
+              <ThemeToggle />
               <div className="flex flex-col items-start" title={marketStatusDetail || undefined}>
-                <span className={`text-xs ${marketStatus === 'CONNECTED' ? 'text-green-400' : marketStatus === 'STALE' ? 'text-yellow-300' : marketStatus === 'CONNECTING' ? 'text-blue-300' : 'text-red-300'}`}>
+                <span className={`text-xs ${marketStatus === 'CONNECTED' ? 'text-tone-green' : marketStatus === 'STALE' ? 'text-tone-yellow' : marketStatus === 'CONNECTING' ? 'text-tone-blue' : 'text-tone-red'}`}>
                   {marketDataProviderLabel} quote: {marketStatus === 'CONNECTED' ? 'Available · polling' : marketStatus === 'STALE' ? 'Stale provider timestamp' : marketStatus === 'CONNECTING' ? 'Requesting' : marketStatus === 'ERROR' ? 'Unavailable · error' : 'No quote'}
                 </span>
-                <span className="text-[10px] text-gray-500">
+                <span className="text-[10px] text-muted">
                   {selectedQuote
                     ? `Server fetch ${selectedQuote.fetchedAt ? new Date(selectedQuote.fetchedAt).toLocaleTimeString() : 'time unavailable'} · app received ${Number.isFinite(quoteReceivedTimestamp) ? new Date(quoteReceivedTimestamp).toLocaleTimeString() : 'time unavailable'}`
                     : providerQuoteLastSuccessAt
@@ -1262,29 +1264,29 @@ export default function TradingTerminalPage() {
                 </span>
               </div>
               <div className="flex flex-col items-start" title={chartError || undefined}>
-                <span className={`text-xs ${candles.length > 0 ? 'text-green-400' : 'text-gray-400'}`}>
+                <span className={`text-xs ${candles.length > 0 ? 'text-tone-green' : 'text-muted'}`}>
                   History: {candles.length > 0 ? 'Loaded' : candlesLoading ? 'Loading' : 'Unavailable'}
                 </span>
                 {latestCandleDate && Number.isFinite(latestCandleDate.getTime()) && (
-                  <span className="text-[10px] text-gray-500">
+                  <span className="text-[10px] text-muted">
                     Last candle {latestCandleDate.toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}
                   </span>
                 )}
               </div>
               <div className="flex flex-col items-start" title={socketError || 'Application account-update WebSocket only; not Twelve Data market connectivity.'}>
-                <span className={`text-xs ${socketConnected ? 'text-green-400' : 'text-red-300'}`}>
+                <span className={`text-xs ${socketConnected ? 'text-tone-green' : 'text-tone-red'}`}>
                   Account updates: {socketConnected ? socketAuthenticated ? 'Authenticated socket connected' : 'Socket authenticating' : 'Socket disconnected'}
                 </span>
-                <span className={`text-[10px] ${wsMarketStatus.providerConnected ? 'text-green-400' : wsMarketStatus.feedMode === 'WEBSOCKET' ? 'text-amber-300' : 'text-gray-500'}`}>
+                <span className={`text-[10px] ${wsMarketStatus.providerConnected ? 'text-tone-green' : wsMarketStatus.feedMode === 'WEBSOCKET' ? 'text-tone-amber' : 'text-muted'}`}>
                   Market feed: {wsMarketStatus.feedMode === 'WEBSOCKET' ? wsMarketStatus.providerConnected ? 'WEBSOCKET LIVE' : 'WEBSOCKET (reconnecting)' : 'POLLING'}
                   {wsMarketStatus.lastFrontendReceive && ` · last ${wsMarketStatus.lastFrontendReceive.toLocaleTimeString()}`}
                 </span>
-                {!socketConnected && socketError && <span className="text-[10px] text-red-300">{socketError}</span>}
-                {wsMarketStatus.error && <span className="text-[10px] text-red-300">{wsMarketStatus.error}</span>}
+                {!socketConnected && socketError && <span className="text-[10px] text-tone-red">{socketError}</span>}
+                {wsMarketStatus.error && <span className="text-[10px] text-tone-red">{wsMarketStatus.error}</span>}
               </div>
               <button
                 onClick={() => router.push('/dashboard/trading')}
-                className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded text-sm"
+                className="px-4 py-2 bg-raised hover:bg-raised rounded text-sm"
               >
                 Switch Account
               </button>
@@ -1293,7 +1295,7 @@ export default function TradingTerminalPage() {
         </div>
 
         {marginError && (
-          <div className="border-b border-amber-800 bg-amber-950/40 px-4 py-2 text-sm text-amber-200" role="status">
+          <div className="border-b border-amber-800 bg-tint-amber px-4 py-2 text-sm text-tone-amber" role="status">
             {isSimulatedMode
               ? `Real bid/ask margin and P&L valuation remain unavailable; simulated orders use the documented last-price policy. ${marginError}`
               : `Margin and unrealized P&L valuation are unavailable until fresh executable bid/ask quotes are available. ${marginError}`}
@@ -1303,7 +1305,7 @@ export default function TradingTerminalPage() {
         {/* Main Trading Area */}
         <div className="flex-1 flex flex-col lg:flex-row overflow-auto lg:overflow-hidden">
           {/* Left: Market Watch */}
-          <div className="w-full lg:w-64 max-h-40 lg:max-h-none border-b lg:border-b-0 lg:border-r border-gray-800 overflow-y-auto shrink-0">
+          <div className="w-full lg:w-64 max-h-40 lg:max-h-none border-b lg:border-b-0 lg:border-r border-line overflow-y-auto shrink-0">
             <MarketWatch
               symbols={symbols}
               quotes={quotes}
@@ -1321,7 +1323,7 @@ export default function TradingTerminalPage() {
           {/* Center: Chart + Positions */}
           <div className="flex-1 min-w-0 flex flex-col min-h-[700px] lg:min-h-0">
             {/* Timeframe Selector */}
-            <div className="bg-gray-900 border-b border-gray-800 p-2 flex flex-wrap gap-2 items-center">
+            <div className="bg-surface border-b border-line p-2 flex flex-wrap gap-2 items-center">
               {['1m', '5m', '15m', '30m', '1H', '4H', '1D'].map((tf) => (
                 <button
                   key={tf}
@@ -1329,7 +1331,7 @@ export default function TradingTerminalPage() {
                   className={`px-3 py-1 rounded text-sm transition-colors ${
                     selectedTimeframe === tf
                       ? 'bg-blue-600 text-white'
-                      : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                      : 'bg-raised text-muted hover:bg-raised'
                   }`}
                 >
                   {tf}
@@ -1338,7 +1340,7 @@ export default function TradingTerminalPage() {
               {(chartRenderError || chartError || quotesError) && (
                 <div className="ml-auto flex items-center gap-2 min-w-0">
                   <span
-                    className="text-xs text-red-400 truncate"
+                    className="text-xs text-tone-red truncate"
                     title={chartRenderError || chartError || quotesError || undefined}
                   >
                     ⚠️ {chartRenderError || chartError || quotesError}
@@ -1349,7 +1351,7 @@ export default function TradingTerminalPage() {
                       void loadTwelveDataMarketData();
                       if (marketDataEnabledRef.current) refreshMarketQuotes();
                     }}
-                    className="text-xs text-blue-400 hover:text-blue-300"
+                    className="text-xs text-tone-blue hover:text-tone-blue"
                   >
                     Retry
                   </button>
@@ -1358,7 +1360,7 @@ export default function TradingTerminalPage() {
             </div>
 
             {/* Chart */}
-            <div className="flex-1 min-h-[320px] bg-gray-950 p-4 overflow-hidden relative">
+            <div className="flex-1 min-h-[320px] bg-background p-4 overflow-hidden relative">
               <CandlestickChart
                 data={candles}
                 latestCandleUpdate={latestCandleUpdate}
@@ -1388,14 +1390,14 @@ export default function TradingTerminalPage() {
             </div>
 
             {/* Bottom Tabs */}
-            <div className="bg-gray-900 border-t border-gray-800">
-              <div className="flex border-b border-gray-800">
+            <div className="bg-surface border-t border-line">
+              <div className="flex border-b border-line">
                 <button
                   onClick={() => setActiveTab('positions')}
                   className={`px-6 py-3 text-sm font-semibold ${
                     activeTab === 'positions'
-                      ? 'text-white border-b-2 border-blue-600'
-                      : 'text-gray-400 hover:text-white'
+                      ? 'text-ink border-b-2 border-blue-600'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   Open Positions ({positions.length})
@@ -1404,8 +1406,8 @@ export default function TradingTerminalPage() {
                   onClick={() => setActiveTab('trades')}
                   className={`px-6 py-3 text-sm font-semibold ${
                     activeTab === 'trades'
-                      ? 'text-white border-b-2 border-blue-600'
-                      : 'text-gray-400 hover:text-white'
+                      ? 'text-ink border-b-2 border-blue-600'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   Trade History
@@ -1428,21 +1430,21 @@ export default function TradingTerminalPage() {
           </div>
 
           {/* Right: Order Panel + Challenge Progress */}
-          <div className="w-full lg:w-80 lg:border-l border-t lg:border-t-0 border-gray-800 overflow-y-auto shrink-0">
+          <div className="w-full lg:w-80 lg:border-l border-t lg:border-t-0 border-line overflow-y-auto shrink-0">
             {/* Execution Mode Indicator */}
-            <div className="p-4 border-b border-gray-800">
+            <div className="p-4 border-b border-line">
             <ExecutionModeIndicator mode={executionMode} marketDataProvider={marketDataProviderLabel} />
               
-              <div className={`mt-3 text-xs ${selectedQuoteIsCurrent ? 'text-green-400' : 'text-amber-300'}`}>
+              <div className={`mt-3 text-xs ${selectedQuoteIsCurrent ? 'text-tone-green' : 'text-tone-amber'}`}>
                 Market data: Twelve Data {wsMarketStatus.feedMode === 'WEBSOCKET' ? 'WebSocket' : 'polling'} · {selectedQuoteIsCurrent ? 'current display price' : marketStatus.toLowerCase()} · display-only
                 {wsMarketStatus.feedMode === 'WEBSOCKET' && (
-                  <span className="ml-2 font-bold text-green-400">● LIVE</span>
+                  <span className="ml-2 font-bold text-tone-green">● LIVE</span>
                 )}
               </div>
-              {providerSetupMessage && <div className="mt-2 text-xs text-amber-300">{providerSetupMessage}</div>}
-              {quotesError && <div className="mt-2 text-xs text-red-300">{quotesError}</div>}
-              {wsMarketStatus.error && <div className="mt-2 text-xs text-red-300">WebSocket: {wsMarketStatus.error}</div>}
-              {instrumentMetadataError && <div className="mt-2 text-xs text-amber-300">{instrumentMetadataError}</div>}
+              {providerSetupMessage && <div className="mt-2 text-xs text-tone-amber">{providerSetupMessage}</div>}
+              {quotesError && <div className="mt-2 text-xs text-tone-red">{quotesError}</div>}
+              {wsMarketStatus.error && <div className="mt-2 text-xs text-tone-red">WebSocket: {wsMarketStatus.error}</div>}
+              {instrumentMetadataError && <div className="mt-2 text-xs text-tone-amber">{instrumentMetadataError}</div>}
             </div>
                         <OrderPanel
               symbol={selectedSymbol}
@@ -1463,7 +1465,7 @@ export default function TradingTerminalPage() {
             />
             
             {challengeProgress && (
-              <div className="border-t border-gray-800">
+              <div className="border-t border-line">
                 <ChallengeProgress progress={challengeProgress} />
               </div>
             )}

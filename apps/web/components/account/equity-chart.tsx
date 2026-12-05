@@ -10,7 +10,7 @@ interface EquityChartProps {
 export function EquityChart({ data }: EquityChartProps) {
   if (data.length === 0) {
     return (
-      <div className="text-center py-8 text-gray-500">
+      <div className="text-center py-8 text-muted">
         <p>No performance history available yet</p>
         <p className="text-sm mt-2">Performance data will appear as you trade</p>
       </div>
@@ -28,17 +28,18 @@ export function EquityChart({ data }: EquityChartProps) {
     <div className="w-full h-80">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="timestamp" />
-          <YAxis />
+          <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
+          <XAxis stroke="var(--muted)" dataKey="timestamp" />
+          <YAxis stroke="var(--muted)" />
           <Tooltip
+            contentStyle={{ backgroundColor: 'var(--card)', borderColor: 'var(--line)', color: 'var(--foreground)' }}
             formatter={(value: any) => {
               if (typeof value === 'number') {
                 return `$${value.toFixed(2)}`;
               }
               return value;
             }}
-            labelStyle={{ color: '#000' }}
+            labelStyle={{ color: 'var(--foreground)' }}
           />
           <Legend />
           <Line
@@ -59,7 +60,7 @@ export function EquityChart({ data }: EquityChartProps) {
           />
         </LineChart>
       </ResponsiveContainer>
-      <p className="text-xs text-gray-500 text-center mt-2">
+      <p className="text-xs text-muted text-center mt-2">
         Account Performance History (Simulated/Demo Trading)
       </p>
     </div>

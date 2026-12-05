@@ -94,49 +94,49 @@ function CheckoutContent() {
     <ProtectedRoute>
       <UserLayout>
         <div className="max-w-xl mx-auto py-12 px-4">
-          <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+          <div className="bg-card rounded-3xl shadow-xl border border-line overflow-hidden">
             <div className="bg-gradient-to-r from-blue-700 to-indigo-800 text-white p-6 sm:p-8">
-              <span className="text-xs uppercase font-extrabold tracking-widest text-blue-200">
+              <span className="text-xs uppercase font-extrabold tracking-widest text-tone-blue">
                 Payment Gateway Sandbox
               </span>
               <h1 className="text-2xl font-black mt-1">Complete Checkout</h1>
-              <p className="text-xs text-blue-200 mt-1">
+              <p className="text-xs text-tone-blue mt-1">
                 Cryptographically signed server-to-server payment verification test
               </p>
             </div>
 
             <div className="p-6 sm:p-8 space-y-6">
-              <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100 space-y-2 text-sm">
+              <div className="bg-surface rounded-2xl p-4 border border-line space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-gray-500">Internal Reference</span>
-                  <span className="font-mono font-bold text-gray-800">{ref}</span>
+                  <span className="text-muted">Internal Reference</span>
+                  <span className="font-mono font-bold text-muted">{ref}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-500">Provider Reference</span>
-                  <span className="font-mono font-semibold text-gray-700">{providerRef}</span>
+                  <span className="text-muted">Provider Reference</span>
+                  <span className="font-mono font-semibold text-muted">{providerRef}</span>
                 </div>
-                <div className="flex justify-between pt-2 border-t border-gray-200 text-base">
-                  <span className="font-bold text-gray-900">Total Payable</span>
-                  <span className="font-extrabold text-indigo-700">
+                <div className="flex justify-between pt-2 border-t border-line text-base">
+                  <span className="font-bold text-foreground">Total Payable</span>
+                  <span className="font-extrabold text-tone-indigo">
                     ${amount} {currency}
                   </span>
                 </div>
               </div>
 
-              <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 leading-relaxed">
+              <div className="p-3 bg-tint-amber rounded-xl border border-amber-200 text-xs text-tone-amber leading-relaxed">
                 <strong>Crucial Platform Rule:</strong> Balances are <em>never</em> credited merely because a frontend
                 success page is opened. Crediting only happens after the backend verifies the signed webhook with HMAC-SHA256,
                 verifies expected amounts and currencies, and executes an atomic MySQL ledger transaction.
               </div>
 
               {error && (
-                <div className="p-3 bg-rose-50 text-rose-700 text-xs rounded-xl border border-rose-200 font-medium">
+                <div className="p-3 bg-tint-rose text-tone-rose text-xs rounded-xl border border-rose-200 font-medium">
                   {error}
                 </div>
               )}
 
               {success && (
-                <div className="p-3 bg-emerald-50 text-emerald-700 text-xs rounded-xl border border-emerald-200 font-medium">
+                <div className="p-3 bg-tint-emerald text-tone-emerald text-xs rounded-xl border border-emerald-200 font-medium">
                   ✓ {success}
                 </div>
               )}
@@ -153,7 +153,7 @@ function CheckoutContent() {
                 <button
                   onClick={() => sendWebhookSimulation('payment.failed')}
                   disabled={loading}
-                  className="w-full py-3 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-xl border border-rose-200 transition-colors disabled:opacity-50 text-xs"
+                  className="w-full py-3 bg-tint-rose hover:bg-tint-rose text-tone-rose font-bold rounded-xl border border-rose-200 transition-colors disabled:opacity-50 text-xs"
                 >
                   Simulate Failed Payment (Check zero credit)
                 </button>
@@ -161,7 +161,7 @@ function CheckoutContent() {
                 <button
                   onClick={() => router.push('/dashboard/wallet?status=cancelled')}
                   disabled={loading}
-                  className="w-full py-2.5 text-gray-500 hover:text-gray-800 text-xs font-semibold"
+                  className="w-full py-2.5 text-muted hover:text-muted text-xs font-semibold"
                 >
                   Cancel and Return to Wallet
                 </button>
@@ -176,7 +176,7 @@ function CheckoutContent() {
 
 export default function CheckoutPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-gray-500">Loading checkout session...</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-muted">Loading checkout session...</div>}>
       <CheckoutContent />
     </Suspense>
   );

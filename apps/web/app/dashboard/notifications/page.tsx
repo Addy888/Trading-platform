@@ -30,15 +30,15 @@ export default function NotificationsPage() {
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case 'CRITICAL':
-        return 'text-red-600 bg-red-100';
+        return 'text-tone-red bg-tint-red';
       case 'HIGH':
-        return 'text-orange-600 bg-orange-100';
+        return 'text-tone-orange bg-tint-orange';
       case 'NORMAL':
-        return 'text-blue-600 bg-blue-100';
+        return 'text-tone-blue bg-tint-blue';
       case 'LOW':
-        return 'text-gray-600 bg-gray-100';
+        return 'text-muted bg-surface';
       default:
-        return 'text-gray-600 bg-gray-100';
+        return 'text-muted bg-surface';
     }
   };
 
@@ -53,7 +53,7 @@ export default function NotificationsPage() {
           <div className="flex items-center justify-center min-h-screen">
             <div className="text-center">
               <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-              <p className="mt-4 text-gray-600">Loading notifications...</p>
+              <p className="mt-4 text-muted">Loading notifications...</p>
             </div>
           </div>
         </UserLayout>
@@ -67,8 +67,8 @@ export default function NotificationsPage() {
         <div className="max-w-4xl mx-auto">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Notifications</h1>
-        <p className="mt-2 text-gray-600">
+        <h1 className="text-3xl font-bold text-foreground">Notifications</h1>
+        <p className="mt-2 text-muted">
           {unreadCount > 0 ? `${unreadCount} unread notification${unreadCount > 1 ? 's' : ''}` : 'All caught up!'}
         </p>
       </div>
@@ -82,7 +82,7 @@ export default function NotificationsPage() {
             className={`px-4 py-2 rounded-lg font-medium transition-colors ${
               filter === 'all'
                 ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                : 'bg-card text-muted border border-line hover:bg-surface'
             }`}
           >
             All
@@ -92,7 +92,7 @@ export default function NotificationsPage() {
             className={`px-4 py-2 rounded-lg font-medium transition-colors ${
               filter === 'unread'
                 ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                : 'bg-card text-muted border border-line hover:bg-surface'
             }`}
           >
             Unread
@@ -102,7 +102,7 @@ export default function NotificationsPage() {
             className={`px-4 py-2 rounded-lg font-medium transition-colors ${
               filter === 'read'
                 ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                : 'bg-card text-muted border border-line hover:bg-surface'
             }`}
           >
             Read
@@ -113,7 +113,7 @@ export default function NotificationsPage() {
         {unreadCount > 0 && (
           <button
             onClick={markAllAsRead}
-            className="px-4 py-2 text-sm font-medium text-blue-600 hover:text-blue-700"
+            className="px-4 py-2 text-sm font-medium text-tone-blue hover:text-tone-blue"
           >
             Mark all as read
           </button>
@@ -125,7 +125,7 @@ export default function NotificationsPage() {
         <select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as NotificationType | 'all')}
-          className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          className="px-4 py-2 border border-line rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
         >
           <option value="all">All Types</option>
           <option value="ACCOUNT_CREATED">Account Created</option>
@@ -144,9 +144,9 @@ export default function NotificationsPage() {
       {/* Notifications List */}
       <div className="space-y-3">
         {filteredNotifications.length === 0 ? (
-          <div className="text-center py-12 bg-white rounded-lg border border-gray-200">
+          <div className="text-center py-12 bg-card rounded-lg border border-line">
             <svg
-              className="mx-auto h-16 w-16 text-gray-400"
+              className="mx-auto h-16 w-16 text-muted"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -158,8 +158,8 @@ export default function NotificationsPage() {
                 d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
               />
             </svg>
-            <p className="mt-4 text-lg font-medium text-gray-900">No notifications</p>
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-4 text-lg font-medium text-foreground">No notifications</p>
+            <p className="mt-2 text-sm text-muted">
               {filter === 'unread'
                 ? "You're all caught up!"
                 : 'Notifications will appear here'}
@@ -169,10 +169,10 @@ export default function NotificationsPage() {
           filteredNotifications.map((notification) => (
             <div
               key={notification.id}
-              className={`bg-white rounded-lg border p-4 transition-colors ${
+              className={`bg-card rounded-lg border p-4 transition-colors ${
                 !notification.isRead
-                  ? 'border-blue-300 bg-blue-50'
-                  : 'border-gray-200 hover:bg-gray-50'
+                  ? 'border-blue-300 bg-tint-blue'
+                  : 'border-line hover:bg-surface'
               }`}
             >
               <div className="flex items-start justify-between">
@@ -186,7 +186,7 @@ export default function NotificationsPage() {
                     >
                       {notification.priority}
                     </span>
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-muted">
                       {getTypeLabel(notification.type)}
                     </span>
                     {!notification.isRead && (
@@ -196,7 +196,7 @@ export default function NotificationsPage() {
 
                   {/* Title */}
                   <h3
-                    className={`text-lg font-semibold text-gray-900 mb-1 ${
+                    className={`text-lg font-semibold text-foreground mb-1 ${
                       !notification.isRead ? 'font-bold' : ''
                     }`}
                   >
@@ -204,10 +204,10 @@ export default function NotificationsPage() {
                   </h3>
 
                   {/* Message */}
-                  <p className="text-gray-700 mb-2">{notification.message}</p>
+                  <p className="text-muted mb-2">{notification.message}</p>
 
                   {/* Timestamp */}
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted">
                     {formatDistanceToNow(new Date(notification.createdAt), {
                       addSuffix: true,
                     })}
@@ -219,7 +219,7 @@ export default function NotificationsPage() {
                   {!notification.isRead && (
                     <button
                       onClick={() => markAsRead(notification.id)}
-                      className="p-2 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors"
+                      className="p-2 text-tone-blue hover:bg-tint-blue rounded-lg transition-colors"
                       title="Mark as read"
                     >
                       <svg
@@ -239,7 +239,7 @@ export default function NotificationsPage() {
                   )}
                   <button
                     onClick={() => deleteNotification(notification.id)}
-                    className="p-2 text-red-600 hover:bg-red-100 rounded-lg transition-colors"
+                    className="p-2 text-tone-red hover:bg-tint-red rounded-lg transition-colors"
                     title="Delete"
                   >
                     <svg

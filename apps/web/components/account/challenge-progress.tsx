@@ -8,15 +8,15 @@ export function ChallengeProgressComponent({ progress }: ChallengeProgressProps)
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'ACTIVE':
-        return 'text-green-600';
+        return 'text-tone-green';
       case 'PASSED':
-        return 'text-blue-600';
+        return 'text-tone-blue';
       case 'BREACHED':
       case 'SUSPENDED':
       case 'CLOSED':
-        return 'text-red-600';
+        return 'text-tone-red';
       default:
-        return 'text-gray-600';
+        return 'text-muted';
     }
   };
 
@@ -38,16 +38,16 @@ export function ChallengeProgressComponent({ progress }: ChallengeProgressProps)
   };
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
-      <h2 className="text-xl font-bold text-gray-900 mb-4">Challenge Progress</h2>
+    <div className="bg-card rounded-lg shadow p-6">
+      <h2 className="text-xl font-bold text-foreground mb-4">Challenge Progress</h2>
       
       {/* Overall Status */}
-      <div className="mb-6 p-4 bg-gray-50 rounded-lg">
+      <div className="mb-6 p-4 bg-surface rounded-lg">
         <div className="flex justify-between items-center mb-2">
-          <span className="text-sm text-gray-600">Overall Progress</span>
-          <span className="text-lg font-bold text-gray-900">{progress.overallProgress}%</span>
+          <span className="text-sm text-muted">Overall Progress</span>
+          <span className="text-lg font-bold text-foreground">{progress.overallProgress}%</span>
         </div>
-        <div className="w-full bg-gray-200 rounded-full h-3">
+        <div className="w-full bg-raised rounded-full h-3">
           <div
             className="bg-blue-600 h-3 rounded-full transition-all"
             style={{ width: `${Math.min(100, parseFloat(progress.overallProgress))}%` }}
@@ -57,7 +57,7 @@ export function ChallengeProgressComponent({ progress }: ChallengeProgressProps)
           <div className={`font-semibold ${getStatusColor(progress.accountStatus)}`}>
             {progress.accountResult}
           </div>
-          <p className="text-sm text-gray-600 mt-1">
+          <p className="text-sm text-muted mt-1">
             {getStatusMessage(progress.accountStatus)}
           </p>
         </div>
@@ -65,40 +65,40 @@ export function ChallengeProgressComponent({ progress }: ChallengeProgressProps)
 
       {/* Profit Target */}
       {progress.rules.profitTarget && (
-        <div className="mb-4 p-4 border border-gray-200 rounded-lg">
+        <div className="mb-4 p-4 border border-line rounded-lg">
           <div className="flex justify-between items-start mb-2">
             <div>
-              <h3 className="font-semibold text-gray-900">Profit Target</h3>
-              <p className="text-sm text-gray-600">
+              <h3 className="font-semibold text-foreground">Profit Target</h3>
+              <p className="text-sm text-muted">
                 Reach ${progress.rules.profitTarget.requiredProfit} profit
               </p>
             </div>
             <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
               progress.rules.profitTarget.completed
-                ? 'bg-green-100 text-green-700'
-                : 'bg-yellow-100 text-yellow-700'
+                ? 'bg-tint-green text-tone-green'
+                : 'bg-tint-yellow text-tone-yellow'
             }`}>
               {progress.rules.profitTarget.completed ? 'Completed' : 'In Progress'}
             </span>
           </div>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-600">Current Profit:</span>
+              <span className="text-muted">Current Profit:</span>
               <span className={`font-semibold ${
                 parseFloat(progress.rules.profitTarget.currentProfit) >= 0
-                  ? 'text-green-600'
-                  : 'text-red-600'
+                  ? 'text-tone-green'
+                  : 'text-tone-red'
               }`}>
                 ${progress.rules.profitTarget.currentProfit}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Remaining:</span>
-              <span className="font-semibold text-gray-900">
+              <span className="text-muted">Remaining:</span>
+              <span className="font-semibold text-foreground">
                 ${progress.rules.profitTarget.remainingProfit}
               </span>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+            <div className="w-full bg-raised rounded-full h-2 mt-2">
               <div
                 className="bg-green-600 h-2 rounded-full"
                 style={{
@@ -106,7 +106,7 @@ export function ChallengeProgressComponent({ progress }: ChallengeProgressProps)
                 }}
               />
             </div>
-            <div className="text-right text-gray-600">
+            <div className="text-right text-muted">
               {progress.rules.profitTarget.progressPercentage}% Complete
             </div>
           </div>
@@ -115,38 +115,38 @@ export function ChallengeProgressComponent({ progress }: ChallengeProgressProps)
 
       {/* Maximum Drawdown */}
       {progress.rules.maxDrawdown && (
-        <div className="mb-4 p-4 border border-gray-200 rounded-lg">
+        <div className="mb-4 p-4 border border-line rounded-lg">
           <div className="flex justify-between items-start mb-2">
             <div>
-              <h3 className="font-semibold text-gray-900">Maximum Drawdown</h3>
-              <p className="text-sm text-gray-600">
+              <h3 className="font-semibold text-foreground">Maximum Drawdown</h3>
+              <p className="text-sm text-muted">
                 Do not exceed ${progress.rules.maxDrawdown.maximumAllowedLoss} loss
               </p>
             </div>
             <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
               progress.rules.maxDrawdown.breached
-                ? 'bg-red-100 text-red-700'
+                ? 'bg-tint-red text-tone-red'
                 : parseFloat(progress.rules.maxDrawdown.usagePercentage) > 80
-                ? 'bg-yellow-100 text-yellow-700'
-                : 'bg-green-100 text-green-700'
+                ? 'bg-tint-yellow text-tone-yellow'
+                : 'bg-tint-green text-tone-green'
             }`}>
               {progress.rules.maxDrawdown.breached ? 'Breached' : 'Safe'}
             </span>
           </div>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-600">Current Drawdown:</span>
-              <span className="font-semibold text-red-600">
+              <span className="text-muted">Current Drawdown:</span>
+              <span className="font-semibold text-tone-red">
                 ${progress.rules.maxDrawdown.currentDrawdown}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Remaining Allowance:</span>
-              <span className="font-semibold text-gray-900">
+              <span className="text-muted">Remaining Allowance:</span>
+              <span className="font-semibold text-foreground">
                 ${progress.rules.maxDrawdown.remainingLossAllowance}
               </span>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+            <div className="w-full bg-raised rounded-full h-2 mt-2">
               <div
                 className={`h-2 rounded-full ${
                   parseFloat(progress.rules.maxDrawdown.usagePercentage) > 80
@@ -160,7 +160,7 @@ export function ChallengeProgressComponent({ progress }: ChallengeProgressProps)
                 }}
               />
             </div>
-            <div className="text-right text-gray-600">
+            <div className="text-right text-muted">
               {progress.rules.maxDrawdown.usagePercentage}% Used
             </div>
           </div>
@@ -169,38 +169,38 @@ export function ChallengeProgressComponent({ progress }: ChallengeProgressProps)
 
       {/* Daily Loss */}
       {progress.rules.dailyLoss && (
-        <div className="mb-4 p-4 border border-gray-200 rounded-lg">
+        <div className="mb-4 p-4 border border-line rounded-lg">
           <div className="flex justify-between items-start mb-2">
             <div>
-              <h3 className="font-semibold text-gray-900">Daily Loss Limit</h3>
-              <p className="text-sm text-gray-600">
+              <h3 className="font-semibold text-foreground">Daily Loss Limit</h3>
+              <p className="text-sm text-muted">
                 Daily limit: ${progress.rules.dailyLoss.dailyLossLimit}
               </p>
             </div>
             <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
               progress.rules.dailyLoss.breached
-                ? 'bg-red-100 text-red-700'
+                ? 'bg-tint-red text-tone-red'
                 : parseFloat(progress.rules.dailyLoss.usagePercentage) > 80
-                ? 'bg-yellow-100 text-yellow-700'
-                : 'bg-green-100 text-green-700'
+                ? 'bg-tint-yellow text-tone-yellow'
+                : 'bg-tint-green text-tone-green'
             }`}>
               {progress.rules.dailyLoss.breached ? 'Breached' : 'Safe'}
             </span>
           </div>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-600">Today's Loss:</span>
-              <span className="font-semibold text-red-600">
+              <span className="text-muted">Today's Loss:</span>
+              <span className="font-semibold text-tone-red">
                 ${progress.rules.dailyLoss.currentDailyLoss}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Remaining Today:</span>
-              <span className="font-semibold text-gray-900">
+              <span className="text-muted">Remaining Today:</span>
+              <span className="font-semibold text-foreground">
                 ${progress.rules.dailyLoss.remainingDailyLoss}
               </span>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+            <div className="w-full bg-raised rounded-full h-2 mt-2">
               <div
                 className={`h-2 rounded-full ${
                   parseFloat(progress.rules.dailyLoss.usagePercentage) > 80
@@ -214,7 +214,7 @@ export function ChallengeProgressComponent({ progress }: ChallengeProgressProps)
                 }}
               />
             </div>
-            <div className="text-right text-gray-600">
+            <div className="text-right text-muted">
               {progress.rules.dailyLoss.usagePercentage}% Used
             </div>
           </div>
@@ -223,36 +223,36 @@ export function ChallengeProgressComponent({ progress }: ChallengeProgressProps)
 
       {/* Minimum Trading Days */}
       {progress.rules.minimumTradingDays && (
-        <div className="p-4 border border-gray-200 rounded-lg">
+        <div className="p-4 border border-line rounded-lg">
           <div className="flex justify-between items-start mb-2">
             <div>
-              <h3 className="font-semibold text-gray-900">Minimum Trading Days</h3>
-              <p className="text-sm text-gray-600">
+              <h3 className="font-semibold text-foreground">Minimum Trading Days</h3>
+              <p className="text-sm text-muted">
                 Trade on at least {progress.rules.minimumTradingDays.requiredTradingDays} days
               </p>
             </div>
             <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
               progress.rules.minimumTradingDays.completed
-                ? 'bg-green-100 text-green-700'
-                : 'bg-yellow-100 text-yellow-700'
+                ? 'bg-tint-green text-tone-green'
+                : 'bg-tint-yellow text-tone-yellow'
             }`}>
               {progress.rules.minimumTradingDays.completed ? 'Completed' : 'In Progress'}
             </span>
           </div>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-600">Days Traded:</span>
-              <span className="font-semibold text-gray-900">
+              <span className="text-muted">Days Traded:</span>
+              <span className="font-semibold text-foreground">
                 {progress.rules.minimumTradingDays.completedTradingDays} / {progress.rules.minimumTradingDays.requiredTradingDays}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Remaining Days:</span>
-              <span className="font-semibold text-gray-900">
+              <span className="text-muted">Remaining Days:</span>
+              <span className="font-semibold text-foreground">
                 {progress.rules.minimumTradingDays.remainingTradingDays}
               </span>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+            <div className="w-full bg-raised rounded-full h-2 mt-2">
               <div
                 className="bg-blue-600 h-2 rounded-full"
                 style={{
@@ -260,7 +260,7 @@ export function ChallengeProgressComponent({ progress }: ChallengeProgressProps)
                 }}
               />
             </div>
-            <div className="text-right text-gray-600">
+            <div className="text-right text-muted">
               {progress.rules.minimumTradingDays.progressPercentage}% Complete
             </div>
           </div>

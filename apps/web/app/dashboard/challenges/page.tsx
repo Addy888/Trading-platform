@@ -33,12 +33,12 @@ export default function ChallengesPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen bg-surface">
         {/* Header */}
-        <div className="bg-white shadow">
+        <div className="bg-card shadow">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <h1 className="text-3xl font-bold text-gray-900">Trading Challenges</h1>
-            <p className="mt-2 text-gray-600">
+            <h1 className="text-3xl font-bold text-foreground">Trading Challenges</h1>
+            <p className="mt-2 text-muted">
               Choose your challenge and prove your trading skills
             </p>
           </div>
@@ -47,24 +47,24 @@ export default function ChallengesPage() {
         {/* Content */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-              <p className="text-red-800">{error}</p>
+            <div className="bg-tint-red border border-red-200 rounded-lg p-4 mb-6">
+              <p className="text-tone-red">{error}</p>
             </div>
           )}
 
           {loading ? (
-            <div className="text-center py-12 text-gray-600">Loading challenges...</div>
+            <div className="text-center py-12 text-muted">Loading challenges...</div>
           ) : plans.length === 0 ? (
-            <div className="bg-white rounded-lg shadow p-12 text-center">
-              <p className="text-gray-600 text-lg">No challenges available at the moment</p>
-              <p className="text-gray-500 mt-2">Check back soon for new opportunities!</p>
+            <div className="bg-card rounded-lg shadow p-12 text-center">
+              <p className="text-muted text-lg">No challenges available at the moment</p>
+              <p className="text-muted mt-2">Check back soon for new opportunities!</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {plans.map((plan) => (
                 <div
                   key={plan.id}
-                  className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
+                  className="bg-card rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
                 >
                   <div className="bg-gradient-to-r from-blue-600 to-blue-800 p-6 text-white">
                     <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
@@ -76,21 +76,21 @@ export default function ChallengesPage() {
 
                   <div className="p-6">
                     {plan.description && (
-                      <p className="text-gray-600 mb-4">{plan.description}</p>
+                      <p className="text-muted mb-4">{plan.description}</p>
                     )}
 
                     <div className="mb-6">
                       <div className="flex justify-between items-center mb-3">
-                        <span className="text-sm font-medium text-gray-700">Trading Rules</span>
+                        <span className="text-sm font-medium text-muted">Trading Rules</span>
                       </div>
                       <div className="space-y-2">
                         {plan.ruleSet.ruleSetRules.map((rsr) => (
                           <div
                             key={rsr.id}
-                            className="flex justify-between items-center py-2 px-3 bg-gray-50 rounded"
+                            className="flex justify-between items-center py-2 px-3 bg-surface rounded"
                           >
-                            <span className="text-sm text-gray-700">{rsr.rule.name}</span>
-                            <span className="text-sm font-semibold text-gray-900">
+                            <span className="text-sm text-muted">{rsr.rule.name}</span>
+                            <span className="text-sm font-semibold text-foreground">
                               {rsr.rule.value}{rsr.rule.isPercentage ? '%' : ''}
                             </span>
                           </div>
@@ -100,8 +100,8 @@ export default function ChallengesPage() {
 
                     <div className="border-t pt-4 mb-4">
                       <div className="flex justify-between items-center">
-                        <span className="text-gray-600">Challenge Price</span>
-                        <span className="text-2xl font-bold text-green-600">
+                        <span className="text-muted">Challenge Price</span>
+                        <span className="text-2xl font-bold text-tone-green">
                           {plan.currency} {parseFloat(plan.price).toLocaleString()}
                         </span>
                       </div>

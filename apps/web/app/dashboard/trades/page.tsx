@@ -120,21 +120,21 @@ export default function TradesHistoryPage() {
         <div className="space-y-6">
           {/* Header */}
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Trade History</h1>
-            <p className="text-gray-600 mt-1">View all your trading activity</p>
+            <h1 className="text-3xl font-bold text-foreground">Trade History</h1>
+            <p className="text-muted mt-1">View all your trading activity</p>
           </div>
 
           {/* Account Selector */}
-          <div className="bg-white rounded-lg shadow p-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+          <div className="bg-card rounded-lg shadow p-4">
+            <label className="block text-sm font-medium text-muted mb-2">
               Select Trading Account
             </label>
             {accountLoading ? (
-              <div className="text-gray-600">Loading accounts...</div>
+              <div className="text-muted">Loading accounts...</div>
             ) : accounts.length === 0 ? (
-              <div className="text-gray-600">
+              <div className="text-muted">
                 No trading accounts available.{' '}
-                <a href="/dashboard/challenges" className="text-blue-600 hover:text-blue-700">
+                <a href="/dashboard/challenges" className="text-tone-blue hover:text-tone-blue">
                   Purchase a challenge
                 </a>
               </div>
@@ -145,7 +145,7 @@ export default function TradesHistoryPage() {
                   setSelectedAccount(e.target.value);
                   setPage(1);
                 }}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 {accounts.map((account) => (
                   <option key={account.id} value={account.id}>
@@ -160,10 +160,10 @@ export default function TradesHistoryPage() {
           {selectedAccount && (
             <>
               {/* Filters */}
-              <div className="bg-white rounded-lg shadow p-4">
+              <div className="bg-card rounded-lg shadow p-4">
                 <form onSubmit={handleSearch} className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Symbol
                     </label>
                     <input
@@ -171,17 +171,17 @@ export default function TradesHistoryPage() {
                       value={symbolFilter}
                       onChange={(e) => setSymbolFilter(e.target.value)}
                       placeholder="e.g., EURUSD"
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Side
                     </label>
                     <select
                       value={sideFilter}
                       onChange={(e) => setSideFilter(e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                       <option value="">All Sides</option>
                       <option value="BUY">BUY</option>
@@ -189,7 +189,7 @@ export default function TradesHistoryPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-muted mb-1">
                       Status
                     </label>
                     <select
@@ -198,7 +198,7 @@ export default function TradesHistoryPage() {
                         setStatusFilter(e.target.value);
                         setPage(1);
                       }}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                       <option value="">All Status</option>
                       <option value="OPEN">OPEN</option>
@@ -217,88 +217,88 @@ export default function TradesHistoryPage() {
               </div>
 
               {tradesError && (
-                <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                  <p className="text-red-800">{tradesError}</p>
+                <div className="bg-tint-red border border-red-200 rounded-lg p-4">
+                  <p className="text-tone-red">{tradesError}</p>
                 </div>
               )}
 
               {/* Results Summary */}
-              <div className="text-sm text-gray-600">
+              <div className="text-sm text-muted">
                 Showing {filteredTrades.length} of {total} trades
               </div>
 
               {/* Trades Table */}
-              <div className="bg-white rounded-lg shadow overflow-hidden">
+              <div className="bg-card rounded-lg shadow overflow-hidden">
                 {tradesLoading ? (
-                  <div className="text-center py-12 text-gray-600">Loading trades...</div>
+                  <div className="text-center py-12 text-muted">Loading trades...</div>
                 ) : filteredTrades.length === 0 ? (
-                  <div className="text-center py-12 text-gray-600">No trades found</div>
+                  <div className="text-center py-12 text-muted">No trades found</div>
                 ) : (
                   <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-gray-200">
-                      <thead className="bg-gray-50">
+                    <table className="min-w-full divide-y divide-line">
+                      <thead className="bg-surface">
                         <tr>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                             Symbol
                           </th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                             Side
                           </th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                             Volume
                           </th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                             Entry Price
                           </th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                             Exit Price
                           </th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                             Realized PnL
                           </th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                             Status
                           </th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                             Opened At
                           </th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                             Closed At
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="bg-white divide-y divide-gray-200">
+                      <tbody className="bg-card divide-y divide-line">
                         {filteredTrades.map((trade) => (
-                          <tr key={trade.id} className="hover:bg-gray-50">
-                            <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">
+                          <tr key={trade.id} className="hover:bg-surface">
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-foreground">
                               {trade.symbol}
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap">
                               <span
                                 className={`px-2 py-1 text-xs rounded ${
                                   trade.side === 'BUY'
-                                    ? 'bg-green-100 text-green-700'
-                                    : 'bg-red-100 text-red-700'
+                                    ? 'bg-tint-green text-tone-green'
+                                    : 'bg-tint-red text-tone-red'
                                 }`}
                               >
                                 {trade.side}
                               </span>
                             </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
                               {trade.volume}
                             </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900">
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-foreground">
                               {formatPrice(trade.entryPrice)}
                             </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900">
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-foreground">
                               {trade.exitPrice ? formatPrice(trade.exitPrice) : '-'}
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap">
                               <span
                                 className={`text-sm font-semibold ${
                                   parseFloat(trade.realizedPnl) >= 0
-                                    ? 'text-green-600'
-                                    : 'text-red-600'
+                                    ? 'text-tone-green'
+                                    : 'text-tone-red'
                                 }`}
                               >
                                 {formatCurrency(trade.realizedPnl)}
@@ -308,17 +308,17 @@ export default function TradesHistoryPage() {
                               <span
                                 className={`px-2 py-1 text-xs rounded ${
                                   trade.status === 'OPEN'
-                                    ? 'bg-blue-100 text-blue-700'
-                                    : 'bg-gray-100 text-gray-700'
+                                    ? 'bg-tint-blue text-tone-blue'
+                                    : 'bg-surface text-muted'
                                 }`}
                               >
                                 {trade.status}
                               </span>
                             </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-muted">
                               {new Date(trade.openedAt).toLocaleString()}
                             </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-muted">
                               {trade.closedAt
                                 ? new Date(trade.closedAt).toLocaleString()
                                 : '-'}
@@ -337,17 +337,17 @@ export default function TradesHistoryPage() {
                   <button
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={page === 1}
-                    className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2 border border-line rounded-lg text-muted hover:bg-surface disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Previous
                   </button>
-                  <span className="text-sm text-gray-600">
+                  <span className="text-sm text-muted">
                     Page {page} of {totalPages}
                   </span>
                   <button
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                     disabled={page === totalPages}
-                    className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2 border border-line rounded-lg text-muted hover:bg-surface disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Next
                   </button>

@@ -138,13 +138,13 @@ export default function ChallengeStorePage() {
   return (
     <ProtectedRoute>
       <UserLayout>
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+        <div className="min-h-screen bg-gradient-to-br from-surface to-surface">
           {/* Header */}
-          <div className="bg-white border-b border-slate-200 shadow-sm">
+          <div className="bg-card border-b border-line shadow-sm">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
               <div>
-                <h1 className="text-4xl font-bold text-slate-900">Challenge Store</h1>
-                <p className="mt-2 text-lg text-slate-600">
+                <h1 className="text-4xl font-bold text-foreground">Challenge Store</h1>
+                <p className="mt-2 text-lg text-muted">
                   Choose your trading challenge and start your journey to funded trading
                 </p>
               </div>
@@ -154,8 +154,8 @@ export default function ChallengeStorePage() {
           {/* Content */}
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             {error && (
-              <div className="mb-8 bg-red-50 border border-red-200 rounded-lg p-4">
-                <p className="text-red-800">{error}</p>
+              <div className="mb-8 bg-tint-red border border-red-200 rounded-lg p-4">
+                <p className="text-tone-red">{error}</p>
               </div>
             )}
 
@@ -163,7 +163,7 @@ export default function ChallengeStorePage() {
               <div className="text-center py-16">
                 <div className="inline-flex items-center justify-center">
                   <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-                  <span className="ml-3 text-slate-600">Loading challenges...</span>
+                  <span className="ml-3 text-muted">Loading challenges...</span>
                 </div>
               </div>
             ) : challengesByAccount.every(
@@ -172,9 +172,9 @@ export default function ChallengeStorePage() {
                   !item.challenges.oneStep &&
                   !item.challenges.instantFunding,
               ) ? (
-              <div className="bg-white rounded-lg shadow-sm p-12 text-center">
-                <p className="text-slate-600 text-lg">No challenges available</p>
-                <p className="text-slate-500 mt-2">Check back soon!</p>
+              <div className="bg-card rounded-lg shadow-sm p-12 text-center">
+                <p className="text-muted text-lg">No challenges available</p>
+                <p className="text-muted mt-2">Check back soon!</p>
               </div>
             ) : (
               <>
@@ -182,36 +182,36 @@ export default function ChallengeStorePage() {
                 <div className="overflow-x-auto">
                   <table className="w-full">
                     <thead>
-                      <tr className="border-b-2 border-slate-300">
-                        <th className="px-6 py-4 text-left text-sm font-semibold text-slate-900 bg-slate-50">
+                      <tr className="border-b-2 border-line">
+                        <th className="px-6 py-4 text-left text-sm font-semibold text-foreground bg-surface">
                           Account Size
                         </th>
-                        <th className="px-6 py-4 text-center text-sm font-semibold text-slate-900 bg-slate-50">
-                          <div className="font-bold text-blue-600">2-Step Challenge</div>
-                          <div className="text-xs text-slate-500 font-normal mt-1">Pass evaluation</div>
+                        <th className="px-6 py-4 text-center text-sm font-semibold text-foreground bg-surface">
+                          <div className="font-bold text-tone-blue">2-Step Challenge</div>
+                          <div className="text-xs text-muted font-normal mt-1">Pass evaluation</div>
                         </th>
-                        <th className="px-6 py-4 text-center text-sm font-semibold text-slate-900 bg-slate-50">
-                          <div className="font-bold text-blue-600">1-Step Challenge</div>
-                          <div className="text-xs text-slate-500 font-normal mt-1">Single assessment</div>
+                        <th className="px-6 py-4 text-center text-sm font-semibold text-foreground bg-surface">
+                          <div className="font-bold text-tone-blue">1-Step Challenge</div>
+                          <div className="text-xs text-muted font-normal mt-1">Single assessment</div>
                         </th>
-                        <th className="px-6 py-4 text-center text-sm font-semibold text-slate-900 bg-blue-50 border-l-2 border-blue-200">
-                          <div className="font-bold text-blue-700">Instant Funding</div>
-                          <div className="text-xs text-slate-600 font-normal mt-1">Start now</div>
+                        <th className="px-6 py-4 text-center text-sm font-semibold text-foreground bg-tint-blue border-l-2 border-blue-200">
+                          <div className="font-bold text-tone-blue">Instant Funding</div>
+                          <div className="text-xs text-muted font-normal mt-1">Start now</div>
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200">
+                    <tbody className="divide-y divide-line">
                       {challengesByAccount.map((item) => (
-                        <tr key={item.accountSize} className="hover:bg-slate-50">
-                          <td className="px-6 py-6 text-sm font-semibold text-slate-900 bg-white">
+                        <tr key={item.accountSize} className="hover:bg-surface">
+                          <td className="px-6 py-6 text-sm font-semibold text-foreground bg-card">
                             ${item.accountSize.toLocaleString()}
                           </td>
 
                           {/* 2-Step */}
-                          <td className="px-6 py-6 text-center bg-white">
+                          <td className="px-6 py-6 text-center bg-card">
                             {item.challenges.twoStep ? (
                               <div className="space-y-3">
-                                <div className="text-2xl font-bold text-slate-900">
+                                <div className="text-2xl font-bold text-foreground">
                                   ${item.challenges.twoStep.price}
                                 </div>
                                 <button
@@ -222,15 +222,15 @@ export default function ChallengeStorePage() {
                                 </button>
                               </div>
                             ) : (
-                              <div className="text-slate-400">-</div>
+                              <div className="text-muted">-</div>
                             )}
                           </td>
 
                           {/* 1-Step */}
-                          <td className="px-6 py-6 text-center bg-white">
+                          <td className="px-6 py-6 text-center bg-card">
                             {item.challenges.oneStep ? (
                               <div className="space-y-3">
-                                <div className="text-2xl font-bold text-slate-900">
+                                <div className="text-2xl font-bold text-foreground">
                                   ${item.challenges.oneStep.price}
                                 </div>
                                 <button
@@ -241,18 +241,18 @@ export default function ChallengeStorePage() {
                                 </button>
                               </div>
                             ) : (
-                              <div className="text-slate-400">-</div>
+                              <div className="text-muted">-</div>
                             )}
                           </td>
 
                           {/* Instant Funding */}
-                          <td className="px-6 py-6 text-center bg-blue-50 border-l-2 border-blue-200">
+                          <td className="px-6 py-6 text-center bg-tint-blue border-l-2 border-blue-200">
                             {item.challenges.instantFunding ? (
                               <div className="space-y-3">
-                                <div className="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                                <div className="inline-block bg-tint-blue text-tone-blue text-xs font-bold px-3 py-1 rounded-full mb-2">
                                   FEATURED
                                 </div>
-                                <div className="text-2xl font-bold text-blue-900">
+                                <div className="text-2xl font-bold text-tone-blue">
                                   ${item.challenges.instantFunding.price}
                                 </div>
                                 <button
@@ -263,7 +263,7 @@ export default function ChallengeStorePage() {
                                 </button>
                               </div>
                             ) : (
-                              <div className="text-slate-400">-</div>
+                              <div className="text-muted">-</div>
                             )}
                           </td>
                         </tr>
@@ -296,10 +296,10 @@ export default function ChallengeStorePage() {
                       description: 'At least 1 trading day',
                     },
                   ].map((rule) => (
-                    <div key={rule.title} className="bg-white rounded-lg p-6 shadow-sm border border-slate-200">
+                    <div key={rule.title} className="bg-card rounded-lg p-6 shadow-sm border border-line">
                       <div className="text-3xl mb-3">{rule.icon}</div>
-                      <h3 className="font-semibold text-slate-900 mb-2">{rule.title}</h3>
-                      <p className="text-sm text-slate-600">{rule.description}</p>
+                      <h3 className="font-semibold text-foreground mb-2">{rule.title}</h3>
+                      <p className="text-sm text-muted">{rule.description}</p>
                     </div>
                   ))}
                 </div>
@@ -309,46 +309,46 @@ export default function ChallengeStorePage() {
 
           {/* Checkout Modal */}
           {showCheckout && selectedChallenge && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-              <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+              <div className="bg-card rounded-lg shadow-xl max-w-md w-full">
                 <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white">
                   <h2 className="text-2xl font-bold">Confirm Purchase</h2>
                 </div>
 
                 <div className="p-6 space-y-6">
                   {purchaseError && (
-                    <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                      <p className="text-red-800 text-sm">{purchaseError}</p>
+                    <div className="bg-tint-red border border-red-200 rounded-lg p-4">
+                      <p className="text-tone-red text-sm">{purchaseError}</p>
                     </div>
                   )}
 
                   <div className="space-y-4">
                     <div>
-                      <p className="text-sm text-slate-600">Challenge Type</p>
-                      <p className="text-lg font-semibold text-slate-900">
+                      <p className="text-sm text-muted">Challenge Type</p>
+                      <p className="text-lg font-semibold text-foreground">
                         {getChallengeTypeLabel(selectedChallenge.challengeType)}
                       </p>
                     </div>
 
                     <div>
-                      <p className="text-sm text-slate-600">Account Size</p>
-                      <p className="text-lg font-semibold text-slate-900">
+                      <p className="text-sm text-muted">Account Size</p>
+                      <p className="text-lg font-semibold text-foreground">
                         ${parseFloat(selectedChallenge.accountSize).toLocaleString()}
                       </p>
                     </div>
 
-                    <div className="bg-slate-50 rounded-lg p-4">
+                    <div className="bg-surface rounded-lg p-4">
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-600">Purchase Price</span>
-                        <span className="text-2xl font-bold text-blue-600">
+                        <span className="text-muted">Purchase Price</span>
+                        <span className="text-2xl font-bold text-tone-blue">
                           ${selectedChallenge.price}
                         </span>
                       </div>
                     </div>
 
-                    <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
-                      <h4 className="font-semibold text-slate-900 mb-3">Challenge Rules</h4>
-                      <ul className="space-y-2 text-sm text-slate-700">
+                    <div className="bg-tint-blue rounded-lg p-4 border border-blue-200">
+                      <h4 className="font-semibold text-foreground mb-3">Challenge Rules</h4>
+                      <ul className="space-y-2 text-sm text-muted">
                         {selectedChallenge.ruleSet?.ruleSetRules?.map((rsr) => (
                           <li key={rsr.id} className="flex justify-between">
                             <span>{rsr.rule.name}</span>
@@ -377,7 +377,7 @@ export default function ChallengeStorePage() {
                         setPurchaseError('');
                       }}
                       disabled={purchasing}
-                      className="w-full px-4 py-3 bg-slate-100 text-slate-900 rounded-lg font-semibold hover:bg-slate-200 transition-colors disabled:opacity-50"
+                      className="w-full px-4 py-3 bg-surface text-foreground rounded-lg font-semibold hover:bg-raised transition-colors disabled:opacity-50"
                     >
                       Cancel
                     </button>

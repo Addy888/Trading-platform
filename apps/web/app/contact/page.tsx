@@ -1,5 +1,6 @@
 'use client';
 
+import { ThemeToggle } from '@/components/theme-toggle';
 import Link from 'next/link';
 import { Mail, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
@@ -31,19 +32,19 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-card">
       {/* Header */}
-      <header className="bg-gradient-to-br from-white to-blue-50 border-b border-blue-200 py-12">
+      <header className="bg-gradient-to-br from-card to-tint-blue border-b border-blue-200 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center text-[#1769E8] hover:text-[#0d47a1] mb-6 transition-colors">
+          <div className="flex items-start justify-between gap-3"><Link href="/" className="inline-flex items-center text-link hover:text-link mb-6 transition-colors">
             <ArrowRight size={18} className="mr-2 rotate-180" />
             Back to Home
-          </Link>
+          </Link><ThemeToggle /></div>
           
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#102B50] mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
             Contact Support
           </h1>
-          <p className="text-lg text-[#64748B] max-w-2xl">
+          <p className="text-lg text-muted max-w-2xl">
             Have questions? We're here to help. Get in touch with our support team.
           </p>
         </div>
@@ -56,14 +57,14 @@ export default function ContactPage() {
           <div className="md:col-span-1">
             <div className="bg-gradient-to-br from-[#1769E8]/10 to-[#0d47a1]/10 border border-[#1769E8]/20 rounded-lg p-8">
               <div className="bg-[#1769E8] rounded-lg w-12 h-12 flex items-center justify-center mb-4">
-                <Mail className="text-white" size={24} />
+                <Mail className="text-ink" size={24} />
               </div>
               
-              <h2 className="text-2xl font-bold text-[#102B50] mb-2">
+              <h2 className="text-2xl font-bold text-foreground mb-2">
                 Email Support
               </h2>
               
-              <p className="text-[#64748B] mb-6">
+              <p className="text-muted mb-6">
                 Our support team is ready to assist you with any questions or concerns.
               </p>
               
@@ -75,17 +76,17 @@ export default function ContactPage() {
                 <ArrowRight size={18} className="ml-2" />
               </a>
               
-              <p className="text-sm text-[#64748B] mt-4">
+              <p className="text-sm text-muted mt-4">
                 support@assetsfunded.com
               </p>
             </div>
 
             {/* Business Hours Info */}
-            <div className="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
-              <h3 className="font-semibold text-[#102B50] mb-3">
+            <div className="mt-8 bg-tint-blue border border-blue-200 rounded-lg p-6">
+              <h3 className="font-semibold text-foreground mb-3">
                 Response Time
               </h3>
-              <p className="text-sm text-[#64748B]">
+              <p className="text-sm text-muted">
                 We typically respond to inquiries within 24-48 business hours. For urgent matters, please use the contact form below.
               </p>
             </div>
@@ -93,15 +94,15 @@ export default function ContactPage() {
 
           {/* Contact Form */}
           <div className="md:col-span-2">
-            <div className="bg-white border border-blue-200 rounded-lg p-8">
-              <h2 className="text-2xl font-bold text-[#102B50] mb-6">
+            <div className="bg-card border border-blue-200 rounded-lg p-8">
+              <h2 className="text-2xl font-bold text-foreground mb-6">
                 Send us a Message
               </h2>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Full Name */}
                 <div>
-                  <label htmlFor="name" className="block text-sm font-semibold text-[#102B50] mb-2">
+                  <label htmlFor="name" className="block text-sm font-semibold text-foreground mb-2">
                     Full Name
                   </label>
                   <input
@@ -118,7 +119,7 @@ export default function ContactPage() {
 
                 {/* Email Address */}
                 <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-[#102B50] mb-2">
+                  <label htmlFor="email" className="block text-sm font-semibold text-foreground mb-2">
                     Email Address
                   </label>
                   <input
@@ -135,7 +136,7 @@ export default function ContactPage() {
 
                 {/* Subject */}
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-semibold text-[#102B50] mb-2">
+                  <label htmlFor="subject" className="block text-sm font-semibold text-foreground mb-2">
                     Subject
                   </label>
                   <input
@@ -152,7 +153,7 @@ export default function ContactPage() {
 
                 {/* Message */}
                 <div>
-                  <label htmlFor="message" className="block text-sm font-semibold text-[#102B50] mb-2">
+                  <label htmlFor="message" className="block text-sm font-semibold text-foreground mb-2">
                     Message
                   </label>
                   <textarea
@@ -175,7 +176,7 @@ export default function ContactPage() {
                   Send Message
                 </button>
 
-                <p className="text-sm text-[#64748B] text-center">
+                <p className="text-sm text-muted text-center">
                   Submitting this form will open your email client. Please ensure your email is configured.
                 </p>
               </form>
@@ -184,44 +185,44 @@ export default function ContactPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="bg-gradient-to-br from-blue-50 to-white border border-blue-200 rounded-lg p-8">
-          <h2 className="text-2xl font-bold text-[#102B50] mb-6">
+        <div className="bg-gradient-to-br from-tint-blue to-card border border-blue-200 rounded-lg p-8">
+          <h2 className="text-2xl font-bold text-foreground mb-6">
             Frequently Asked Questions
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <h3 className="font-semibold text-[#102B50] mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 What is ASSETS FUNDED?
               </h3>
-              <p className="text-[#64748B]">
+              <p className="text-muted">
                 ASSETS FUNDED provides proprietary trading challenges where traders can prove their skills and get access to funded trading accounts.
               </p>
             </div>
 
             <div>
-              <h3 className="font-semibold text-[#102B50] mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 How do I get started?
               </h3>
-              <p className="text-[#64748B]">
+              <p className="text-muted">
                 Visit our homepage, select a challenge that suits your trading style, and complete the registration process to begin.
               </p>
             </div>
 
             <div>
-              <h3 className="font-semibold text-[#102B50] mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 Is there a demo account?
               </h3>
-              <p className="text-[#64748B]">
+              <p className="text-muted">
                 Yes, our challenges use simulated trading environments. You can practice and demonstrate your trading strategy risk-free.
               </p>
             </div>
 
             <div>
-              <h3 className="font-semibold text-[#102B50] mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 How can I contact support?
               </h3>
-              <p className="text-[#64748B]">
+              <p className="text-muted">
                 You can reach our support team via email at support@assetsfunded.com or use the contact form on this page.
               </p>
             </div>

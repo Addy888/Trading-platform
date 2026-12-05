@@ -17,7 +17,7 @@ export default function SettingsPage() {
     <ProtectedRoute requireRole="USER">
       <UserLayout>
         <div className="text-center py-12">
-          <p className="text-gray-600">Redirecting...</p>
+          <p className="text-muted">Redirecting...</p>
         </div>
       </UserLayout>
     </ProtectedRoute>
